@@ -215,6 +215,11 @@ export function nenacteneKody(text: string): string[] {
       for (let i = radky.length - 2; i >= 0 && !pred.trim(); i--) pred = radky[i];
     }
     const casti = pred.split("·");
+    // Holá předpona uvnitř věty je běžný text („pošlete kód …-…“, novinky
+    // v Přehledu), ne useknutý kód. Hlásí se jen sama na řádku nebo ve zprávě
+    // „Jméno · … ·“ (kontrola 14. 11. 2026).
+    const celyRadek = radky[radky.length - 1] + text.slice(m.index).split(/\r?\n/)[0];
+    if (m[0] === "SQLKURZ1-" && casti.length < 2 && celyRadek.trim() !== m[0]) continue;
     jmena.push(casti.length > 1 ? casti[0].trim().slice(0, 80) : "");
   }
   return jmena;

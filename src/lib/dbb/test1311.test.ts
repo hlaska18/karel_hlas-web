@@ -219,5 +219,8 @@ describe("useknutý kód v Přehledu třídy", () => {
     expect(najdiKody(vlakno)).toHaveLength(1);
     expect(nenacteneKody(vlakno)).toEqual(["Petr Novák", ""]);
     expect(nenacteneKody(`Eva Malá · ${kod}`)).toEqual([]);
+    // Samotná předpona ve zprávě se hlásí, uvnitř věty ne (14. 11. 2026).
+    expect(nenacteneKody("Jan Dvořák · Dotazy 1/13 · SQLKURZ1-")).toEqual(["Jan Dvořák"]);
+    expect(nenacteneKody("Pošlete mi kód SQLKURZ1-… do pátku.")).toEqual([]);
   });
 });

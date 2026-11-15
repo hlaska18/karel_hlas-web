@@ -150,7 +150,8 @@ export function najdiKodySimulatoru(text: string): PostupSimulatoru[] {
 export function nenacteneKodySimulatoru(text: string): string[] {
   const jmena: string[] = [];
   const videno: Record<string, boolean> = {};
-  const re = /(?:WSIT1|WIN1|MAC1)-[A-Za-z0-9_-]+/g;
+  // `*`, ne `+`: i samotná předpona „WIN1-“ je useknutý kód (kontrola 14. 11. 2026).
+  const re = /(?:WSIT1|WIN1|MAC1)-[A-Za-z0-9_-]*/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (videno[m[0]] || dekodujSimulator(m[0])) continue;
@@ -162,6 +163,11 @@ export function nenacteneKodySimulatoru(text: string): string[] {
       for (let i = radky.length - 2; i >= 0 && !pred.trim(); i--) pred = radky[i];
     }
     const casti = pred.split("·");
+    // Holá předpona uvnitř věty je běžný text („pošlete kód …-…“, novinky
+    // v Přehledu), ne useknutý kód. Hlásí se jen sama na řádku nebo ve zprávě
+    // „Jméno · … ·“ (kontrola 14. 11. 2026).
+    const celyRadek = radky[radky.length - 1] + text.slice(m.index).split(/\r?\n/)[0];
+    if (/^(?:WSIT1|WIN1|MAC1)-$/.test(m[0]) && casti.length < 2 && celyRadek.trim() !== m[0]) continue;
     jmena.push(casti.length > 1 ? casti[0].trim().slice(0, 80) : "");
   }
   return jmena;

@@ -44,7 +44,7 @@ Cesty se píšou lomítkem a začínají u kořene /, ne u písmene disku.
 
 export function Terminal() {
   const { stav, poslat, spust, stopa } = useMac();
-  const { nastavTitul } = useOknoMac();
+  const { nastavTitul, aktivni } = useOknoMac();
 
   const [cesta, nastavCestu] = useState<string[]>(DOMOV);
   const [radky, nastavRadky] = useState<Radek[]>([{ vystup: UVOD }]);
@@ -69,12 +69,16 @@ export function Terminal() {
     pole.current?.focus();
   }, [radky]);
 
-  /* Kurzor v řádku hned po otevření okna. Terminál, do kterého se musí napřed
-     kliknout, vypadá rozbitě – žák píše a nic se neděje. */
+  /* Kurzor v řádku hned po otevření okna a znovu pokaždé, když se okno stane
+     aktivním (návrat přes Dock, z Finderu, obnovení z Docku). Terminál, do
+     kterého se musí napřed kliknout, vypadá rozbitě – žák píše a nic se neděje
+     (kontrola 14. 11. 2026: po návratu přes Dock zůstal fokus na tlačítku Docku).
+     Časovač čeká, až doběhne kliknutí, které okno aktivovalo. */
   useEffect(() => {
+    if (!aktivni) return;
     const id = window.setTimeout(() => pole.current?.focus(), 60);
     return () => window.clearTimeout(id);
-  }, []);
+  }, [aktivni]);
 
   /** Vyřeší zadanou cestu proti aktuální složce. Zvládne `~`, `..` i `.`. */
   const vyres = (zadano: string): string[] => {

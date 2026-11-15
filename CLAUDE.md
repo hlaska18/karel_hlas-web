@@ -716,6 +716,18 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - V hlavičce na počítači Poradenství **není** (šestá pilulka se nevejde, popisky se lámaly), jen v mobilním menu.
   Na šířce 1024 px se lámou popisky pilulek už teď (stav před sekcí).
 
+### Po externí kontrole webu (15. 11. 2026)
+- Karel přinesl kontrolu (14. 11.), udělal jsem body 1 a 3 z mého doporučení. Úlohy, texty ani formát kódů beze změny.
+- macOS Terminál vrací kurzor do řádku pokaždé, když se okno stane aktivním (`aktivni` z `useOknoMac`, návrat
+  přes Dock nebo z Finderu). Dřív zůstal fokus na tlačítku Docku. Test `mac/apps/Terminal.test.tsx`.
+- Přehled třídy hlásí i holou předponu `WIN1-`/`MAC1-`/`WSIT1-` (vzor `*` v `nenacteneKodySimulatoru`), ale jen
+  samotnou na řádku nebo ve zprávě „Jméno · … ·“ – uvnitř věty („pošlete kód WIN1-…“, novinky) je to běžný text.
+  Stejné pravidlo dostal `nenacteneKody` v DBLABu (měl `*` a falešně by hlásil text učitele).
+- Nedělané z kontroly: samostatná zadání písemek DBLABu (režim údržby; nanejvýš věta pro učitele na /sql, že
+  písemka A = lekce 21, B = lekce 22), Soubor → Nová složka na Macu, `ls -a` s `.` a `..`, hláška `cd Neexistuje`
+  (skutečný cmd jen „Systém nemůže nalézt uvedenou cestu.“), zadání ranní rutiny na tři články (Karel sám).
+  Podnabídka „Nový“ u pravého okraje plochy vyjede mimo obrazovku (starší, Windows bez pokynu nesahat).
+
 ### Přetahování v hodině 2 ALGOLABu ve Firefoxu (11. 11. 2026)
 - Karel nemá Firefox, ověřeno zkušebními sestaveními z Playwrightu: Firefox 111 (playwright-core 1.32.3) a Firefox
   159. V obou se karta přesune, špatná dostane hlášku, klávesnice i klik fungují. Firefox po přesunu neposílá

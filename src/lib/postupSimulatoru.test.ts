@@ -171,4 +171,14 @@ describe("Přehled hlásí useknuté kódy (13. 11. 2026)", () => {
     // Kód na vlastním řádku pod jménem.
     expect(nenacteneKodySimulatoru(`Jana Nová · NETLAB 2/20 ·\nWSIT1-abc`)).toEqual(["Jana Nová"]);
   });
+
+  it("hlásí i samotnou předponu, ale ne předponu uvnitř věty (14. 11. 2026)", () => {
+    expect(nenacteneKodySimulatoru("Petr Malý · Windows 3/33 · WIN1-")).toEqual(["Petr Malý"]);
+    expect(nenacteneKodySimulatoru("Jana Nová · macOS 2/14 ·\nMAC1-")).toEqual(["Jana Nová"]);
+    expect(nenacteneKodySimulatoru("Kód od Evy:\nWSIT1-")).toEqual([""]);
+    expect(nenacteneKodySimulatoru("Pošlete mi kód WIN1-… do pátku.")).toEqual([]);
+    expect(
+      nenacteneKodySimulatoru("Kódy se síťovými úlohami (WSIT1- i WIN1-) Přehled třídy čte dál."),
+    ).toEqual([]);
+  });
 });
