@@ -207,7 +207,6 @@ export function nenacteneKody(text: string): string[] {
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
     if (videno[m[0]] || dekoduj(m[0])) continue;
-    videno[m[0]] = true;
     const radky = text.slice(0, m.index).split(/\r?\n/);
     let pred = radky[radky.length - 1];
     // Kód na vlastním řádku – jméno je na předchozím neprázdném.
@@ -220,6 +219,7 @@ export function nenacteneKody(text: string): string[] {
     // „Jméno · … ·“ (kontrola 14. 11. 2026).
     const celyRadek = radky[radky.length - 1] + text.slice(m.index).split(/\r?\n/)[0];
     if (m[0] === "SQLKURZ1-" && casti.length < 2 && celyRadek.trim() !== m[0]) continue;
+    videno[m[0]] = true;
     jmena.push(casti.length > 1 ? casti[0].trim().slice(0, 80) : "");
   }
   return jmena;

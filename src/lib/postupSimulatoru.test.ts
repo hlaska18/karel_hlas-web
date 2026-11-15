@@ -180,5 +180,9 @@ describe("Přehled hlásí useknuté kódy (13. 11. 2026)", () => {
     expect(
       nenacteneKodySimulatoru("Kódy se síťovými úlohami (WSIT1- i WIN1-) Přehled třídy čte dál."),
     ).toEqual([]);
+    // Věta s předponou nad žákovou zprávou nesmí zprávu schovat (ostrý web 15. 11.).
+    expect(
+      nenacteneKodySimulatoru("Pošlete mi kód MAC1-… do pátku.\nPetr Pokus · macOS 2/14 · MAC1-"),
+    ).toEqual(["Petr Pokus"]);
   });
 });
