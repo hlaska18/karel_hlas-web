@@ -17,7 +17,7 @@
  */
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { jePocitac } from "@/components/JenNaPocitaci";
+import { jePocitac, SpustitPresto } from "@/components/JenNaPocitaci";
 import { jeAnglicky } from "@/lib/dbb/jazyk";
 
 export type Podoba = "program" | "web";
@@ -165,6 +165,10 @@ export function JenVeWebu({ children }: { children: ReactNode }) {
       <b>Kurz běží jen na počítači s myší.</b> Na telefonu ani na tabletu se nespouští – otevři
       si tuhle stránku na notebooku nebo ve školní učebně. Kurz se tam otevře ve virtuálním
       programu DB Browser.
+      {/* Kdyby kontrola chybovala na počítači (21. 11. 2026). Webová podoba je vždy česky. */}
+      <div className="mt-3 flex justify-center">
+        <SpustitPresto />
+      </div>
     </div>
   );
 }

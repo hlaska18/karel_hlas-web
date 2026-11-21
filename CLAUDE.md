@@ -728,6 +728,17 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   (skutečný cmd jen „Systém nemůže nalézt uvedenou cestu.“), zadání ranní rutiny na tři články (Karel sám).
   Podnabídka „Nový“ u pravého okraje plochy vyjede mimo obrazovku (starší, Windows bez pokynu nesahat).
 
+### „Jen na počítači“ na Karlově Windows (21. 11. 2026)
+- Karlovi se na počítači s Windows (bez dotykové obrazovky, běžné nastavení) ukázalo „běží jen na počítači
+  s myší“. Příčina neověřená – čísla z konzole (userAgent, screen, devicePixelRatio, pointer, any-pointer,
+  maxTouchPoints, innerWidth) od Karla zatím nepřišla. Podezřelé: ovladač dotyku bez dotykového displeje,
+  tablet s perem, vzdálená plocha (`pointer: coarse`), Firefox s resistFingerprinting nebo zvětšením stránky.
+- `JenNaPocitaci.tsx`: myš = `any-pointer: fine` nebo `pointer: fine`; obrazovka = 1024 CSS px, nebo aspoň
+  1280 skutečných pixelů (`screen.width × devicePixelRatio`) při aspoň 800 CSS px. Pod hláškou je tlačítko
+  **Spustit přesto** (`SpustitPresto`, localStorage `jen-na-pocitaci-presto`, platí pro celý web) a řádek
+  „Zjištěno: obrazovka … zvětšení … myš nebo touchpad: ano/ne“. Totéž v DBLABu (`JenVeWebu` v PodleSirky.tsx).
+  Testy `JenNaPocitaci.test.tsx`. Karel povolil (týká se i Windows), push po dni otevřených dveří.
+
 ### Přetahování v hodině 2 ALGOLABu ve Firefoxu (11. 11. 2026)
 - Karel nemá Firefox, ověřeno zkušebními sestaveními z Playwrightu: Firefox 111 (playwright-core 1.32.3) a Firefox
   159. V obou se karta přesune, špatná dostane hlášku, klávesnice i klik fungují. Firefox po přesunu neposílá
