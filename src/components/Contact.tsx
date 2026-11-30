@@ -16,6 +16,7 @@ import { SITE, SOCIALS } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
 import { SectionJump } from "@/components/SectionJump";
 import { SectionHeader } from "@/components/SectionHeader";
+import { Podpora } from "@/components/Podpora";
 
 // lucide-react 1.0 ikony značek vyřadil; tvary jsou z verze 0.451 (ISC).
 const Instagram = createLucideIcon("Instagram", [
@@ -101,6 +102,9 @@ export function Contact() {
             </div>
           </a>
         </Reveal>
+
+        {/* Motýl Nadačního fondu P3tule: web je zdarma, poděkovat se dá fondu. */}
+        <Podpora />
 
         {/* Sociální sítě */}
         <div className="mt-10">

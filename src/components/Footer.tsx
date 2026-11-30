@@ -7,6 +7,7 @@ import { ZnakWindows } from "@/components/ZnakWindows";
 import { useLang } from "@/lib/i18n";
 import { SITE } from "@/lib/content";
 import { Mark } from "@/components/Mark";
+import { P3TULE_URL } from "@/components/Podpora";
 
 /** Odkazy na samostatné nástroje – stejný tvar, ať se nerozejdou. */
 const ODKAZ_NASTROJE =
@@ -70,6 +71,18 @@ export function Footer() {
           </p>
           <p className="text-xs text-zinc-600 dark:text-zinc-400">
             {tr.footer.ikonyAI}
+          </p>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400">
+            {tr.podpora.paticka}{" "}
+            <a
+              href={P3TULE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline decoration-dotted underline-offset-2 transition hover:text-accent-700 dark:text-accent-400"
+            >
+              {tr.podpora.fondOdkaz}
+            </a>
+            .
           </p>
           {/* Vercel Analytics neukládá cookies ani neidentifikuje návštěvníka,
               takže souhlas nepotřebuje – ale mlčet se o měření nemá. */}

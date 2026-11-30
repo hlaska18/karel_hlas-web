@@ -747,6 +747,15 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Oblast slévání má `select-none` (tah za kartu, která není navrchu, označoval text) a „Přesunout zbytek“ je
   vedle hromádek, ne nad nimi (karty neposkočí).
 
+### Nadační fond P3tule (23. 11. 2026)
+- Karel: materiály jsou zdarma, kdo chce poděkovat, ať přispěje fondu (https://p3tule.cz, NF P3tule, Sezimovo Ústí,
+  onkologicky nemocné děti). Obrazovku před webem jsem nedoporučil, Karel chtěl „nějak vměstnat“.
+- Karta s motýlem v Kontaktu (`Podpora.tsx`, kotva `#podpora`, odkaz `P3TULE_URL` na „Jak mohu pomoci“), v úvodu
+  pod tlačítkem velký motýl s „Všechno je tu zdarma.“ místo řádku „Připravuje Karel Hlas…“ (Karel; vede na `#podpora`) a věta v patičce. Texty `podpora` v content.ts (cs i en).
+- Obrázek `public/images/podpora/motyl-p3tule.png` (logo fondu s podpisem) je oříznutý a s průhledným pozadím, bez
+  rámečku (Karel). V tmavém motivu má světlou záři `ZARE_TMAVY`, jinak by černý podpis zmizel. Představení fondu je
+  podle jeho webu, ne z hlavy. Panel prohlížeče v aplikaci ukazuje tyrkysovou vybledle (i čistý čtverec rgb(8,199,255)).
+
 ### Grafika a multimédia: stávající lekce v jedné nabídce (30. 11. 2026)
 - Karel chce téma předělat. Všech osm stávajících hodin (Začni zde, karty lekcí, Bonus, Pro žáky, Pro učitele)
   je v bance schovaných v rozbalovací nabídce „Kurz na 8 hodin“, venku zůstaly jen Online nástroje.

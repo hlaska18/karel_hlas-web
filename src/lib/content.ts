@@ -1377,6 +1377,25 @@ type Dict = {
     mapLink: string;
     socialsTitle: string;
   };
+  /**
+   * Podpora Nadačního fondu P3tule (Karel 23. 11. 2026): materiály jsou zdarma,
+   * kdo chce poděkovat, může přispět fondu. Karta s motýlem v Kontaktu
+   * (`#podpora`), krátký řádek v úvodu a v patičce.
+   */
+  podpora: {
+    nadpis: string;
+    text: string;
+    /** Krátké představení fondu – podle jeho webu p3tule.cz (čteno 23. 11. 2026). */
+    fond: string;
+    tlacitko: string;
+    obrazekAlt: string;
+    /** Úvod vlevo pod tlačítkem: velký motýl, tučný nadpis a věta, odkazuje na kartu `#podpora`. */
+    uvodNadpis: string;
+    uvod: string;
+    /** Patička: věta a za ní odkaz `fondOdkaz` na web fondu. */
+    paticka: string;
+    fondOdkaz: string;
+  };
   footer: {
     role: string;
     /** Uvozuje odkaz na licenci, proto končí bez tečky. */
@@ -2246,6 +2265,19 @@ export const t: Record<Lang, Dict> = {
       mapLink: "Zobrazit na mapě",
       socialsTitle: "Sleduj mě",
     },
+    podpora: {
+      nadpis: "Všechno je tu zdarma",
+      text:
+        "Materiály, simulátory i laby na tomhle webu jsou zdarma a nic za ně nechci. Jestli ti pomohly a chceš poděkovat, pošli pár korun Nadačnímu fondu P3tule.",
+      fond:
+        "Fond ze Sezimova Ústí podporuje děti a mladé lidi s onkologickým onemocněním. Pomáhá s penězi a vybavením pro léčbu, pořádá ozdravné pobyty a plní dětem přání.",
+      tlacitko: "Podpořit Nadační fond P3tule",
+      obrazekAlt: "Modrý motýl, logo Nadačního fondu P3tule",
+      uvodNadpis: "Všechno je tu zdarma.",
+      uvod: "Chceš poděkovat? Podpoř Nadační fond P3tule.",
+      paticka: "Materiály jsou zdarma. Chceš poděkovat? Podpoř",
+      fondOdkaz: "Nadační fond P3tule",
+    },
     footer: {
       role: "Učitel informatiky a angličtiny · SPŠ Tábor",
       // „Všechna práva vyhrazena“ tu stálo proti slibu pod bankou, že se
@@ -3103,6 +3135,19 @@ export const t: Record<Lang, Dict> = {
       consultValue: "Book via EduPage",
       mapLink: "View on map",
       socialsTitle: "Follow me",
+    },
+    podpora: {
+      nadpis: "Everything here is free",
+      text:
+        "The materials, simulators and labs on this site are free and I don't want anything for them. If they helped you and you'd like to say thanks, make a small donation to the P3tule Foundation Fund.",
+      fond:
+        "Based in Sezimovo Ústí near Tábor, the fund supports children and young people with cancer. It helps pay for treatment and equipment, runs recovery stays and makes children's wishes come true. Its website is in Czech only.",
+      tlacitko: "Support the P3tule fund",
+      obrazekAlt: "Blue butterfly, logo of the P3tule Foundation Fund",
+      uvodNadpis: "Everything here is free.",
+      uvod: "Want to say thanks? Support the P3tule fund.",
+      paticka: "The materials are free. Want to say thanks? Support the",
+      fondOdkaz: "P3tule Foundation Fund",
     },
     footer: {
       role: "Computer Science & English teacher · SPŠ Tábor",

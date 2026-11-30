@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { Mlhovina } from "@/components/Mlhovina";
+import { ZARE_TMAVY } from "@/components/Podpora";
 import { ArrowDown, Library } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { sazba } from "@/lib/sazba";
@@ -87,9 +89,30 @@ export function Hero({
               />
             </div>
 
-            <p className="mt-7 text-sm text-zinc-600 dark:text-zinc-400">
-              {sazba(tr.hero.byline, lang)}
-            </p>
+            {/* Motýl Nadačního fondu P3tule (Karel 23. 11. 2026). Místo řádku
+                „Připravuje Karel Hlas…“ – kdo web dělá, je v patičce a v O mně.
+                Vede na kartu s motýlem v Kontaktu. */}
+            <a
+              href="#podpora"
+              className="group mt-9 flex max-w-xl items-center gap-5 transition"
+            >
+              <Image
+                src="/images/podpora/motyl-p3tule.png"
+                alt=""
+                width={345}
+                height={266}
+                sizes="(min-width: 640px) 128px, 104px"
+                className={`h-auto w-[104px] shrink-0 transition group-hover:-translate-y-0.5 sm:w-[128px] ${ZARE_TMAVY}`}
+              />
+              <span className="min-w-0">
+                <span className="block font-display text-xl font-bold tracking-podnadpis text-zinc-900 dark:text-white sm:text-2xl">
+                  {sazba(tr.podpora.uvodNadpis, lang)}
+                </span>
+                <span className="mt-1 block text-base font-semibold text-accent-700 transition group-hover:text-accent-600 dark:text-accent-400 dark:group-hover:text-accent-300">
+                  {sazba(tr.podpora.uvod, lang)}
+                </span>
+              </span>
+            </a>
           </div>
 
           {/* Pravý sloupec: tlačítka na simulátory a pod nimi odkazy na čtení.
