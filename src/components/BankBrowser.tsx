@@ -952,6 +952,17 @@ type LessonConfig = {
   teacherNoGroup?: boolean;
   studentLabel: { cs: string; en: string };
   teacherLabel: { cs: string; en: string };
+  /**
+   * Celý stávající kurz (rozcestník, lekce, složky) schovaný do jedné
+   * rozbalovací nabídky. Venku zůstanou jen složky z `mimo`, které se
+   * k lekcím nevážou (Online nástroje).
+   */
+  obal?: {
+    nazev: { cs: string; en: string };
+    /** Krátce, o co v kurzu jde – vidět i u zavřené nabídky. */
+    popis: { cs: string; en: string };
+    mimo: string[];
+  };
 };
 
 const LESSON_CONFIG: Record<string, LessonConfig> = {
@@ -983,6 +994,18 @@ const LESSON_CONFIG: Record<string, LessonConfig> = {
     teacherTone: "neutral",
     studentLabel: { cs: "Podklad", en: "Activity file" },
     teacherLabel: { cs: "Prezentace", en: "Slides" },
+    // Karel 30. 11. 2026: téma se bude předělávat, stávajících osm hodin
+    // jde celé do jedné nabídky. Soubory na disku zůstaly, kde byly – odkazy
+    // na ně mají učitelé v zadáních a jsou i v Googlu.
+    obal: {
+      nazev: { cs: "Kurz na 8 hodin", en: "8-lesson course" },
+      // Podle „Začni zde.txt“ (mapa hodin, software). Při změně kurzu upravit.
+      popis: {
+        cs: "Ucelený blok 8 × 45 minut pro střední školu: rastr a vektor, barvy a rozlišení, formáty a komprese, úprava fotky v GIMPu, vektorová značka v Inkscapu, zvuk a video, infografika v Excelu a PowerPointu a závěrečný výstup s obhajobou. Ke každé hodině prezentace s poznámkami a podklady, k tomu metodika, pracovní sešit a hodnocení. Čtyři laboratoře běží v prohlížeči bez instalace.",
+        en: "A complete block of 8 × 45 minutes for secondary school: raster and vector, colour and resolution, formats and compression, photo editing in GIMP, a vector logo in Inkscape, sound and video, an infographic in Excel and PowerPoint, and a final project with a short defence. Slides with speaker notes and activity files for every lesson, plus teaching notes, a student workbook and assessment. Four labs run in the browser with nothing to install. The materials are in Czech.",
+      },
+      mimo: ["Online nástroje"],
+    },
   },
   // Power BI tu mělo skupiny „Úlohy" a „Řešení", které na disku neexistovaly,
   // takže konfigurace nikdy nevytvořila jedinou kartu lekce a jen mátla.
@@ -1043,10 +1066,18 @@ function ToolLessons({
   onPreview: (it: BankItem) => void;
 }) {
   const cfg = LESSON_CONFIG[tool];
-  const { lessons, intro, extras } = useMemo(() => {
+  const { lessons, intro, extras, venku } = useMemo(() => {
     const map = new Map<number, BankItem[]>();
     const rest: BankItem[] = [];
+    // Složky mimo obal (např. Online nástroje) jdou bokem celé, i s podsložkami.
+    const venku: BankItem[] = [];
+    const mimo = (cfg.obal?.mimo ?? []).map(norm);
     for (const it of items) {
+      const koren = norm((it.groupSort ?? it.group?.cs ?? "").split("/")[0]);
+      if (koren && mimo.includes(koren)) {
+        venku.push(it);
+        continue;
+      }
       if (
         (isStudentSlot(it, cfg) || isTeacherSlot(it, cfg)) &&
         it.lessonNo != null
@@ -1070,6 +1101,7 @@ function ToolLessons({
     // nad tím. V tématech Internet a bezpečnost i Umělá inteligence stálo
     // „Začni zde" jako poslední položka.
     return {
+      venku,
       lessons: lessonsArr,
       intro: rest.filter(
         (it) => it.rozcestnik || (!it.group && it.audience === "both"),
@@ -1080,8 +1112,8 @@ function ToolLessons({
     };
   }, [items, cfg]);
 
-  return (
-    <div className="mt-4 space-y-2.5">
+  const obsah = (
+    <>
       {intro.length > 0 && (
         <ul className="space-y-2.5">
           {intro.map((it) => (
@@ -1121,6 +1153,96 @@ function ToolLessons({
             ))}
           </ul>
         ))}
+    </>
+  );
+
+  if (!cfg.obal) return <div className="mt-4 space-y-2.5">{obsah}</div>;
+
+  const uvnitr =
+    intro.length +
+    extras.length +
+    lessons.reduce((n, l) => n + l.items.length, 0);
+  return (
+    <div className="mt-4 space-y-2.5">
+      <ObalLekci
+        nazev={cfg.obal.nazev[lang]}
+        popis={cfg.obal.popis[lang]}
+        pocet={uvnitr}
+        // Odkaz na konkrétní lekci (?tema=…&lekce=N) ji musí ukázat.
+        autoOpen={openLesson != null}
+        lang={lang}
+      >
+        {obsah}
+      </ObalLekci>
+      {venku.length > 0 && (
+        <ToolFolders items={venku} lang={lang} onPreview={onPreview} zaviratelne />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Rozbalovací nabídka přes celý stávající kurz tématu (`LessonConfig.obal`).
+ * Vypadá jako složka v bance, jen místo souborů nese karty lekcí.
+ */
+function ObalLekci({
+  nazev,
+  popis,
+  pocet,
+  autoOpen,
+  lang,
+  children,
+}: {
+  nazev: string;
+  popis: string;
+  pocet: number;
+  autoOpen: boolean;
+  lang: Lang;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(autoOpen);
+  const panelId = useId();
+  useZabalit(() => setOpen(false));
+  // Větší než obyčejná složka (Karel 30. 11. 2026): je to celý kurz, ne
+  // jedna z podsložek. Popis stojí v hlavičce, ať je vidět i zavřený.
+  // Bez `aria-label` – tlačítko čte čtečka podle viditelného textu.
+  return (
+    <div className="povrch rounded-karta">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="flex w-full flex-wrap items-center gap-x-4 px-5 py-5 text-left transition active:scale-[0.99] active:duration-100 sm:gap-x-5 sm:px-6 sm:py-6"
+      >
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-ovladac bg-accent-500/15 text-accent-700 dark:text-accent-300">
+          {open ? <FolderOpen className="h-7 w-7" /> : <Folder className="h-7 w-7" />}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-semibold text-zinc-900 dark:text-white">
+            {nazev}
+          </span>
+          <span className="mt-0.5 block text-sm text-zinc-600 dark:text-zinc-400">
+            {countMaterials(pocet, lang)}
+          </span>
+        </span>
+        <ChevronDown
+          className={`h-6 w-6 shrink-0 text-zinc-600 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+        {/* Na telefonu přes celou šířku karty, od `sm` odsazený pod název. */}
+        <span className="mt-3 block w-full text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 sm:pl-[76px] sm:pr-11">
+          {popis}
+        </span>
+      </button>
+      <div
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div id={panelId} inert={!open} className="sbalitelny overflow-hidden">
+          <div className="space-y-2.5 px-3 pb-3 sm:px-4 sm:pb-4">{children}</div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1153,10 +1275,13 @@ function ToolFolders({
   items,
   lang,
   onPreview,
+  zaviratelne = false,
 }: {
   items: BankItem[];
   lang: Lang;
   onPreview: (it: BankItem) => void;
+  /** Ani jediná složka se nerozbalí natrvalo (vedle obalu lekcí je to jen jedna z nabídek). */
+  zaviratelne?: boolean;
 }) {
   const s = STR[lang];
   const { rozcestniky, loose, folders } = useMemo(() => {
@@ -1347,7 +1472,7 @@ function ToolFolders({
           // vůbec. Když jich je víc (grafika má podklady, prezentace, pro
           // učitele…), chovají se normálně a zůstávají zavřené – rozbalit je
           // všechny by z přehledu udělalo zeď textu.
-          vzdyOtevrena={folders.length === 1}
+          vzdyOtevrena={folders.length === 1 && !zaviratelne}
           items={f.items}
           deti={f.deti}
           lang={lang}

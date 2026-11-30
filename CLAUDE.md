@@ -747,6 +747,14 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Oblast slévání má `select-none` (tah za kartu, která není navrchu, označoval text) a „Přesunout zbytek“ je
   vedle hromádek, ne nad nimi (karty neposkočí).
 
+### Grafika a multimédia: stávající lekce v jedné nabídce (30. 11. 2026)
+- Karel chce téma předělat. Všech osm stávajících hodin (Začni zde, karty lekcí, Bonus, Pro žáky, Pro učitele)
+  je v bance schovaných v rozbalovací nabídce „Kurz na 8 hodin“, venku zůstaly jen Online nástroje.
+  Dělá to `obal` v `LESSON_CONFIG` (BankBrowser.tsx, komponenta `ObalLekci`), soubory na disku se nepřesouvaly
+  (odkazy mají učitelé v zadáních a jsou v Googlu). Odkaz `?lekce=N` nabídku otevře.
+  Nabídka je větší než běžná složka a má v hlavičce popis kurzu (`obal.popis`, podle Začni zde.txt) –
+  při změně hodin upravit i ten.
+
 ## Otevřené / nápady (nic naléhavého)
 
 - Karel si může projít PDF náhledy plánů a listů hodin 1, 4, 6 (vyexportované
