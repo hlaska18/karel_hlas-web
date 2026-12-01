@@ -103,9 +103,6 @@ export function Contact() {
           </a>
         </Reveal>
 
-        {/* Motýl Nadačního fondu P3tule: web je zdarma, poděkovat se dá fondu. */}
-        <Podpora />
-
         {/* Sociální sítě */}
         <div className="mt-10">
           <Reveal>
@@ -132,6 +129,10 @@ export function Contact() {
             ))}
           </Reveal>
         </div>
+
+        {/* Motýl Nadačního fondu P3tule: web je zdarma, poděkovat se dá fondu.
+            Karel 1. 12. 2026: až pod sociálními sítěmi. */}
+        <Podpora />
         <SectionJump href="#top" label={tr.footer.top} direction="up" />
       </div>
     </section>

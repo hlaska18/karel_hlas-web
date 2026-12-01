@@ -750,7 +750,7 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 ### Nadační fond P3tule (23. 11. 2026)
 - Karel: materiály jsou zdarma, kdo chce poděkovat, ať přispěje fondu (https://p3tule.cz, NF P3tule, Sezimovo Ústí,
   onkologicky nemocné děti). Obrazovku před webem jsem nedoporučil, Karel chtěl „nějak vměstnat“.
-- Karta s motýlem v Kontaktu (`Podpora.tsx`, kotva `#podpora`, odkaz `P3TULE_URL` na „Jak mohu pomoci“), v úvodu
+- Karta s motýlem v Kontaktu až pod odkazy na sociální sítě (Karel 1. 12.; `Podpora.tsx`, kotva `#podpora`, odkaz `P3TULE_URL` na „Jak mohu pomoci“), v úvodu
   pod tlačítkem velký motýl s „Všechno je tu zdarma.“ místo řádku „Připravuje Karel Hlas…“ (Karel; vede na `#podpora`) a věta v patičce. Texty `podpora` v content.ts (cs i en).
 - Obrázek `public/images/podpora/motyl-p3tule.png` (logo fondu s podpisem) je oříznutý a s průhledným pozadím, bez
   rámečku (Karel). V tmavém motivu má světlou záři `ZARE_TMAVY`, jinak by černý podpis zmizel. Představení fondu je
@@ -763,6 +763,51 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   (odkazy mají učitelé v zadáních a jsou v Googlu). Odkaz `?lekce=N` nabídku otevře.
   Nabídka je větší než běžná složka a má v hlavičce popis kurzu (`obal.popis`, podle Začni zde.txt) –
   při změně hodin upravit i ten.
+
+### Canva na 6 hodin (30. 11. 2026)
+- Karel: „plán Canvy“ → hodiny pro žáky, 6 hodin. Složka `public/materialy/1L/6/Canva na 6 hodin/` je druhá
+  rozbalovací nabídka pod „Kurz na 8 hodin“ (`obal.dalsi` v `LESSON_CONFIG`; `bezSlozkyKurzu` odstraní název
+  složky ze skupiny, takže lekce se skládají stejně jako v hlavním kurzu). Lekce dalších kurzů nemají tlačítko
+  sdílení a neotevírají se z `?lekce=N` (čísla by se tloukla s hlavním kurzem).
+- Hodiny: 1 první návrh (pozvánka), 2 písmo a hierarchie (rozbitý plakát), 3 barvy a obrázky (příspěvek,
+  Coblis, původ obrázku), 4 prezentace s daty (CSV 86 odpovědí → PPTX do PowerPointu), 5 krátké video
+  (scénář, titulky, bez zvuku), 6 závěrečný projekt ve dvojici s kartou stylu a obhajobou (rubrika 5 × 0–4).
+  Smyčka jako u hodin 7–8 hlavního kurzu: pro koho → udělej → test pěti sekund → oprav.
+- **Všechno generuje `scripts/canva-kurz/`**: `obsah.py` (texty, data, rubrika, test, odkazy pro učitele),
+  `vyrob.py` (pptx, docx, txt, CSV, `_zdroj.json`, na konci pevné mezery jen v souborech kurzu),
+  `obrazky.py` (PNG podklady, jen písma s češtinou). Python s python-docx/pptx/Pillow (venv mimo repo).
+  Upravuj obsah.py a přegeneruj, ne soubory ručně. `_popis.json` (popis Začni zde) píšu ručně.
+  `pevne-mezery.py --zapis` na celé materiály NEpouštět – sáhl by i do pracovních souborů úloh.
+- Ověřená fakta (listopad 2026): Canva pro vzdělávání zdarma pro ZŠ/SŠ, žáci jen na pozvánku učitele (odkaz
+  nebo kód pozvánky, mění se po 4 h), žáci mají z AI ve výchozím stavu jen Magic Media, Dream Lab a Magic
+  Insights, PPTX export jen u prezentací a bez animací a videí, hudba zdarma jen k osobnímu užití, sadu pro
+  značku zakládá jen správce (proto „karta stylu“). **České popisky tlačítek mimo ověřené (Stáhnout,
+  Standardní/Tiskové PDF, Průhledné pozadí, Pozvat lidi, kód pozvánky, Změnit velikost) ať Karel zkontroluje
+  ve své Canvě.** Odkazy pro učitele: canva.com/education, Teacher essentials (7 lekcí, ~1 h, anglicky,
+  certifikát neakreditovaný), nápověda Canva + Canvas LMS.
+- Neodučené. Ve 4. hodině je PowerPoint z Office 365 (ne jiný program).
+
+### Odolnost simulátorů proti „rozbíjení“ (1. 12. 2026)
+- Žáci Karlovy třídy (úkol „zkuste simulátor rozbít“): `move desktop desktop` v cmd vyprázdnil plochu. Karel:
+  „Zkontroluj, že se nikde nic takového ani podobného nemůže stát.“ Opraveno ve Windows i na Macu, úlohy,
+  texty ani kódy WIN1-/MAC1- se nezměnily.
+- **Chráněné složky** `CHRANENE_CESTY` + `jeChranena` v win/fs.ts (sdílí i Mac): kořen, `C:\Users\Zak` a jeho
+  Desktop/Documents/Downloads/Pictures/Music/Videos, na Macu `/Users/zak` s Desktop/Documents/Downloads/Pictures/
+  Library/.Trash, `/Applications`, `/System`, `/Volumes`, `/Volumes/FLASH`, plus vše `zamceno`. Podle cesty,
+  protože uložené disky žáků příznak nemají. Smazat, přesunout ani přejmenovat nejdou; `odeber` je jako poslední
+  pojistka nesmaže.
+- Windows cmd/PowerShell (`shell.ts`): přesun složky do sebe/podsložky, mazání/přesun složky, ve které terminál
+  stojí („…používá jiný proces“), `ren` s lomítkem či zakázaným znakem, přepsání složky nebo systémového souboru
+  při copy/move, zápis do zamčené složky (C:\Windows) – vše odmítne. Změna jen velikosti písmen v `ren` jde.
+- Průzkumník a plocha: koš a vyjmout/vložit hlídají chráněné, vyjmout+vložit do téže složky nic nedělá,
+  přejmenování na ploše kontroluje zakázané znaky, Uložit jako (`DialogSouboru`) nepřepíše složku ani systémový
+  soubor, Poznámkový blok a Malování na win.ini otevřou Uložit jako. Podvržený .zip (JSON z Poznámkového bloku)
+  se rozbalí jen s platnými položkami (`platnePolozky` v zip.ts).
+- Mac: `mkdir desktop` v Terminálu dřív přepsal Plochu prázdnou složkou (porovnání bez ohledu na velikost
+  písmen chybělo), Finder nepustí do koše/přejmenování chráněné, název s „/“ nebo „:“ odmítne (označeno
+  „v simulaci“), tažení chráněné nepřesune, TextEdit nepřepíše složku.
+- Zátěžový test `src/lib/win/odolnost.test.ts`: tisíce náhodných příkazů a operací, kontroluje pád, strom
+  a že nic nezmizelo bez mazání. Proti verzi před opravou padá hned. Commitnuto 1. 12. 2026, nepushnuto.
 
 ## Otevřené / nápady (nic naléhavého)
 
@@ -778,3 +823,28 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   v nastavení projektu taky Node 22.x (dřív 24.x → varování). Přechod na
   Node 24 = package.json engines + kontrola.yml + Mac najednou; Node 22 má
   podporu do dubna 2027.
+
+### Prezentace přes Canvu (30. 11. – 1. 12. 2026)
+- Karel: „projdi všechny prezentace a předělej je přes canvu“, a to u všech témat. Všech 24 prezentací je
+  předělaných v Canvě a uložených v bance (stejná jména souborů). Každá má 7 snímků a poznámky pro učitele
+  převzaté ze starých .pptx.
+- Návrhy v Karlově Canvě:
+  - Canva na 6 hodin: DAHcbu2snY0, DAHcbssAx04, DAHcbrcQbL8, DAHcbcbkpNM, DAHcbuOkZRc, DAHcbldrVqM.
+  - Grafika (1L/6): h1 DAHcblB9fRU, h2 DAHcbjxI9eM, h3 DAHcbnPvGuA, h4 DAHcblNLOrE, h5 DAHcbs-V_Tc, h6 DAHcbkZK4z0,
+    h7 DAHcbgSdJQ4, h8 DAHcbmKXREQ.
+  - Internet a bezpečnost (1L/7): h1 DAHcbtAAeYo, h2 DAHcbtvaTZY, h3 DAHcblCrZ24, h4 DAHcbkcVUF4, h5 DAHcbuDlOnU,
+    h6 DAHcbk6GuZA, h7 DAHcbv5lvXY, h8 DAHcbpxTAEk, h9 DAHcbihemzQ, h10 DAHcbpXoeKg.
+- Postup při změně: upravit návrh v Canvě (edit-design) → export PPTX → zmenšit obrázky (max 1920 px, PNG
+  → JPEG q82; jinak má soubor 14–23 MB) → nahradit soubor v bance → zkontrolovat náhled.
+- Texty na snímcích žákům tykají („Rozlišíš…“, „Výsledek – … uvedeš…“). Poznámky pro učitele mluví o „studentovi“,
+  stejně jako původní. Nadřádek „Hodina N / X · Téma“. Na snímku 2 u IaB 3, 6, 7, 8 a 10 je původní snímek obrazovky.
+- Canva vkládá písma do PPTX (Inter, Roboto, Catamaran, Helios Condensed…), takže PowerPoint je zobrazí i bez instalace.
+  Náhled v bance (`pptxPreview.ts`) je načítá (`nactiVlozenaPisma`), převádí řádkování v bodech, doplňuje prostrkání
+  písmen (`spc`, Canva ho dává nadpisům záporné) a polím s `a:spAutoFit` přidává 3 % šířky, protože prohlížeč kreslí
+  text o 1–2 % širší než PowerPoint a těsné nadpisy se zalamovaly. V PowerPointu jsem to ověřit nemohl
+  (skript PowerPoint na Macu hlásí chybu −9074).
+- Známé drobnosti, které vznikly v Canvě (nechané Karlovi): AI ilustrace s vymyšleným rozhraním (G4 a G5 notebooky,
+  IaB 3 a 10 snímek 4, Canva kurz h4 a h5), dekorativní tyrkysové tahy (G4 snímky 1–3), drobné značky (G5 snímek 4),
+  čára (G6 snímek 3), slabé „duchy“ (IaB 4 snímek 2), zděděné tučné „Vrať…“ (IaB 5 a 8 snímek 6), IaB 8 snímek 4
+  „21–43 min“ nesedí s poznámkami, Canva kurz h1 snímek 4 má text v obrázku. G4 a G5 učí GIMP a Inkscape jako původní hodiny.
+- Commitnuto 1. 12. 2026 (bc51a85–599a4b6), nepushnuto.
