@@ -844,7 +844,23 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   text o 1–2 % širší než PowerPoint a těsné nadpisy se zalamovaly. V PowerPointu jsem to ověřit nemohl
   (skript PowerPoint na Macu hlásí chybu −9074).
 - Známé drobnosti, které vznikly v Canvě (nechané Karlovi): AI ilustrace s vymyšleným rozhraním (G4 a G5 notebooky,
-  IaB 3 a 10 snímek 4, Canva kurz h4 a h5), dekorativní tyrkysové tahy (G4 snímky 1–3), drobné značky (G5 snímek 4),
-  čára (G6 snímek 3), slabé „duchy“ (IaB 4 snímek 2), zděděné tučné „Vrať…“ (IaB 5 a 8 snímek 6), IaB 8 snímek 4
-  „21–43 min“ nesedí s poznámkami, Canva kurz h1 snímek 4 má text v obrázku. G4 a G5 učí GIMP a Inkscape jako původní hodiny.
+  IaB 3 a 10 snímek 4, Canva kurz h4 a h5), drobné značky (G5 snímek 4),
+  čára (G6 snímek 3), slabé „duchy“ (IaB 4 snímek 2), zděděné tučné „Vrať…“ (IaB 5 a 8 snímek 6), Canva kurz h1 snímek 4 má text v obrázku. G4 a G5 učí GIMP a Inkscape jako původní hodiny.
 - Commitnuto 1. 12. 2026 (bc51a85–599a4b6), nepushnuto.
+- **Doladění pro PowerPoint (1. 12. 2026):** PowerPoint kreslí text z Canvy o kousek širší, takže těsná pole
+  se zalomila („aktivit|a“ v G1, „Nejde o rychlý tip.“ v IaB 3). Spolehlivě to předem změřit nejde, proto každý
+  export z Canvy projde skriptem `scripts/canva-kurz/dolad_pptx.py`: nejdřív doplní pevné mezery za jednopísmenné
+  předložky (Canva je při exportu ztrácí, chybělo jich ~1 770; pravidlo bere z `scripts/pevne-mezery.py`),
+  jednořádková pole dostanou `wrap="none"` (+6 % šířky), víceřádková jen tolik šířky (max. 6 %), aby se v Canvě nic
+  nepřelilo, a snímek bez přechodu dostane Vyblednutí (`p:fade`). Hlásí pole s rezervou pod 3 % – ta se opraví
+  v Canvě. Vložená písma z Canvy pevnou mezeru nemají, skript ji proto měří jako obyčejnou. **Vstupem je vždy
+  export z Canvy, ne už doladěný soubor** (víceřádková pole by se rozšířila podruhé). Postup: export → zmenšit
+  obrázky (max 1920 px, PNG → JPEG q82) → `dolad_pptx.py` → banka → kontrola v PowerPointu (řazení snímků).
+  V PowerPointu ověřeno 1. 12. na G1, G7, IaB 3 a Canva kurz h4.
+- **Přechody v Canvě:** všech 24 návrhů má na všech stránkách přechod Rozpuštění (0,5 s); export do PPTX ho nese
+  jako `p:fade`. Pevné mezery v samotných návrzích v Canvě nejsou (jen v .pptx v bance).
+- **Obojí v bance:** `_canva.json` ve složce prezentací (`{"soubor.pptx": "https://canva.link/…"}`) přidá
+  k řádku tlačítko „Canva“ (`canva` v BankItem, MaterialRow; povolené jen adresy canva.link a www.canva.com).
+  Odkazy jsou **odkazy na šablonu** (Sdílet → Zobrazit vše → Odkaz na šablonu): kdo ho otevře, dostane „Upravit
+  šablonu“ = vlastní kopii, Karlův návrh se nemění. Ve všech třech složkách prezentací (G 1–8, IaB 1–10, Canva
+  kurz 1–6). Soubor .pptx zůstává. Nový návrh: odkaz na šablonu vytvořit stejně a doplnit do `_canva.json`.

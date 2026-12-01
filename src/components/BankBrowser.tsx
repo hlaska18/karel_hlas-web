@@ -76,6 +76,7 @@ const STR: Record<
     sourceNote: string;
     sourceNoteOffline: string;
     openSource: string;
+    openCanva: string;
   }
 > = {
   cs: {
@@ -101,6 +102,7 @@ const STR: Record<
     sourceNote: "Převzatý materiál – otevři u původního zdroje",
     sourceNoteOffline: "Materiál třetí strany – zde není ke stažení",
     openSource: "Otevřít u zdroje",
+    openCanva: "Otevřít jako šablonu v Canvě (vlastní kopie)",
   },
   en: {
     searchPlaceholder: "Search computer science materials…",
@@ -125,6 +127,7 @@ const STR: Record<
     sourceNote: "Third-party material – open at the original source",
     sourceNoteOffline: "Third-party material – not available here",
     openSource: "Open at source",
+    openCanva: "Open as a template in Canva (your own copy)",
   },
 };
 
@@ -917,6 +920,22 @@ function MaterialRow({
             navíc. Pro odečítač obrazovky ani na mobilu stejně nikdy nebyl
             (`aria-hidden`, `hidden sm:inline-flex`); přístupnost drží
             `aria-label` na řádku. */}
+        {/* Stejná prezentace v Canvě (`_canva.json`). Vedle stahování, ne místo
+            něj: .pptx do PowerPointu zůstává (Karel 1. 12. 2026). */}
+        {it.canva && (
+          <a
+            href={it.canva}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            title={s.openCanva}
+            aria-label={`${s.openCanva}: ${label}`}
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-accent-700 transition hover:bg-accent-500/10 sm:h-9 dark:text-accent-300"
+          >
+            <span>Canva</span>
+            <ExternalLink className="h-4 w-4 shrink-0" />
+          </a>
+        )}
         <a
           href={it.href}
           download

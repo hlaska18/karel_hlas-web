@@ -29,7 +29,7 @@ function kindFromExt(ext: string): Material["kind"] {
 }
 
 function isHidden(name: string): boolean {
-  return name.startsWith(".") || /^_tema|^_autor|^_zdroje|^_stejne|^_popis|^readme/i.test(name);
+  return name.startsWith(".") || /^_tema|^_autor|^_zdroje|^_stejne|^_popis|^_canva|^readme/i.test(name);
 }
 
 /** Učitelská podsložka – její obsah se ukáže jen v učitelském pohledu. Konvence: „_ucitel". */
@@ -329,6 +329,12 @@ export type BankItem = {
    * říct něco konkrétnějšího – třeba že učebnice bez cvičných souborů nefunguje.
    */
   sourceNote?: { cs: string; en: string };
+  /**
+   * Stejná prezentace jako návrh v Canvě (z `_canva.json` ve složce). Učitel si
+   * ji otevře v Canvě a odtud může i stáhnout do PowerPointu. Soubor .pptx
+   * v bance zůstává (Karel 1. 12. 2026: „Dáme tam pak obojí“).
+   */
+  canva?: string;
   /** Pořadí odkazu uvnitř `_zdroj.json` – učebnice má stát před cvičnými soubory. */
   sourceOrder?: number;
   /** Obory 1. ročníku, kde se materiál vyskytuje (po sloučení duplicit). */
@@ -692,6 +698,23 @@ export function getBankItems(): BankItem[] {
           }
         }
 
+        // `_canva.json`: { "1. Název.pptx": "https://canva.link/…" } (odkaz na šablonu).
+        // Klíče v NFC – macOS vrací názvy souborů rozložené (NFD).
+        let canvaOdkazy: Record<string, string> = {};
+        try {
+          const raw = fs.readFileSync(path.join(absDir, "_canva.json"), "utf8");
+          const parsed = JSON.parse(raw) as Record<string, unknown>;
+          canvaOdkazy = Object.fromEntries(
+            Object.entries(parsed)
+              .filter(([, v]) => typeof v === "string" && /^https:\/\/(www\.canva\.com|canva\.link)\//.test(v))
+              .map(([k, v]) => [k.normalize("NFC"), v as string]),
+          );
+        } catch (err) {
+          if ((err as NodeJS.ErrnoException).code !== "ENOENT") {
+            console.warn(`[materials] Neplatný _canva.json v ${absDir}:`, err);
+          }
+        }
+
         let ents: fs.Dirent[] = [];
         try {
           ents = fs.readdirSync(absDir, { withFileTypes: true }).filter((x) => !isHidden(x.name));
@@ -925,6 +948,7 @@ export function getBankItems(): BankItem[] {
               groupAuthor,
               groupSort,
               popis: popisySouboru[file],
+              canva: canvaOdkazy[file.normalize("NFC")],
               groupPopis: popisSlozky,
               popisySlozek: popisyPredku,
               courseIds: [courseId],
