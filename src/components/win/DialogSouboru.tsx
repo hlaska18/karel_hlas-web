@@ -14,6 +14,7 @@ import { Ikona, IkonaSouboru } from "./Ikona";
 import { Dialog, Pole, Tlacitko } from "./ui";
 import { useSystem } from "./system";
 import {
+  jeChranena,
   jeSlozka,
   jmenoJeVporadku,
   najdiSlozku,
@@ -78,7 +79,24 @@ export function DialogSouboru({
       nastavChybu(`Soubor ${doplneny} v této složce není.`);
       return;
     }
-    onPotvrdit([...kde, doplneny]);
+    potvrdCestu([...kde, doplneny]);
+  };
+
+  /** Uložit jen tam, kde to nesmaže složku ani systémový soubor. */
+  const potvrdCestu = (cesta: string[]) => {
+    if (rezim === "ulozit") {
+      const jmeno = cesta[cesta.length - 1].toLowerCase();
+      const existujici = slozka?.deti.find((d) => d.jmeno.toLowerCase() === jmeno);
+      if (existujici && jeSlozka(existujici)) {
+        nastavChybu(`Složka ${existujici.jmeno} už tu je. Zvolte jiný název souboru.`);
+        return;
+      }
+      if (slozka?.zamceno || (existujici && jeChranena(stav.disk, [...kde, existujici.jmeno]))) {
+        nastavChybu("Nemáte oprávnění k uložení v tomto umístění. Uložte soubor jinam, třeba do Dokumentů.");
+        return;
+      }
+    }
+    onPotvrdit(cesta);
   };
 
   return (
@@ -148,7 +166,7 @@ export function DialogSouboru({
                   type="button"
                   onDoubleClick={() => {
                     if (jeSlozka(p)) nastavKde([...kde, p.jmeno]);
-                    else onPotvrdit([...kde, p.jmeno]);
+                    else potvrdCestu([...kde, p.jmeno]);
                   }}
                   onClick={() => {
                     if (jeSlozka(p)) nastavKde([...kde, p.jmeno]);

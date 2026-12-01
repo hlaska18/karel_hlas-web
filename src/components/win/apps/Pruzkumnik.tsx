@@ -38,6 +38,7 @@ import { Ikona, IkonaSouboru } from "../Ikona";
 import { Dialog, IkonoveTlacitko, KontextovaNabidka, Tlacitko, useNabidka } from "../ui";
 import { useOkno, useSystem } from "../system";
 import {
+  jeChranena,
   jeSlozka,
   jmenoJeVporadku,
   najdi,
@@ -360,13 +361,18 @@ export function Pruzkumnik() {
       return;
     }
     const slozka = najdiSlozku(disk, casti);
-    if (slozka?.deti.some((d) => d.jmeno.toLowerCase() === nove.toLowerCase())) {
+    // Změna jen velikosti písmen (poznámky.txt → Poznámky.txt) kolize není.
+    if (
+      slozka?.deti.some(
+        (d) => d.jmeno !== stare && d.jmeno.toLowerCase() === nove.toLowerCase(),
+      )
+    ) {
       nastavChybu(`V této složce už soubor nebo složka s názvem ${nove} existuje.`);
       return;
     }
     const uzel = najdi(disk, [...casti, stare]);
     if (!uzel) return;
-    if (uzel.zamceno) {
+    if (jeChranena(disk, [...casti, stare])) {
       nastavChybu("Tuto položku nelze přejmenovat – je součástí systému.");
       return;
     }

@@ -136,8 +136,39 @@ export function rozbal(soubor: Soubor): Uzel[] | null {
   try {
     const balik = JSON.parse(soubor.obsah) as Balik;
     if (balik?.hlavicka !== HLAVICKA || !Array.isArray(balik.polozky)) return null;
-    return balik.polozky;
+    // Archiv si žák může „vyrobit“ i v Poznámkovém bloku. Co není platná
+    // položka, se vynechá – rozbitý strom by jinak shodil Průzkumník.
+    return platnePolozky(balik.polozky);
   } catch {
     return null;
   }
+}
+
+function platnePolozky(polozky: unknown[], hloubka = 0): Uzel[] {
+  if (hloubka > 50) return [];
+  const vysledek: Uzel[] = [];
+  const jmena = new Set<string>();
+  for (const p of polozky) {
+    if (!p || typeof p !== "object") continue;
+    const u = p as Partial<Uzel> & { deti?: unknown };
+    if (typeof u.jmeno !== "string" || !u.jmeno.trim() || /[\\/]/.test(u.jmeno)) continue;
+    if (jmena.has(u.jmeno.toLowerCase())) continue;
+    const zmeneno = typeof u.zmeneno === "number" ? u.zmeneno : Date.now();
+    const skryty = u.skryty === true ? { skryty: true } : {};
+    if (u.druh === "slozka" && Array.isArray(u.deti)) {
+      vysledek.push({ druh: "slozka", jmeno: u.jmeno, deti: platnePolozky(u.deti, hloubka + 1), zmeneno, ...skryty });
+    } else if (u.druh === "soubor" && typeof u.obsah === "string") {
+      const velikost = typeof u.velikost === "number" ? u.velikost : undefined;
+      vysledek.push({
+        druh: "soubor",
+        jmeno: u.jmeno,
+        obsah: u.obsah,
+        zmeneno,
+        ...(velikost !== undefined ? { velikost } : {}),
+        ...skryty,
+      });
+    } else continue;
+    jmena.add(u.jmeno.toLowerCase());
+  }
+  return vysledek;
 }

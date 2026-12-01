@@ -8,12 +8,14 @@
  */
 
 import {
+  jeChranena,
   jeSlozka,
   jeUvnitr,
   kopie,
   najdi,
   najdiSlozku,
   nadrazena,
+  obsahujeChranenou,
   odeber,
   rozloz,
   sloz,
@@ -22,6 +24,7 @@ import {
   type Slozka,
   type Uzel,
 } from "./fs";
+import { zobrazeneJmeno } from "./nazvy";
 import { doKose } from "./reducer";
 import type { PolozkaKose, Stav } from "./stav";
 
@@ -61,6 +64,22 @@ export function vloz_ze_schranky(
   const cil = najdiSlozku(disk, kam);
   if (!cil) return { disk, schranka, chyba: "Cílová složka už neexistuje." };
 
+  // Vyjmuté chráněné položky (plocha, dokumenty, C:\Windows…) se nepřesunou.
+  // Kontrola je předem, aby se nepřesunula jen půlka výběru.
+  if (schranka.vyjmout) {
+    const chranena = schranka.uzly.find((u) => {
+      const cesta = [...schranka.zdroj, u.jmeno];
+      return jeChranena(disk, cesta) || obsahujeChranenou(disk, cesta);
+    });
+    if (chranena) {
+      return {
+        disk,
+        schranka,
+        chyba: `Položku ${zobrazeneJmeno([...schranka.zdroj, chranena.jmeno])} nelze přesunout – je součástí systému a je chráněná.`,
+      };
+    }
+  }
+
   let novy = disk;
   for (const uzel of schranka.uzly) {
     const puvodniCesta = [...schranka.zdroj, uzel.jmeno];
@@ -71,6 +90,9 @@ export function vloz_ze_schranky(
         chyba: `Složku ${uzel.jmeno} nelze zkopírovat sama do sebe.`,
       };
     }
+    // Vyjmout a vložit do téže složky nic nemění (jako ve skutečných Windows).
+    const tataz = kam.length === schranka.zdroj.length && jeUvnitr(schranka.zdroj, kam);
+    if (schranka.vyjmout && tataz) continue;
     const aktualni = najdiSlozku(novy, kam);
     if (!aktualni) break;
     const jmeno = volneJmeno(aktualni, uzel.jmeno);
@@ -95,8 +117,8 @@ export function smazDoKose(disk: Slozka, cesty: string[][]): VysledekMazani {
   for (const cesta of cesty) {
     const uzel = najdi(novy, cesta);
     if (!uzel) continue;
-    if (uzel.zamceno) {
-      odepreno.push(uzel.jmeno);
+    if (jeChranena(novy, cesta) || obsahujeChranenou(novy, cesta)) {
+      odepreno.push(zobrazeneJmeno(cesta));
       continue;
     }
     smazane.push({ uzel: kopie(uzel), puvod: nadrazena(cesta) });

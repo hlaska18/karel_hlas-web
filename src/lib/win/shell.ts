@@ -13,12 +13,16 @@
 
 import {
   jeSlozka,
+  jeChranena,
   jeSoubor,
+  jeUvnitr,
+  jmenoJeVporadku,
   kopie,
   najdi,
   najdiSlozku,
   nadrazena,
   novaSlozka,
+  obsahujeChranenou,
   novySoubor,
   odeber,
   pocetPolozek,
@@ -96,6 +100,23 @@ function najdiCil(ctx: Kontext, zapis: string): Cil | null {
   return { cesta, uzel: najdi(ctx.disk, cesta) };
 }
 
+const ODEPRENO = "Přístup byl odepřen.";
+/** Skutečný cmd tak odpoví, když se maže nebo přesouvá složka, ve které právě stojí. */
+const POUZIVA_SE = "Proces nemůže získat přístup k souboru, protože jej používá jiný proces.";
+const SPATNY_NAZEV = "Název souboru, název adresáře nebo syntaxe jmenovky svazku jsou nesprávné.";
+
+/** Smí se položka smazat, přesunout nebo přejmenovat? Vrací hlášku, když ne. */
+function nesmiZmizet(ctx: Kontext, cesta: string[]): string | null {
+  if (jeChranena(ctx.disk, cesta) || obsahujeChranenou(ctx.disk, cesta)) return ODEPRENO;
+  if (jeUvnitr(cesta, ctx.cesta)) return POUZIVA_SE;
+  return null;
+}
+
+/** Nový název zapsaný v příkazu: bez lomítek a znaků, které Windows nedovolí. */
+function spatnyNazev(jmeno: string): boolean {
+  return jmenoJeVporadku(jmeno) !== null;
+}
+
 /* ───────────────────── cmd ───────────────────── */
 
 function cmdDir(ctx: Kontext, argumenty: string[]): Vysledek {
@@ -167,6 +188,8 @@ function cmdMd(ctx: Kontext, argumenty: string[]): Vysledek {
   }
   const rodic = najdiSlozku(ctx.disk, nadrazena(cil.cesta));
   if (!rodic) return { vystup: [chybiCesta(jmeno)] };
+  if (spatnyNazev(cil.cesta[cil.cesta.length - 1])) return { vystup: [SPATNY_NAZEV] };
+  if (rodic.zamceno) return { vystup: [ODEPRENO] };
   const disk = vloz(ctx.disk, nadrazena(cil.cesta), novaSlozka(cil.cesta[cil.cesta.length - 1]));
   return { vystup: [], disk, stopy: ["prikaz:md"] };
 }
@@ -178,7 +201,8 @@ function cmdRd(ctx: Kontext, argumenty: string[]): Vysledek {
   const cil = najdiCil(ctx, jmeno);
   if (!cil || !cil.uzel) return { vystup: [chybiCesta(jmeno)] };
   if (!jeSlozka(cil.uzel)) return { vystup: ["Název adresáře je neplatný."] };
-  if (cil.uzel.zamceno) return { vystup: ["Přístup byl odepřen."] };
+  const zakaz = nesmiZmizet(ctx, cil.cesta);
+  if (zakaz) return { vystup: [zakaz] };
   if (cil.uzel.deti.length > 0 && !rekurzivne) {
     return { vystup: ["Adresář není prázdný."] };
   }
@@ -190,8 +214,8 @@ function cmdDel(ctx: Kontext, argumenty: string[]): Vysledek {
   if (!jmeno) return { vystup: ["Chybná syntaxe příkazu."] };
   const cil = najdiCil(ctx, jmeno);
   if (!cil || !cil.uzel) return { vystup: ["Nebyl nalezen soubor."] };
-  if (jeSlozka(cil.uzel)) return { vystup: ["Přístup byl odepřen."] };
-  if (cil.uzel.zamceno) return { vystup: ["Přístup byl odepřen."] };
+  if (jeSlozka(cil.uzel)) return { vystup: [ODEPRENO] };
+  if (jeChranena(ctx.disk, cil.cesta)) return { vystup: [ODEPRENO] };
   return { vystup: [], disk: odeber(ctx.disk, cil.cesta) };
 }
 
@@ -212,13 +236,35 @@ function cmdKopiruj(ctx: Kontext, argumenty: string[], presun: boolean): Vyslede
   const noveJmeno = doSlozky ? z.uzel.jmeno : c.cesta[c.cesta.length - 1];
   if (!najdiSlozku(ctx.disk, kam)) return { vystup: [chybiCesta(cil)] };
 
+  const hotovo = presun ? "        1 souborů přesunuto" : "        1 souborů zkopírováno";
+  const nic = presun ? "        0 souborů přesunuto" : "        0 souborů zkopírováno";
+  // Cíl je tatáž položka: přesun nic nemění, kopie sama na sebe nejde.
+  const cilCesta = [...kam, noveJmeno];
+  if (cilCesta.length === z.cesta.length && jeUvnitr(z.cesta, cilCesta)) {
+    return presun ? { vystup: [hotovo] } : { vystup: ["Soubor nelze zkopírovat sám na sebe.", nic] };
+  }
+  if (spatnyNazev(noveJmeno)) return { vystup: [SPATNY_NAZEV, nic] };
+  // Chráněné a zamčené položky (plocha, dokumenty, C:\Windows…) přesunout nejde.
+  if (presun) {
+    const zakaz = nesmiZmizet(ctx, z.cesta);
+    if (zakaz) return { vystup: [zakaz, nic] };
+  }
+  // Složka do sebe sama nebo do své podsložky: kopie by se vložila dovnitř
+  // a smazáním originálu by zmizelo všechno (žáci 1. 12. 2026: „move desktop desktop“).
+  if (presun && jeSlozka(z.uzel) && jeUvnitr(z.cesta, kam)) return { vystup: [ODEPRENO, nic] };
+  // Do zamčené systémové složky se bez správce nezapisuje.
+  if (najdiSlozku(ctx.disk, kam)?.zamceno) return { vystup: [ODEPRENO, nic] };
+  // Stejné jméno v cíli: soubor se přepíše (jako po odpovědi „Ano“), ale složku,
+  // chráněnou položku ani soubor složkou (a naopak) přepsat nejde – zmizel by obsah.
+  const v_cili = najdi(ctx.disk, cilCesta);
+  if (v_cili && (jeSlozka(v_cili) || jeSlozka(z.uzel) || jeChranena(ctx.disk, cilCesta))) {
+    return { vystup: [ODEPRENO, nic] };
+  }
+
   const polozka: Uzel = { ...kopie(z.uzel), jmeno: noveJmeno, zmeneno: Date.now() };
   let disk = vloz(ctx.disk, kam, polozka);
   if (presun) disk = odeber(disk, z.cesta);
-  return {
-    vystup: presun ? ["        1 souborů přesunuto"] : ["        1 souborů zkopírováno"],
-    disk,
-  };
+  return { vystup: [hotovo], disk };
 }
 
 function cmdRen(ctx: Kontext, argumenty: string[]): Vysledek {
@@ -226,9 +272,16 @@ function cmdRen(ctx: Kontext, argumenty: string[]): Vysledek {
   if (!co || !jak) return { vystup: ["Chybná syntaxe příkazu."] };
   const cil = najdiCil(ctx, co);
   if (!cil || !cil.uzel) return { vystup: ["Systém nemůže nalézt uvedený soubor."] };
-  if (cil.uzel.zamceno) return { vystup: ["Přístup byl odepřen."] };
+  // Nový název je jen název, ne cesta – „ren a.txt ..\\b.txt“ cmd odmítne.
+  if (/[\\/]/.test(jak)) return { vystup: ["Chybná syntaxe příkazu."] };
+  if (spatnyNazev(jak)) return { vystup: [SPATNY_NAZEV] };
+  const zakaz = nesmiZmizet(ctx, cil.cesta);
+  if (zakaz) return { vystup: [zakaz] };
+  const puvodni = cil.uzel;
   const rodic = najdiSlozku(ctx.disk, nadrazena(cil.cesta));
-  if (rodic?.deti.some((d) => d.jmeno.toLowerCase() === jak.toLowerCase())) {
+  // Změna jen velikosti písmen (poznámky.txt → Poznámky.txt) je v pořádku.
+  const kolize = (d: Uzel) => d.jmeno.toLowerCase() === jak.toLowerCase();
+  if (jak === puvodni.jmeno || rodic?.deti.some((d) => d !== puvodni && kolize(d))) {
     return { vystup: ["Soubor již existuje."] };
   }
   const disk = vloz(odeber(ctx.disk, cil.cesta), nadrazena(cil.cesta), {
@@ -381,7 +434,11 @@ function psNewItem(ctx: Kontext, argumenty: string[]): Vysledek {
   const cil = najdiCil(ctx, jmeno);
   if (!cil) return { vystup: [chybiCesta(jmeno)] };
   if (cil.uzel) return { vystup: [`New-Item : Položka ${jmeno} už existuje.`] };
+  const rodic = najdiSlozku(ctx.disk, nadrazena(cil.cesta));
+  if (!rodic) return { vystup: [chybiCesta(jmeno)] };
   const kratke = cil.cesta[cil.cesta.length - 1];
+  if (spatnyNazev(kratke)) return { vystup: [`New-Item : ${SPATNY_NAZEV}`] };
+  if (rodic.zamceno) return { vystup: [`New-Item : ${ODEPRENO}`] };
   const uzel = typ.toLowerCase().startsWith("d") ? novaSlozka(kratke) : novySoubor(kratke);
   const disk = vloz(ctx.disk, nadrazena(cil.cesta), uzel);
   return {

@@ -15,7 +15,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useMac, useOknoMac } from "../system";
 import { DOKUMENTY, rozlozMac, slozMac } from "@/lib/mac/cesty";
-import { najdiSoubor, novySoubor, vloz, nadrazena } from "@/lib/win/fs";
+import { jeSlozka, najdi, najdiSoubor, novySoubor, vloz, nadrazena } from "@/lib/win/fs";
 
 /** Kam se ukládá, když se Poznámky spustí z Docku bez konkrétního souboru. */
 const VYCHOZI = [...DOKUMENTY, "Poznámka.txt"];
@@ -42,6 +42,9 @@ export function Poznamky() {
   }, [jmeno, nastavTitul]);
 
   const uloz = () => {
+    // Složku stejného jména soubor nepřepíše (zmizel by celý její obsah).
+    const naMiste = najdi(stav.disk, cesta);
+    if (naMiste && jeSlozka(naMiste)) return;
     const puvodni = najdiSoubor(stav.disk, cesta);
     const novy = puvodni
       ? { ...puvodni, obsah: text, zmeneno: Date.now() }

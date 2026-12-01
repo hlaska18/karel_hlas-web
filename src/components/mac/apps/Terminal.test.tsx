@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render } from "@testing-library/react";
 
 /**
  * Návrat do Terminálu přes Dock (kontrola 14. 11. 2026): po přepnutí do Finderu
@@ -8,13 +8,20 @@ import { act, cleanup, render } from "@testing-library/react";
  * má po aktivaci okna vrátit kurzor do řádku.
  */
 const okno = { aktivni: true };
+const sdilene = vi.hoisted(() => ({ disk: {} as unknown, poslano: [] as unknown[] }));
 
 vi.mock("../system", () => ({
-  useMac: () => ({ stav: { disk: {} }, poslat: () => {}, spust: () => {}, stopa: () => {} }),
+  useMac: () => ({
+    stav: { disk: sdilene.disk },
+    poslat: (akce: unknown) => sdilene.poslano.push(akce),
+    spust: () => {},
+    stopa: () => {},
+  }),
   useOknoMac: () => ({ id: 1, nastavTitul: () => {}, zavri: () => {}, aktivni: okno.aktivni, slotZahlavi: null }),
 }));
 
 import { Terminal } from "./Terminal";
+import { vytvorDiskMac } from "@/lib/mac/seed";
 
 // jsdom neumí rolovat.
 Element.prototype.scrollIntoView = () => {};
@@ -51,5 +58,19 @@ describe("Terminal", () => {
     });
     expect(document.activeElement).toBe(pole);
     dok.remove();
+  });
+
+  it("mkdir desktop nepřepíše Plochu (disk nerozlišuje velikost písmen)", () => {
+    sdilene.disk = vytvorDiskMac();
+    sdilene.poslano = [];
+    const { container } = render(<Terminal />);
+    const pole = container.querySelector("input")!;
+    for (const prikaz of ["mkdir desktop", "mkdir DOCUMENTS", "mkdir ~/Desktop"]) {
+      fireEvent.change(pole, { target: { value: prikaz } });
+      fireEvent.keyDown(pole, { key: "Enter" });
+    }
+    expect(sdilene.poslano).toEqual([]);
+    expect(container.textContent).toContain("Soubor už existuje");
+    sdilene.disk = {};
   });
 });

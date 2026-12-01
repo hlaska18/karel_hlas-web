@@ -12,8 +12,10 @@
 
 import { KOS, jeBalicek, slozMac } from "./cesty";
 import {
+  jeChranena,
   jeUvnitr,
   kopie,
+  obsahujeChranenou,
   najdi,
   najdiSlozku,
   odeber,
@@ -39,8 +41,10 @@ export function coUdelaTazeni(
   if (slozMac(zdroj.slice(0, -1)) === slozMac(cil)) return null; // do téže složky
   if (!najdiSlozku(disk, cil) || jeBalicek(cil[cil.length - 1])) return null;
   if (jeUvnitr(zdroj, cil)) return null; // složka sama do sebe
-  if (jeKos(cil)) return "presun";
-  return svazek(zdroj) === svazek(cil) ? "presun" : "kopie";
+  const akce: AkceTazeni = jeKos(cil) || svazek(zdroj) === svazek(cil) ? "presun" : "kopie";
+  // Plochu, Dokumenty, koš, FLASH ani systémové složky přesunout nejde.
+  if (akce === "presun" && (jeChranena(disk, zdroj) || obsahujeChranenou(disk, zdroj))) return null;
+  return akce;
 }
 
 /**
@@ -57,11 +61,12 @@ export function pustTazene(
   const uzel = najdi(disk, zdroj);
   const cilova = najdiSlozku(disk, cil);
   if (!uzel || !cilova) return null;
-  if (akce === "presun" && uzel.zamceno) return null;
   const jmeno = volneJmeno(cilova, uzel.jmeno);
   let novy = disk;
   if (akce === "presun") novy = odeber(novy, zdroj);
   novy = vloz(novy, cil, { ...kopie(uzel), jmeno });
+  // Pojistka: kdyby se cíl po odebrání ztratil, nesmí zmizet ani zdroj.
+  if (!najdi(novy, [...cil, jmeno])) return null;
   return { disk: novy, jmeno, akce };
 }
 

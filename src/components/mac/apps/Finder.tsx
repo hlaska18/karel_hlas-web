@@ -66,11 +66,13 @@ import {
   sVlnovkou,
 } from "@/lib/mac/cesty";
 import {
+  jeChranena,
   jeSlozka,
   kopie,
   najdi,
   najdiSlozku,
   novaSlozka as vytvorSlozku,
+  obsahujeChranenou,
   odeber,
   pocetPolozek,
   prejmenuj,
@@ -276,6 +278,13 @@ export function Finder() {
     nastavPrejmenovavany(jmeno);
   };
 
+  /**
+   * Plochu, Dokumenty, koš, FLASH ani systémové položky nejde přejmenovat
+   * ani vyhodit. Skutečný macOS je taky nedovolí („vyžaduje je systém“).
+   */
+  const nelzeHnout = (jmeno: string) =>
+    jeChranena(stav.disk, [...cesta, jmeno]) || obsahujeChranenou(stav.disk, [...cesta, jmeno]);
+
   const dokonciPrejmenovani = () => {
     if (!prejmenovavany) return;
     const cil = novyNazev.trim();
@@ -286,6 +295,13 @@ export function Finder() {
         // Znění podle českého macOS 27, jen s tykáním jako zbytek simulace.
         nadpis: "Nemůžeš použít název, který začíná tečkou „.“",
         text: "Tyto názvy jsou vyhrazeny pro systém. Vyber jiný název.",
+      });
+    } else if (cil && cil !== prejmenovavany && /[/:]/.test(cil)) {
+      // Skutečný Finder lomítko dovolí (na disku z něj udělá dvojtečku),
+      // simulace ale lomítkem odděluje složky. Proto je tu přísnější.
+      nastavHlasku({
+        nadpis: "Tento název nejde použít",
+        text: "V simulaci název nesmí obsahovat lomítko „/“ ani dvojtečku „:“. Vyber jiný název.",
       });
     } else if (cil && cil !== prejmenovavany) {
       const novy = prejmenuj(stav.disk, [...cesta, prejmenovavany], cil);
@@ -305,9 +321,11 @@ export function Finder() {
    */
   const doKose = (jmeno: string) => {
     const uzel = najdi(stav.disk, [...cesta, jmeno]);
-    if (!uzel || uzel.zamceno) return;
+    if (!uzel || nelzeHnout(jmeno)) return;
     const vKosi = najdiSlozku(stav.disk, KOS);
-    const noveJmeno = vKosi ? volneJmeno(vKosi, jmeno) : jmeno;
+    // Bez koše by položka zmizela úplně – radši nic.
+    if (!vKosi) return;
+    const noveJmeno = volneJmeno(vKosi, jmeno);
     let disk = odeber(stav.disk, [...cesta, jmeno]);
     disk = vloz(disk, KOS, { ...kopie(uzel), jmeno: noveJmeno });
     poslat({ typ: "disk/nastav", disk });
@@ -447,7 +465,7 @@ export function Finder() {
       }
       if (e.key === "Enter" && vybrano && !nahled) {
         const uzel = slozka?.deti.find((d) => d.jmeno === vybrano);
-        if (!uzel || uzel.zamceno) return;
+        if (!uzel || nelzeHnout(uzel.jmeno)) return;
         e.preventDefault();
         nastavNovyNazev(uzel.jmeno);
         nastavPrejmenovavany(uzel.jmeno);
@@ -497,7 +515,7 @@ export function Finder() {
     });
     seznam.push({
       text: "Přejmenovat",
-      akce: uzel.zamceno
+      akce: nelzeHnout(uzel.jmeno)
         ? undefined
         : () => {
             nastavNovyNazev(uzel.jmeno);
@@ -506,7 +524,7 @@ export function Finder() {
     });
     seznam.push({
       text: "Přesunout do koše",
-      akce: uzel.zamceno ? undefined : () => doKose(uzel.jmeno),
+      akce: nelzeHnout(uzel.jmeno) ? undefined : () => doKose(uzel.jmeno),
       oddelovac: true,
     });
     seznam.push({ text: "Nová složka", akce: zalozSlozku });

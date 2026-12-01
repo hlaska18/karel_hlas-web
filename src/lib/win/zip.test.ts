@@ -100,3 +100,24 @@ describe("zabalení a rozbalení", () => {
     expect(rozbal(textovy("Poznamka.txt", "jen text"))).toBeNull();
   });
 });
+
+describe("rozbal: podvržený archiv", () => {
+  it("vynechá neplatné položky a nespadne", () => {
+    const obsah = JSON.stringify({
+      hlavicka: "PK-VYUKA-ZIP-1",
+      polozky: [
+        { druh: "slozka", jmeno: "Bez dětí" },
+        { druh: "soubor", jmeno: "a\\b.txt", obsah: "x" },
+        { druh: "soubor", jmeno: "ok.txt", obsah: "ahoj" },
+        { druh: "soubor", jmeno: "OK.txt", obsah: "duplicita" },
+        null,
+        42,
+        { druh: "slozka", jmeno: "Složka", deti: [{ druh: "soubor", jmeno: "v.txt" }] },
+      ],
+    });
+    const uzly = rozbal({ druh: "soubor", jmeno: "x.zip", obsah, zmeneno: 0 });
+    expect(uzly?.map((u) => u.jmeno)).toEqual(["ok.txt", "Složka"]);
+    const slozka = uzly?.[1];
+    expect(slozka && "deti" in slozka ? slozka.deti : null).toEqual([]);
+  });
+});

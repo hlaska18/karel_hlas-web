@@ -24,7 +24,7 @@ import {
 import { IkonoveTlacitko, Tlacitko } from "../ui";
 import { DialogSouboru } from "../DialogSouboru";
 import { useOkno, useSystem } from "../system";
-import { jeSlozka, najdi, nadrazena, rozloz, sloz, vloz } from "@/lib/win/fs";
+import { jeChranena, jeSlozka, najdi, nadrazena, rozloz, sloz, vloz } from "@/lib/win/fs";
 
 type Nastroj = "tuzka" | "stetec" | "guma" | "vypln" | "cara" | "obdelnik" | "elipsa";
 
@@ -188,6 +188,12 @@ export function Malovani() {
     if (!url) return;
     const rodic = nadrazena(kam);
     const jmeno = kam[kam.length - 1];
+    // Složku stejného jména ani systémový soubor obrázek nepřepíše.
+    const puvodni = najdi(stav.disk, kam);
+    if (puvodni && (jeSlozka(puvodni) || jeChranena(stav.disk, kam))) {
+      nastavDialog(true);
+      return;
+    }
     poslat({
       typ: "disk/nastav",
       disk: vloz(stav.disk, rodic, {

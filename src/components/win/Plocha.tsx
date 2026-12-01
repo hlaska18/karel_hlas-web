@@ -14,6 +14,7 @@ import { KontextovaNabidka, useNabidka } from "./ui";
 import { useSystem } from "./system";
 import {
   jeSlozka,
+  jmenoJeVporadku,
   najdiSlozku,
   novaSlozka,
   novySoubor,
@@ -109,7 +110,10 @@ export function Plocha() {
     const skryta = !stav.nastaveni.pripony && znamaPripona(stare);
     const nove = skryta ? `${navrh}.${pripona(stare)}` : navrh;
     if (!nove.trim() || nove === stare) return;
-    if (slozka.deti.some((d) => d.jmeno.toLowerCase() === nove.toLowerCase())) return;
+    // Lomítko nebo jiný zakázaný znak by z položky udělal nedosažitelnou cestu.
+    if (jmenoJeVporadku(nove)) return;
+    // Změna jen velikosti písmen kolize není.
+    if (slozka.deti.some((d) => d.jmeno !== stare && d.jmeno.toLowerCase() === nove.toLowerCase())) return;
     const uzel = slozka.deti.find((d) => d.jmeno === stare);
     if (!uzel || uzel.zamceno) return;
     poslat({

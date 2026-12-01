@@ -234,9 +234,58 @@ export function vloz(koren: Slozka, kam: string[], uzel: Uzel): Slozka {
   });
 }
 
-/** Odebere položku na cestě. Kořen ani zamčené položky nezmizí. */
+/*
+ * Složky, bez kterých se prostředí rozpadne: domovská složka, plocha,
+ * dokumenty, na Macu koš a připojený disk. Skutečný systém je taky smazat,
+ * přesunout ani přejmenovat nedovolí (jsou otevřené, nebo je „vyžaduje
+ * systém“). Hlídá se to podle cesty, ne příznakem `zamceno`: disky uložené
+ * v prohlížečích žáků ten příznak u těchto složek nemají. Platí pro Windows
+ * (`C:\Users\Zak`) i Mac (`/Users/zak`) – oba simulátory sdílejí tento modul.
+ * Žáci 1. 12. 2026 (`move desktop desktop`) ukázali, co se stane bez toho.
+ */
+const CHRANENE_CESTY = new Set(
+  [
+    "C:/Users/Zak",
+    ...["Desktop", "Documents", "Downloads", "Pictures", "Music", "Videos"].map(
+      (s) => `C:/Users/Zak/${s}`,
+    ),
+    "/Users",
+    "/Users/zak",
+    ...["Desktop", "Documents", "Downloads", "Pictures", "Library", ".Trash"].map(
+      (s) => `/Users/zak/${s}`,
+    ),
+    "/Applications",
+    "/System",
+    "/Volumes",
+    "/Volumes/FLASH",
+  ].map((c) => c.toLowerCase()),
+);
+
+/**
+ * Smí se položka smazat, přesunout nebo přejmenovat? Ne, když je to kořen
+ * disku, chráněná složka (viz výše) nebo zamčená systémová položka.
+ */
+export function jeChranena(koren: Slozka, cesta: string[]): boolean {
+  if (cesta.length <= 1) return true;
+  if (CHRANENE_CESTY.has(cesta.join("/").toLowerCase())) return true;
+  return najdi(koren, cesta)?.zamceno === true;
+}
+
+/** Je položka na cestě `cesta` uvnitř chráněné nebo zamčené položky? */
+export function obsahujeChranenou(koren: Slozka, cesta: string[]): boolean {
+  const uzel = najdi(koren, cesta);
+  if (!uzel || !jeSlozka(uzel)) return false;
+  return uzel.deti.some(
+    (d) => jeChranena(koren, [...cesta, d.jmeno]) || obsahujeChranenou(koren, [...cesta, d.jmeno]),
+  );
+}
+
+/**
+ * Odebere položku na cestě. Kořen, chráněné složky ani zamčené položky
+ * nezmizí – je to poslední pojistka, kdyby je někdo zapomněl ohlídat dřív.
+ */
 export function odeber(koren: Slozka, cesta: string[]): Slozka {
-  if (cesta.length <= 1) return koren;
+  if (jeChranena(koren, cesta)) return koren;
   const jmeno = cesta[cesta.length - 1];
   return uprav(koren, nadrazena(cesta), (slozka) => ({
     ...slozka,
@@ -260,7 +309,9 @@ export function prejmenuj(
   noveJmeno: string,
 ): Slozka | null {
   const uzel = najdi(koren, cesta);
-  if (!uzel || uzel.zamceno) return null;
+  if (!uzel || jeChranena(koren, cesta)) return null;
+  // Lomítko v názvu by z položky udělalo cestu, na kterou už nejde dosáhnout.
+  if (!noveJmeno.trim() || /[\\/]/.test(noveJmeno)) return null;
   const rodic = najdiSlozku(koren, nadrazena(cesta));
   if (!rodic) return null;
   const kolize = rodic.deti.some(

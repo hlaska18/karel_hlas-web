@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { doplnit, rozdel, spust, uvitani, vyzva, type Kontext } from "@/lib/win/shell";
+import { doplnit, rozdel, spust, uvitani, vyzva, type Kontext, type Rezim } from "@/lib/win/shell";
 import { existuje, najdi, najdiSlozku, rozloz } from "@/lib/win/fs";
 import { vytvorDisk } from "@/lib/win/seed";
 
@@ -101,6 +101,100 @@ describe("příkazový řádek", () => {
     const v = spust("move Poznámky.txt ..\\Documents", k, "cmd");
     expect(existuje(v.disk!, rozloz("C:\\Users\\Zak\\Documents\\Poznámky.txt"))).toBe(true);
     expect(existuje(v.disk!, rozloz("C:\\Users\\Zak\\Desktop\\Poznámky.txt"))).toBe(false);
+  });
+
+  it("move složky do sebe sama nic nesmaže (žáci 1. 12. 2026)", () => {
+    for (const prikaz of ["move desktop desktop", "move Desktop Desktop\\", "move Desktop .\\Desktop"]) {
+      const v = spust(prikaz, ctx(), "cmd");
+      expect(v.disk, prikaz).toBeUndefined();
+      expect(vypis(v.vystup)).toContain("Přístup byl odepřen.");
+    }
+  });
+
+  it("move složky do vlastní podsložky nic nesmaže", () => {
+    const k = ctx();
+    const md = spust("md Desktop\\Nova", k, "cmd");
+    const v = spust("move Desktop Desktop\\Nova", { ...k, disk: md.disk! }, "powershell");
+    expect(v.disk).toBeUndefined();
+    expect(vypis(v.vystup)).toContain("Přístup byl odepřen.");
+  });
+
+  it("move zamčené systémové složky odmítne", () => {
+    const v = spust("move C:\\Windows C:\\Users\\Zak\\Desktop", ctx(), "cmd");
+    expect(v.disk).toBeUndefined();
+    expect(vypis(v.vystup)).toContain("Přístup byl odepřen.");
+  });
+
+  it("move a copy souboru na sebe sama soubor nesmažou", () => {
+    const k = ctx("C:\\Users\\Zak\\Desktop");
+    for (const prikaz of ["move Poznámky.txt Poznámky.txt", "move Poznámky.txt .", "move poznámky.txt ..\\Desktop"]) {
+      const v = spust(prikaz, k, "cmd");
+      expect(v.disk, prikaz).toBeUndefined();
+      expect(vypis(v.vystup)).toContain("1 souborů přesunuto");
+    }
+    const kopie = spust("copy Poznámky.txt .", k, "cmd");
+    expect(kopie.disk).toBeUndefined();
+    expect(vypis(kopie.vystup)).toContain("Soubor nelze zkopírovat sám na sebe.");
+  });
+
+  it("běžná složka do vlastní podsložky se nepřesune", () => {
+    const k = ctx("C:\\Users\\Zak\\Documents");
+    const v = spust("move Škola Škola\\Matematika", k, "cmd");
+    expect(v.disk).toBeUndefined();
+    expect(vypis(v.vystup)).toContain("Přístup byl odepřen.");
+  });
+
+  it("plochu, dokumenty ani domovskou složku nejde smazat, přejmenovat ani přesunout", () => {
+    const prikazy: [string, Rezim][] = [
+      ["rd /s Desktop", "cmd"],
+      ["rd /s C:\\Users\\Zak", "cmd"],
+      ["rd /s ..\\Zak", "cmd"],
+      ["ren Desktop Plocha", "cmd"],
+      ["ren desktop Desktop2", "powershell"],
+      ["move Documents Downloads", "cmd"],
+      ["rm Pictures", "powershell"],
+      ["mv Videos Music", "powershell"],
+    ];
+    for (const [prikaz, rezim] of prikazy) {
+      const v = spust(prikaz, ctx(), rezim);
+      expect(v.disk, prikaz).toBeUndefined();
+    }
+  });
+
+  it("složku, ve které terminál stojí, nesmaže ani nepřesune", () => {
+    const k = ctx("C:\\Users\\Zak\\Documents\\Škola\\Matematika");
+    for (const prikaz of ["rd /s .", "rd /s ..", "move ..\\..\\Škola ..\\..\\..\\Desktop", "ren .. Jina"]) {
+      const v = spust(prikaz, k, "cmd");
+      expect(v.disk, prikaz).toBeUndefined();
+      expect(vypis(v.vystup), prikaz).toContain("používá jiný proces");
+    }
+  });
+
+  it("ren nový název nebere jako cestu", () => {
+    const k = ctx("C:\\Users\\Zak\\Desktop");
+    expect(spust("ren Poznámky.txt ..\\Poznámky.txt", k, "cmd").disk).toBeUndefined();
+    expect(spust("ren Poznámky.txt a*b.txt", k, "cmd").disk).toBeUndefined();
+    const velka = spust("ren Poznámky.txt POZNÁMKY.txt", k, "cmd");
+    expect(existuje(velka.disk!, rozloz("C:\\Users\\Zak\\Desktop\\POZNÁMKY.txt"))).toBe(true);
+  });
+
+  it("move a copy nepřepíše složku ani systémový soubor", () => {
+    const k = ctx();
+    const md = spust("md Downloads\\Škola", k, "cmd");
+    const slozka = spust("move Documents\\Škola Downloads", { ...k, disk: md.disk! }, "cmd");
+    expect(slozka.disk).toBeUndefined();
+    const ini = spust("copy Desktop\\Poznámky.txt Pictures\\desktop.ini", k, "cmd");
+    expect(ini.disk).toBeUndefined();
+    const doWindows = spust("copy Desktop\\Poznámky.txt C:\\Windows", k, "cmd");
+    expect(doWindows.disk).toBeUndefined();
+  });
+
+  it("move složky jinam funguje dál", () => {
+    const k = ctx();
+    const md = spust("md Desktop\\Nova", k, "cmd");
+    const v = spust("move Desktop\\Nova Documents", { ...k, disk: md.disk! }, "cmd");
+    expect(existuje(v.disk!, rozloz("C:\\Users\\Zak\\Documents\\Nova"))).toBe(true);
+    expect(existuje(v.disk!, rozloz("C:\\Users\\Zak\\Desktop\\Nova"))).toBe(false);
   });
 
   it("ren přejmenuje a hlídá kolizi", () => {

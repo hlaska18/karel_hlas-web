@@ -13,6 +13,7 @@ import { Dialog, Tlacitko } from "../ui";
 import { DialogSouboru } from "../DialogSouboru";
 import { useOkno, useSystem } from "../system";
 import {
+  jeChranena,
   najdi,
   najdiSlozku,
   nadrazena,
@@ -66,6 +67,12 @@ export function PoznamkovyBlok() {
     const rodic = nadrazena(kam);
     if (!najdiSlozku(stav.disk, rodic)) return;
     const puvodni = najdi(stav.disk, kam);
+    // Systémový soubor (win.ini) ani složku stejného jména přepsat nejde –
+    // jako ve Windows bez správce se nabídne Uložit jako jinam.
+    if (puvodni && (jeSlozka(puvodni) || jeChranena(stav.disk, kam))) {
+      nastavDialog("ulozit");
+      return;
+    }
     poslat({
       typ: "disk/nastav",
       disk: vloz(stav.disk, rodic, {

@@ -209,7 +209,9 @@ export function Terminal() {
           pridej(`mkdir: ${cile[0]}: Přístup odepřen`);
           return;
         }
-        if (rodic.deti.some((d) => d.jmeno === jmeno)) {
+        // Disk Macu nerozlišuje velká a malá písmena: „mkdir desktop“ v domovské
+        // složce narazí na Desktop. Dřív ho to přepsalo prázdnou složkou.
+        if (!jmeno || rodic.deti.some((d) => d.jmeno.toLowerCase() === jmeno.toLowerCase())) {
           pridej(`mkdir: ${cile[0]}: Soubor už existuje`);
           return;
         }
