@@ -1,0 +1,17 @@
+SCÉNÁŘ UPOUTÁVKY — TABULKA
+Jméno: ____________________   Délka celkem (nejvýše 30 s): ____ s
+
+ZÁBĚR | ČAS (s) | CO JE VIDĚT               | TEXT NA OBRAZOVCE
+------+---------+---------------------------+--------------------------
+  1   |  0–4    |                           |
+  2   |         |                           |
+  3   |         |                           |
+  4   |         |                           |
+  5   |         |                           |
+  6   |         |                           |
+
+KONTROLA
+  [ ] První záběr říká, o co jde.
+  [ ] Je tam datum, čas a místo.
+  [ ] Každý titulek přečtu nahlas dvakrát, než zmizí.
+  [ ] Vím, odkud je každý záběr a hudba.

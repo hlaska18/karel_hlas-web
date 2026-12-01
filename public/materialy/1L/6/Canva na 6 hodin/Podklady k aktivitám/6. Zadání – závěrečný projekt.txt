@@ -1,0 +1,50 @@
+ZÁVĚREČNÝ PROJEKT — ZADÁNÍ
+
+PRACUJETE VE DVOJICI
+Jeden založí návrh a pozve druhého přes sdílení (vpravo nahoře).
+Ke konkrétním prvkům si pište komentáře.
+
+VYBERTE AKCI (smyšlenou, nebo skutečnou školní)
+  výstava prací žáků · charitativní sbírka · turnaj v e-sportu
+  den bez aut · sbírka elektroodpadu · vlastní školní akce
+
+1. KARTA STYLU (první stránka návrhu)
+  Akce a Určeno pro: …
+  Dvě písma: jedno na nadpisy, jedno na text.
+  Čtyři barvy s kódy.
+  Jeden motiv (tvar, ilustrace), který se opakuje.
+Sadu pro značku v Canvě pro vzdělávání zakládá jen správce,
+proto karta stylu.
+
+2. TŘI VÝSTUPY
+  Plakát A4 na výšku.
+  Příspěvek 1080 × 1080 px.
+  Snímek 16 : 9.
+Smíte použít Změnit velikost, ale každý výstup potom zkontrolujte:
+je vidět, co se koná, kdy a kde?
+
+3. TEST PĚTI SEKUND (od jiné dvojice, u každého výstupu)
+Ukaž návrh spolužákovi na pět sekund a pak ho zakryj. Spolužák řekne jen tyhle tři věty:
+  „Nejdřív jsem se podíval/a na …“
+  „Hlavní je podle mě …“
+  „Nejasné mi bylo …“
+Nehodnotí, jestli je to hezké. Porovnej jeho „hlavní“ se svou větou „Čtenář má pochopit“. Když se liší, oprav jednu věc.
+
+PRAVIDLO PRO AI
+AI nástroje, které máte ve třídě povolené, smíte použít. Do
+technického listu napište: který nástroj a na co. Obrázek z AI
+nesmí vypadat jako fotka skutečné akce.
+
+TECHNICKÝ LIST (do sešitu)
+  Kdo co dělal.
+  Odkud jsou obrázky, ikony, hudba.
+  AI: nástroj a na co.
+
+OBHAJOBA (2 minuty ve skupině)
+  Pro koho to je a kde to uvidí?
+  Co je hlavní a jak jste zařídili, že to vynikne?
+  Co jste opravili po testu pěti sekund?
+
+ODEVZDEJTE
+Karta stylu, plakát (PDF), příspěvek (PNG), snímek (PNG nebo PDF),
+technický list. Názvy: Prijmeni1_Prijmeni2_plakat atd.

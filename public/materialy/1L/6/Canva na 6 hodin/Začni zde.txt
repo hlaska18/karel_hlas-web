@@ -1,0 +1,42 @@
+CANVA NA 6 HODIN
+Výukový blok pro střední školu · 6 × 45 minut · téma Grafika a multimédia
+
+CÍL BLOKU
+Žák navrhne plakát, příspěvek, prezentaci a krátké video pro konkrétního
+čtenáře, ověří, že návrh pochopí, a obhájí svá rozhodnutí.
+
+MAPA HODIN
+1. První návrh v Canvě              Pozvánka v PNG a PDF a jedna věta, proč žák zvolil šablonu, nebo prázdné plátno
+2. Písmo a hierarchie               Opravený plakát v PNG, seznam čtyř chyb původního plakátu a zápis z testu pěti sekund
+3. Barvy a obrázky                  Příspěvek v PNG, paleta (čtyři kódy barev), zápis z kontroly v Coblisu a původ obrázku
+4. Prezentace s daty                Prezentace v PPTX (tři snímky) a zápis, co se při otevření v PowerPointu změnilo
+5. Krátké video                     Scénář (tabulka záběrů), video v MP4 a zápis ze zhlédnutí bez zvuku
+6. Závěrečný projekt a obhajoba     Karta stylu, plakát, příspěvek a snímek (PDF nebo PNG) a technický list
+
+JAK TO FUNGUJE
+Každá hodina stojí na smyčce: pro koho to je → udělej → test pěti
+sekund u spolužáka (tři pevné věty) → oprav. Hodiny 2 a 3 začínají
+hotovým špatným příkladem, který žáci nejdřív rozeberou.
+
+POTŘEBNÝ SOFTWARE
+Canva pro vzdělávání (zdarma pro učitele a žáky základních a středních
+škol; učitel se musí ověřit, žáci přijdou na pozvánku). Hodina 4
+potřebuje PowerPoint ze školního Office 365. Hodina 3 coolors.co a
+Coblis (odkazy v bance v Online nástrojích). Nic se neinstaluje.
+
+NEŽ ZAČNEŠ UČIT
+1. Aspoň týden předem se zaregistruj do Canvy pro vzdělávání.
+2. Otevři Pro učitele/Plány hodin a metodika.docx – první strany jsou
+   příprava, licence a AI, pak plán každé hodiny.
+3. Poznámky u snímků prezentace říkají, co na kterém snímku dělat
+   a kolik na to je času.
+4. Kdo Canvu pro vzdělávání nezná, projde kurz Teacher essentials
+   (odkaz v Pro učitele, asi hodina, anglicky).
+
+Žákům dej Pro žáky/Digitální pracovní sešit.docx a Pro žáky/Začni tady.txt.
+
+PŮVOD MATERIÁLŮ
+Obrázky v podkladech (pozvánky, rozbitý plakát, příspěvky) jsou kreslené
+programově pro tuto sadu, bez osob a cizích děl. Akce a data jsou smyšlené.
+Fakta o Canvě (pozvánky, AI pro žáky, export, licence) jsou ověřená
+v nápovědě a licenční smlouvě Canvy v listopadu 2026.

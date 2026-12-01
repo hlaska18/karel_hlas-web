@@ -1,0 +1,27 @@
+PREZENTACE S DATY — ZADÁNÍ
+
+DATA: 4. Data – průzkum na dni otevřených dveří.csv
+Smyšlený průzkum, 86 odpovědí návštěvníků jednoho dne otevřených dveří.
+
+1. NAJDI ZJIŠTĚNÍ
+Do sešitu napiš dvě zjištění jako věty s čísly.
+  Ne: „Jak se o nás dozvěděli“ (to je téma).
+  Ano: „Nejvíc lidí se o škole dozvědělo od …“ (to je zjištění).
+
+2. TŘI SNÍMKY
+Nová prezentace v Canvě.
+  Snímek 1: název a tvoje jméno.
+  Snímky 2 a 3: titulek = zjištění, pod ním sloupcový graf.
+Graf najdeš v nabídce prvků (hledej slovo graf), čísla do něj
+přepiš z CSV.
+  Osa od nuly.
+  Popisky přímo u sloupců.
+  Dole: zdroj, počet odpovědí, že jsou data smyšlená.
+  Mimo graf nejvýše 15 slov na snímek.
+
+3. DO POWERPOINTU
+Stáhnout → PPTX. Otevři soubor v PowerPointu (školní Office 365).
+Zapiš do sešitu, co se změnilo: písmo, graf, barvy, rozložení.
+
+ODEVZDEJ
+Prijmeni_Jmeno_prezentace.pptx a zápis ze sešitu.

@@ -962,6 +962,16 @@ type LessonConfig = {
     /** Krátce, o co v kurzu jde – vidět i u zavřené nabídky. */
     popis: { cs: string; en: string };
     mimo: string[];
+    /**
+     * Další kurzy tématu, každý ve vlastní složce na disku (např. „Canva na
+     * 6 hodin/“ se stejnými podsložkami jako hlavní kurz). Dostanou vlastní
+     * nabídku a vlastní karty lekcí.
+     */
+    dalsi?: {
+      slozka: string;
+      nazev: { cs: string; en: string };
+      popis: { cs: string; en: string };
+    }[];
   };
 };
 
@@ -1005,6 +1015,17 @@ const LESSON_CONFIG: Record<string, LessonConfig> = {
         en: "A complete block of 8 × 45 minutes for secondary school: raster and vector, colour and resolution, formats and compression, photo editing in GIMP, a vector logo in Inkscape, sound and video, an infographic in Excel and PowerPoint, and a final project with a short defence. Slides with speaker notes and activity files for every lesson, plus teaching notes, a student workbook and assessment. Four labs run in the browser with nothing to install. The materials are in Czech.",
       },
       mimo: ["Online nástroje"],
+      dalsi: [
+        {
+          slozka: "Canva na 6 hodin",
+          nazev: { cs: "Canva na 6 hodin", en: "Canva in 6 lessons" },
+          // Podle „Canva na 6 hodin/Začni zde.txt“ (scripts/canva-kurz/obsah.py).
+          popis: {
+            cs: "Blok 6 × 45 minut v Canvě pro vzdělávání: pozvánka, oprava přeplácaného plakátu, příspěvek s ověřenou čitelností a licencí obrázků, prezentace s grafem a exportem do PowerPointu, krátké video s titulky a závěrečný projekt ve dvojicích s obhajobou. Každá hodina končí testem pěti sekund u spolužáka. Prezentace s poznámkami, podklady, metodika, pracovní sešit a hodnocení.",
+            en: "A block of 6 × 45 minutes in Canva for Education: an invitation, fixing a cluttered poster, a social media post checked for readability and image licences, a presentation with a chart exported to PowerPoint, a short video with captions and a final project in pairs with a short defence. Every lesson ends with a five-second test with a classmate. Slides with speaker notes, activity files, teaching notes, a student workbook and assessment. The materials are in Czech.",
+          },
+        },
+      ],
     },
   },
   // Power BI tu mělo skupiny „Úlohy" a „Řešení", které na disku neexistovaly,
@@ -1051,6 +1072,68 @@ function SlotTag({
   );
 }
 
+/**
+ * Rozdělí materiály kurzu na karty lekcí, rozcestník nahoře a zbytek (složky).
+ * Volné soubory v kořeni tématu (typicky „Začni zde") patří NAD lekce –
+ * je to rozcestník, kterým má člověk začít, ne dodatek na konci.
+ *
+ * Podmínka na `it.rozcestnik` tu musí být zvlášť: `isRozcestnik()` dává
+ * těmhle souborům odznak „učitelé", takže na `audience === "both"` neprošly
+ * a padaly mezi extras úplně dolů. V tématech Internet a bezpečnost i Umělá
+ * inteligence stálo „Začni zde" jako poslední položka.
+ */
+function rozdelLekce(items: BankItem[], cfg: LessonConfig) {
+  const map = new Map<number, BankItem[]>();
+  const rest: BankItem[] = [];
+  for (const it of items) {
+    if (
+      (isStudentSlot(it, cfg) || isTeacherSlot(it, cfg)) &&
+      it.lessonNo != null
+    ) {
+      const arr = map.get(it.lessonNo) ?? [];
+      arr.push(it);
+      map.set(it.lessonNo, arr);
+    } else {
+      rest.push(it);
+    }
+  }
+  const lessons = [...map.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([no, its]) => ({ no, items: its }));
+  return {
+    lessons,
+    intro: rest.filter(
+      (it) => it.rozcestnik || (!it.group && it.audience === "both"),
+    ),
+    extras: rest.filter(
+      (it) => !it.rozcestnik && (it.group || it.audience !== "both"),
+    ),
+  };
+}
+
+/**
+ * Materiál z podsložky dalšího kurzu („Canva na 6 hodin › Podklady k
+ * aktivitám") se tváří, jako by ležel v kořeni tématu. Pak ho rozdělí na
+ * lekce stejná pravidla jako hlavní kurz – skupiny se jmenují stejně.
+ */
+function bezSlozkyKurzu(it: BankItem, slozka: string): BankItem {
+  const zkrat = (t?: string) => {
+    if (!t) return undefined;
+    const casti = t.split(" › ");
+    return casti.length > 1 ? casti.slice(1).join(" › ") : undefined;
+  };
+  const cs = zkrat(it.group?.cs);
+  const en = zkrat(it.group?.en);
+  const gs = it.groupSort?.startsWith(`${slozka}/`)
+    ? it.groupSort.slice(slozka.length + 1)
+    : undefined;
+  return {
+    ...it,
+    group: cs ? { cs, en: en ?? cs } : undefined,
+    groupSort: gs,
+  };
+}
+
 /** „Balíčky lekcí": materiály oboru seskupené do karet (žákovský list + učitelská část). */
 function ToolLessons({
   tool,
@@ -1066,57 +1149,41 @@ function ToolLessons({
   onPreview: (it: BankItem) => void;
 }) {
   const cfg = LESSON_CONFIG[tool];
-  const { lessons, intro, extras, venku } = useMemo(() => {
-    const map = new Map<number, BankItem[]>();
-    const rest: BankItem[] = [];
+  const { hlavni, dalsi, venku } = useMemo(() => {
     // Složky mimo obal (např. Online nástroje) jdou bokem celé, i s podsložkami.
     const venku: BankItem[] = [];
+    const hlavniPolozky: BankItem[] = [];
     const mimo = (cfg.obal?.mimo ?? []).map(norm);
+    const kurzy = cfg.obal?.dalsi ?? [];
+    const podleKurzu = kurzy.map(() => [] as BankItem[]);
     for (const it of items) {
       const koren = norm((it.groupSort ?? it.group?.cs ?? "").split("/")[0]);
       if (koren && mimo.includes(koren)) {
         venku.push(it);
         continue;
       }
-      if (
-        (isStudentSlot(it, cfg) || isTeacherSlot(it, cfg)) &&
-        it.lessonNo != null
-      ) {
-        const arr = map.get(it.lessonNo) ?? [];
-        arr.push(it);
-        map.set(it.lessonNo, arr);
-      } else {
-        rest.push(it);
+      const k = kurzy.findIndex((d) => koren === norm(d.slozka));
+      if (k >= 0) {
+        podleKurzu[k].push(bezSlozkyKurzu(it, kurzy[k].slozka));
+        continue;
       }
+      hlavniPolozky.push(it);
     }
-    const lessonsArr = [...map.entries()]
-      .sort((a, b) => a[0] - b[0])
-      .map(([no, its]) => ({ no, items: its }));
-    // Volné soubory v kořeni tématu (typicky „Začni zde") patří NAD lekce –
-    // je to rozcestník, kterým má člověk začít, ne dodatek na konci.
-    //
-    // Podmínka na `it.rozcestnik` tu musí být zvlášť: `isRozcestnik()` dává
-    // těmhle souborům odznak „učitelé", takže na `audience === "both"` neprošly
-    // a padaly mezi extras úplně dolů – přesně naopak, než co říká komentář
-    // nad tím. V tématech Internet a bezpečnost i Umělá inteligence stálo
-    // „Začni zde" jako poslední položka.
     return {
       venku,
-      lessons: lessonsArr,
-      intro: rest.filter(
-        (it) => it.rozcestnik || (!it.group && it.audience === "both"),
-      ),
-      extras: rest.filter(
-        (it) => !it.rozcestnik && (it.group || it.audience !== "both"),
-      ),
+      hlavni: rozdelLekce(hlavniPolozky, cfg),
+      dalsi: kurzy.map((d, i) => ({ kurz: d, ...rozdelLekce(podleKurzu[i], cfg) })),
     };
   }, [items, cfg]);
 
   const obsah = (
+    r: ReturnType<typeof rozdelLekce>,
+    hlavniKurz: boolean,
+  ) => (
     <>
-      {intro.length > 0 && (
+      {r.intro.length > 0 && (
         <ul className="space-y-2.5">
-          {intro.map((it) => (
+          {r.intro.map((it) => (
             <MaterialRow
               key={`${it.href}|${it.audience}|${it.group?.cs ?? ""}`}
               it={it}
@@ -1126,7 +1193,7 @@ function ToolLessons({
           ))}
         </ul>
       )}
-      {lessons.map((l) => (
+      {r.lessons.map((l) => (
         <LessonCard
           key={l.no}
           no={l.no}
@@ -1134,16 +1201,19 @@ function ToolLessons({
           cfg={cfg}
           tool={tool}
           lang={lang}
-          autoOpen={l.no === openLesson}
+          // Odkaz ?lekce=N patří jen hlavnímu kurzu; u dalších by otevřel
+          // stejně číslovanou lekci jiného kurzu, proto ho nenabízejí.
+          autoOpen={hlavniKurz && l.no === openLesson}
+          sdilet={hlavniKurz}
           onPreview={onPreview}
         />
       ))}
-      {extras.length > 0 &&
-        (foldersWorthIt(extras) ? (
-          <ToolFolders items={extras} lang={lang} onPreview={onPreview} />
+      {r.extras.length > 0 &&
+        (foldersWorthIt(r.extras) ? (
+          <ToolFolders items={r.extras} lang={lang} onPreview={onPreview} />
         ) : (
           <ul className="space-y-2.5 pt-1">
-            {extras.map((it) => (
+            {r.extras.map((it) => (
               <MaterialRow
                 key={`${it.href}|${it.audience}|${it.group?.cs ?? ""}`}
                 it={it}
@@ -1156,24 +1226,38 @@ function ToolLessons({
     </>
   );
 
-  if (!cfg.obal) return <div className="mt-4 space-y-2.5">{obsah}</div>;
+  if (!cfg.obal) return <div className="mt-4 space-y-2.5">{obsah(hlavni, true)}</div>;
 
-  const uvnitr =
-    intro.length +
-    extras.length +
-    lessons.reduce((n, l) => n + l.items.length, 0);
+  const pocet = (r: ReturnType<typeof rozdelLekce>) =>
+    r.intro.length +
+    r.extras.length +
+    r.lessons.reduce((n, l) => n + l.items.length, 0);
   return (
     <div className="mt-4 space-y-2.5">
       <ObalLekci
         nazev={cfg.obal.nazev[lang]}
         popis={cfg.obal.popis[lang]}
-        pocet={uvnitr}
+        pocet={pocet(hlavni)}
         // Odkaz na konkrétní lekci (?tema=…&lekce=N) ji musí ukázat.
         autoOpen={openLesson != null}
         lang={lang}
       >
-        {obsah}
+        {obsah(hlavni, true)}
       </ObalLekci>
+      {dalsi.map((d) =>
+        pocet(d) > 0 ? (
+          <ObalLekci
+            key={d.kurz.slozka}
+            nazev={d.kurz.nazev[lang]}
+            popis={d.kurz.popis[lang]}
+            pocet={pocet(d)}
+            autoOpen={false}
+            lang={lang}
+          >
+            {obsah(d, false)}
+          </ObalLekci>
+        ) : null,
+      )}
       {venku.length > 0 && (
         <ToolFolders items={venku} lang={lang} onPreview={onPreview} zaviratelne />
       )}
@@ -1769,11 +1853,14 @@ function LessonCard({
   tool,
   lang,
   autoOpen,
+  sdilet = true,
   onPreview,
 }: {
   no: number;
   items: BankItem[];
   cfg: LessonConfig;
+  /** Tlačítko „zkopírovat odkaz na lekci“ – jen u hlavního kurzu tématu. */
+  sdilet?: boolean;
   tool: string;
   lang: Lang;
   autoOpen: boolean;
@@ -1849,6 +1936,7 @@ function LessonCard({
             </span>
           </span>
         </button>
+        {sdilet && (
         <button
           type="button"
           onClick={handleShare}
@@ -1862,6 +1950,7 @@ function LessonCard({
             <Link2 className="h-4 w-4" />
           )}
         </button>
+        )}
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}

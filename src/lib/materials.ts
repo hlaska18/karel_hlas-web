@@ -217,6 +217,29 @@ const NAME_EN: Record<string, string> = {
   // Umělá inteligence: hostované materiály nahrazene odkazem na kurz Elements of AI
   "Kurz Elements of AI": "The Elements of AI course",
   "Online nástroje": "Online tools",
+  // Grafika a multimédia: kurz Canva na 6 hodin (30. 11. 2026)
+  "Canva na 6 hodin": "Canva in 6 lessons",
+  "První návrh v Canvě": "First design in Canva",
+  "Písmo a hierarchie": "Type and hierarchy",
+  "Barvy a obrázky": "Colour and images",
+  "Prezentace s daty": "Presenting data",
+  "Krátké video": "A short video",
+  "Závěrečný projekt a obhajoba": "Final project and defence",
+  "Zadání – pozvánka": "Assignment – invitation",
+  "Zadání – oprav plakát": "Assignment – fix the poster",
+  "Zadání – příspěvek": "Assignment – social media post",
+  "Zadání – prezentace s daty": "Assignment – presenting data",
+  "Zadání – upoutávka": "Assignment – teaser video",
+  "Zadání – závěrečný projekt": "Assignment – final project",
+  "Pozvánka A": "Invitation A",
+  "Pozvánka B": "Invitation B",
+  "Pozvánka C": "Invitation C",
+  "Rozbitý plakát": "Broken poster",
+  "Příspěvek A": "Post A",
+  "Příspěvek B": "Post B",
+  "Data – průzkum na dni otevřených dveří": "Data – open day survey",
+  "Scénář – tabulka": "Storyboard – table",
+  "Hodnocení, test a řešení": "Assessment, test and solutions",
   "HTML a CSS základy": "HTML and CSS basics",
   "Vibecoding": "Vibe coding",
   // Excel: sbírka úloh z Katedry informatiky PF JU (vedle cvičebnice)
@@ -942,6 +965,10 @@ export function getBankItems(): BankItem[] {
       a.topicNo - b.topicNo ||
       // soubory ze stejné složky (skupiny) drží u sebe, až pak podle názvu
       byName(a.groupSort ?? a.group?.cs ?? "", b.groupSort ?? b.group?.cs ?? "") ||
+      // Ve složce se soubory i odkazy (Canva na 6 hodin › Pro učitele) jdou
+      // nejdřív vlastní dokumenty k hodinám, odkazy ven až pod ně, pohromadě
+      // (Karel 30. 11. 2026). Jinak by je promíchala abeceda.
+      Number(a.kind === "link") - Number(b.kind === "link") ||
       (a.sourceOrder ?? 0) - (b.sourceOrder ?? 0) ||
       // Laboratoř stojí v lekci první. Bez tohohle o jejím místě rozhodovala
       // abeceda: v „Rastrová a vektorová grafika" vyšla první, ve „Formáty

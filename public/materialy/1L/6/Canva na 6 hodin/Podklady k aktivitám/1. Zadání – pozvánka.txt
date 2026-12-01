@@ -1,0 +1,32 @@
+POZVÁNKA NA DEN OTEVŘENÝCH DVEŘÍ — ZADÁNÍ
+
+PŘIPOJ SE DO TŘÍDY
+Otevři odkaz na pozvánku od vyučujícího. Kdo nemá e-mail, připojí se
+kódem pozvánky z tabule. Kód se sám mění každé 4 hodiny, opiš ho hned.
+
+ÚDAJE (smyšlená akce)
+  Co:        Den otevřených dveří
+  Kdy:       sobota 4. prosince 2027, 9.00–13.00
+  Kde:       hlavní budova školy, vchod z nádvoří
+  Pro koho:  žáci 8. a 9. tříd a jejich rodiče
+  Navíc:     prohlídka dílen a laboratoří, ukázky práce žáků,
+             otázky k přijímačkám; bez přihlášení, vstup zdarma
+
+ÚKOL
+1. Založ nový návrh A4 na výšku.
+2. Vyber šablonu, nebo začni s prázdným plátnem. Ze šablony smaž
+   všechny cizí texty.
+3. Dej na pozvánku všechny čtyři údaje: co, kdy, kde, pro koho.
+4. Přidej jeden obrázek nebo tvar. Obrázky jen z Canvy nebo vlastní.
+
+PRAVIDLA
+  Nadpis a datum musí být vidět na první pohled.
+  Nejvýše dvě písma.
+  Nic nesmí nechtěně přesahovat přes okraj.
+
+ULOŽ
+Stáhnout → PNG. Pak ještě jednou Stáhnout → Standardní PDF.
+Oba soubory pojmenuj Prijmeni_Jmeno_pozvanka.
+
+DO PRACOVNÍHO SEŠITU
+Jedna věta: proč jsi zvolil/a šablonu, nebo prázdné plátno.
