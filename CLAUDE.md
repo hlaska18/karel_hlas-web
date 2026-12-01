@@ -713,8 +713,13 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - career-ops: open-source (MIT) agent pro hledání práce, běží lokálně v AI CLI (Claude Code, Codex, OpenCode).
   V „Na co pozor“: je pro dospělé, terminál a účet u AI, věkové limity (Claude 18+), životopis odchází poskytovateli
   AI, web a návody jen anglicky, portály hlavně zahraniční. Ověřeno na webu projektu 13. 11.
-- V hlavičce na počítači Poradenství **není** (šestá pilulka se nevejde, popisky se lámaly), jen v mobilním menu.
-  Na šířce 1024 px se lámou popisky pilulek už teď (stav před sekcí).
+- **Horní lišta je od 1. 12. 2026 jedno tlačítko „☰ Menu“ i na počítači** (Karel vybral ze šesti variant:
+  stejné pilulky, segmentová lišta, dlaždice, jen text, 3 + Více, Menu). Šest pilulek včetně Poradenství se
+  s plnými názvy nevešlo a s krátkými měly různou šířku. Nabídka (`Header.tsx`, `#hlavni-nabidka`) má plné
+  názvy sekcí s ikonami, zavře se klikem jinam, výběrem i Esc (fokus zpět na tlačítko). Mobilní menu beze změny.
+- Certifikáty v `public/certs` (odkazy v O mně) mají hlavičku `X-Robots-Tag: noindex` (next.config.mjs) –
+  Seznam je 1. 12. ukazoval ve výsledcích s názvem „68a9396ef063“. Seznam web jinak indexuje (úvod, simulátory,
+  NETLAB, DBLAB, /soukromi); Seznam Webmaster zatím nezaložený, k zobrazení ve výsledcích není potřeba.
 
 ### Po externí kontrole webu (15. 11. 2026)
 - Karel přinesl kontrolu (14. 11.), udělal jsem body 1 a 3 z mého doporučení. Úlohy, texty ani formát kódů beze změny.

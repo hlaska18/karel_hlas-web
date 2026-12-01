@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Layers, Library, Mail, Menu, Sparkles, User, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Compass, Layers, Library, Mail, Menu, Sparkles, User, X } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { ICON_BUTTON } from "@/lib/styles";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LangToggle } from "@/components/LangToggle";
 import { Mark } from "@/components/Mark";
 import { zabalitVse } from "@/lib/zabalit";
-import InteractiveHoverButton from "@/components/ui/interactive-hover-button";
 
 export function Header() {
   const { tr } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [nabidka, setNabidka] = useState(false);
+  const nabidkaRef = useRef<HTMLDivElement>(null);
+  const nabidkaTlacitko = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -22,16 +24,35 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Nabídka na počítači se zavře klikem jinam a klávesou Esc (fokus se vrátí na tlačítko).
+  useEffect(() => {
+    if (!nabidka) return;
+    const klik = (e: MouseEvent) => {
+      if (!nabidkaRef.current?.contains(e.target as Node)) setNabidka(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setNabidka(false);
+        nabidkaTlacitko.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", klik);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("mousedown", klik);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [nabidka]);
+
   // One-page: všechno jsou kotvy na téže stránce, v pořadí sekcí 01–06.
+  const ik = "h-4 w-4";
   const links = [
-    { href: "#banka", label: tr.nav.bank },
-    { href: "#jinam", label: tr.cross.kicker },
-    { href: "#ai-hub", label: tr.aihub.kicker },
-    // Poradenství (13. 11. 2026) je jen v mobilním menu: šestá pilulka se do
-    // lišty na počítači nevejde (obsah má pevnou šířku, popisky se lámaly).
-    { href: "#poradenstvi", label: tr.poradenstvi.kicker },
-    { href: "#about", label: tr.nav.about },
-    { href: "#contact", label: tr.nav.contact },
+    { href: "#banka", label: tr.nav.bank, icon: <Library className={ik} /> },
+    { href: "#jinam", label: tr.cross.kicker, icon: <Layers className={ik} /> },
+    { href: "#ai-hub", label: tr.aihub.kicker, icon: <Sparkles className={ik} /> },
+    { href: "#poradenstvi", label: tr.poradenstvi.kicker, icon: <Compass className={ik} /> },
+    { href: "#about", label: tr.nav.about, icon: <User className={ik} /> },
+    { href: "#contact", label: tr.nav.contact, icon: <Mail className={ik} /> },
   ];
 
   return (
@@ -57,41 +78,40 @@ export function Header() {
           </span>
         </a>
 
-        {/* Desktop nav – stejná pilulková tlačítka jako v úvodu (InteractiveHoverButton) */}
-        <div className="hidden items-center gap-2.5 lg:flex">
-          <InteractiveHoverButton
-            href="#banka"
-            text={tr.nav.bank}
-            size="sm"
-            icon={<Library className="h-4 w-4" />}
-          />
-          <InteractiveHoverButton
-            href="#jinam"
-            text={tr.cross.kicker}
-            size="sm"
-            icon={<Layers className="h-4 w-4" />}
-          />
-          <InteractiveHoverButton
-            href="#ai-hub"
-            text={tr.aihub.kicker}
-            size="sm"
-            icon={<Sparkles className="h-4 w-4" />}
-          />
-          <InteractiveHoverButton
-            href="#about"
-            text={tr.nav.about}
-            size="sm"
-            icon={<User className="h-4 w-4" />}
-          />
-          <InteractiveHoverButton
-            href="#contact"
-            text={tr.nav.contact}
-            size="sm"
-            icon={<Mail className="h-4 w-4" />}
-          />
-        </div>
-
         <div className="flex items-center gap-2">
+          {/* Na počítači jedno tlačítko Menu s rozbalovací nabídkou všech sekcí
+              (Karel 1. 12. 2026 vybral ze šesti variant; šest pilulek se s plnými
+              názvy nevešlo a s krátkými měly různou šířku). */}
+          <div ref={nabidkaRef} className="relative hidden lg:block">
+            <button
+              ref={nabidkaTlacitko}
+              type="button"
+              onClick={() => setNabidka((v) => !v)}
+              aria-expanded={nabidka}
+              aria-controls="hlavni-nabidka"
+              className="inline-flex min-h-[40px] w-[7rem] items-center justify-center gap-1.5 rounded-full border border-black/10 bg-white/60 px-4 text-[0.8125rem] font-semibold text-zinc-800 backdrop-blur-md transition hover:border-accent-500/40 dark:border-white/15 dark:bg-white/10 dark:text-zinc-100"
+            >
+              {nabidka ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />} Menu
+            </button>
+            {nabidka && (
+              <div
+                id="hlavni-nabidka"
+                className="glass absolute right-0 top-full mt-2 flex w-64 flex-col gap-0.5 rounded-karta !bg-white/95 p-2 dark:!bg-zinc-900/95"
+              >
+                {links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setNabidka(false)}
+                    className="flex items-center gap-3 rounded-ovladac px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-accent-500/10 hover:text-accent-700 dark:text-zinc-100 dark:hover:bg-white/10 dark:hover:text-accent-300"
+                  >
+                    <span className="text-accent-600 dark:text-accent-400">{l.icon}</span>
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
           <LangToggle />
           <ThemeToggle />
           <button

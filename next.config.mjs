@@ -24,7 +24,13 @@ const nextConfig = {
     "/*": ["public/materialy/**/*"],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Certifikáty z O mně: odkaz funguje dál, ale do vyhledávačů nepatří
+      // (Seznam je 1. 12. 2026 ukazoval s názvem „68a9396ef063“). Hlavička,
+      // ne robots.txt – zákaz procházení by noindex robotům zatajil.
+      { source: "/certs/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
   },
   // Síť se 3. 11. 2026 přestěhovala ze simulátoru Windows do vlastní dílny.
   // Starý odkaz může být v zadáních, proto vede dál. Dočasné přesměrování:
