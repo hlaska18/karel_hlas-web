@@ -69,8 +69,34 @@ export async function readPptx(url: string): Promise<Slide[]> {
   return (await readPptxData(await res.arrayBuffer())).slides;
 }
 
-/** Text snímků, poznámky a poměr stran snímku (výška / šířka). */
-async function readPptxData(data: ArrayBuffer): Promise<{ slides: Slide[]; ratio: number }> {
+function odescapuj(s: string): string {
+  return s
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
+/**
+ * Prostrkání písmen běhů textu (`a:rPr spc`, setiny bodu) podle jejich textu.
+ * Canva dává nadpisům záporné prostrkání; pptx-preview ho nečte, nadpis vyšel
+ * širší než v PowerPointu a dlouhé slovo se rozlomilo („Kybernetick/é“).
+ */
+function prostrkaniBehu(xml: string): Map<string, number> {
+  const mapa = new Map<string, number>();
+  for (const m of xml.matchAll(/<a:r>([\s\S]*?)<\/a:r>/g)) {
+    const spc = Number(m[1].match(/<a:rPr\b[^>]*\bspc="(-?\d+)"/)?.[1]);
+    const text = m[1].match(/<a:t[^>]*>([\s\S]*?)<\/a:t>/)?.[1];
+    if (spc && text) mapa.set(odescapuj(text), spc / 100);
+  }
+  return mapa;
+}
+
+/** Text snímků, poznámky, prostrkání a poměr stran snímku (výška / šířka). */
+async function readPptxData(
+  data: ArrayBuffer,
+): Promise<{ slides: Slide[]; ratio: number; prostrkani: Map<string, number>[] }> {
   await nactiKnihovnu("jszip");
   const JSZip = (window as unknown as { JSZip?: JsZipGlobal }).JSZip;
   if (!JSZip) throw new Error("JSZip se nenačetlo");
@@ -81,9 +107,12 @@ async function readPptxData(data: ArrayBuffer): Promise<{ slides: Slide[]; ratio
     .sort((a, b) => slideNo(a) - slideNo(b));
 
   const slides: Slide[] = [];
+  const prostrkani: Map<string, number>[] = [];
   for (const path of paths) {
     const no = slideNo(path);
-    const lines = textLines((await zip.file(path)!.async("string")) ?? "");
+    const xml = (await zip.file(path)!.async("string")) ?? "";
+    const lines = textLines(xml);
+    prostrkani.push(prostrkaniBehu(xml));
 
     // Poznámky přiřazujeme podle vztahu snímku, ne podle čísla – u ručně
     // přeskládaných prezentací notesSlideN neodpovídá slideN.
@@ -105,7 +134,7 @@ async function readPptxData(data: ArrayBuffer): Promise<{ slides: Slide[]; ratio
   const pres = zip.file("ppt/presentation.xml");
   const sz = pres ? (await pres.async("string")).match(/<p:sldSz cx="(\d+)" cy="(\d+)"/) : null;
   if (sz && Number(sz[1]) > 0) ratio = Number(sz[2]) / Number(sz[1]);
-  return { slides, ratio };
+  return { slides, ratio, prostrkani };
 }
 
 const NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main";
@@ -125,12 +154,45 @@ async function normalizePptx(data: ArrayBuffer): Promise<ArrayBuffer> {
   let changed = false;
   for (const path of parts) {
     const xml = await zip.file(path)!.async("string");
-    if (!xml.includes("defRPr")) continue;
+    if (!xml.includes("defRPr") && !xml.includes("spcPts") && !xml.includes("spAutoFit")) continue;
     const doc = new DOMParser().parseFromString(xml, "application/xml");
     if (doc.getElementsByTagName("parsererror").length) continue;
     let touched = false;
+    // Prohlížeč kreslí text o 1–2 % širší než PowerPoint. Canva dělá textová
+    // pole přesně na šířku textu (`a:spAutoFit`), takže se v náhledu nadpis,
+    // který v PowerPointu vyjde na řádek, zalomil („ZAČN/I“). Poli přidáme 3 %.
+    for (const fit of Array.from(doc.getElementsByTagNameNS(NS_A, "spAutoFit"))) {
+      const sp = fit.parentElement?.parentElement?.parentElement;
+      const xfrm = sp && Array.from(sp.getElementsByTagNameNS(NS_A, "xfrm"))[0];
+      const off = xfrm && Array.from(xfrm.children).find((c) => c.localName === "off");
+      const ext = xfrm && Array.from(xfrm.children).find((c) => c.localName === "ext");
+      const cx = Number(ext?.getAttribute("cx"));
+      if (!off || !ext || !(cx > 0)) continue;
+      const navic = Math.round(cx * 0.03);
+      const algn = sp.getElementsByTagNameNS(NS_A, "pPr")[0]?.getAttribute("algn");
+      const posun = algn === "ctr" ? navic / 2 : algn === "r" ? navic : 0;
+      ext.setAttribute("cx", String(cx + navic));
+      if (posun) off.setAttribute("x", String(Math.round(Number(off.getAttribute("x")) - posun)));
+      touched = true;
+    }
     for (const p of Array.from(doc.getElementsByTagNameNS(NS_A, "p"))) {
       const pPr = Array.from(p.children).find((c) => c.localName === "pPr");
+      // Řádkování v bodech (`a:lnSpc/a:spcPts`, píše ho Canva) knihovna nezná
+      // a dá řádku výšku 1,0 – vysoký nadpis pak přetekl do textu pod ním.
+      // Převedeme ho na násobek velikosti písma (`spcPct`), ten knihovna čte.
+      const lnSpc = pPr && Array.from(pPr.children).find((c) => c.localName === "lnSpc");
+      const pts = lnSpc && Array.from(lnSpc.children).find((c) => c.localName === "spcPts");
+      if (lnSpc && pts) {
+        const prvni = Array.from(p.getElementsByTagNameNS(NS_A, "rPr"))[0];
+        const sz = Number(prvni?.getAttribute("sz"));
+        const val = Number(pts.getAttribute("val"));
+        if (sz > 0 && val > 0) {
+          const pct = doc.createElementNS(NS_A, "a:spcPct");
+          pct.setAttribute("val", String(Math.round((val / sz) * 100000)));
+          lnSpc.replaceChild(pct, pts);
+          touched = true;
+        }
+      }
       const def = pPr && Array.from(pPr.children).find((c) => c.localName === "defRPr");
       if (!def) continue;
       for (const r of Array.from(p.children).filter((c) => c.localName === "r" || c.localName === "fld")) {
@@ -158,6 +220,63 @@ async function normalizePptx(data: ArrayBuffer): Promise<ArrayBuffer> {
 }
 
 /**
+ * Načte do stránky písma vložená v prezentaci (`p:embeddedFontLst`), aby
+ * náhled vypadal jako v PowerPointu. Canva je ukládá jako EOT
+ * (`ppt/fonts/*.fntdata`): hlavička + čisté TrueType data. Komprimované
+ * (MTX) písmo přeskočíme, zašifrované (XOR 0x50) rozšifrujeme.
+ * Bez toho prohlížeč písmo neznal a kreslil patkové Times.
+ */
+async function nactiVlozenaPisma(data: ArrayBuffer): Promise<void> {
+  if (typeof FontFace === "undefined") return;
+  await nactiKnihovnu("jszip");
+  const JSZip = (window as unknown as { JSZip?: JsZipGlobal }).JSZip;
+  if (!JSZip) return;
+  const zip = await JSZip.loadAsync(data);
+  const pres = await zip.file("ppt/presentation.xml")?.async("string");
+  const rels = await zip.file("ppt/_rels/presentation.xml.rels")?.async("string");
+  if (!pres || !rels || !pres.includes("embeddedFont")) return;
+  type JsZipBin = { async(type: "arraybuffer"): Promise<ArrayBuffer> };
+  const ulohy: Promise<unknown>[] = [];
+  for (const m of pres.matchAll(/<p:embeddedFont>([\s\S]*?)<\/p:embeddedFont>/g)) {
+    const typeface = m[1].match(/typeface="([^"]+)"/)?.[1];
+    if (!typeface) continue;
+    const jmeno = typeface.replace(/&amp;/g, "&");
+    for (const [, styl, rid] of m[1].matchAll(/<p:(regular|bold|italic|boldItalic) r:id="([^"]+)"/g)) {
+      const cil = rels.match(new RegExp(`Id="${rid}"[^>]*Target="([^"]+)"`))?.[1]
+        ?? rels.match(new RegExp(`Target="([^"]+)"[^>]*Id="${rid}"`))?.[1];
+      const soubor = cil && (zip.file(`ppt/${cil.replace(/^\/?ppt\//, "")}`) as unknown as JsZipBin | null);
+      if (!soubor) continue;
+      ulohy.push(
+        soubor.async("arraybuffer").then(async (buf) => {
+          const v = new DataView(buf);
+          if (buf.byteLength < 82) return;
+          const eotSize = v.getUint32(0, true);
+          const fontSize = v.getUint32(4, true);
+          const flags = v.getUint32(12, true);
+          const jeEot = eotSize === buf.byteLength && v.getUint16(34, true) === 0x504c;
+          let ttf: Uint8Array;
+          if (jeEot) {
+            if (flags & 0x4) return; // MTX komprese neumíme
+            ttf = new Uint8Array(buf.slice(eotSize - fontSize));
+            if (flags & 0x10000000) ttf = ttf.map((b) => b ^ 0x50);
+          } else {
+            ttf = new Uint8Array(buf); // obyčejné TTF/OTF
+          }
+          const tucne = styl === "bold" || styl === "boldItalic";
+          const kurziva = styl === "italic" || styl === "boldItalic";
+          const ff = new FontFace(jmeno, ttf.buffer as ArrayBuffer, {
+            weight: tucne ? "700" : "400",
+            style: kurziva ? "italic" : "normal",
+          });
+          document.fonts.add(await ff.load());
+        }).catch(() => {}),
+      );
+    }
+  }
+  await Promise.all(ulohy);
+}
+
+/**
  * Vykreslí snímky do `container` a pod každý přidá poznámky pro vyučujícího.
  * Vrací úklid (odebrání vykreslených snímků).
  */
@@ -170,7 +289,11 @@ export async function renderPptx(
   const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`Soubor se nepodařilo stáhnout (${res.status})`);
   const data = await res.arrayBuffer();
-  const [{ slides, ratio }] = await Promise.all([readPptxData(data.slice(0)), nactiKnihovnu("pptx")]);
+  const [{ slides, ratio, prostrkani }] = await Promise.all([
+    readPptxData(data.slice(0)),
+    nactiKnihovnu("pptx"),
+    nactiVlozenaPisma(data.slice(0)).catch(() => {}),
+  ]);
   const g = (window as unknown as { pptxPreview?: PptxGlobal }).pptxPreview;
   if (!g) throw new Error("pptx-preview se nenačetlo");
 
@@ -191,7 +314,25 @@ export async function renderPptx(
   wrapper.style.overflow = "visible";
   wrapper.style.background = "transparent";
 
+  // Písmo, které v souboru vložené není a prohlížeč ho nezná, by spadlo na
+  // patkové Times. Doplníme bezpatkovou zálohu (30. 11. 2026, prezentace z Canvy).
+  wrapper.querySelectorAll<HTMLElement>("[style*='font-family']").forEach((el) => {
+    const f = el.style.fontFamily;
+    if (f && !/sans-serif|serif|monospace/.test(f)) {
+      el.style.fontFamily = `${f}, Calibri, "Segoe UI", Arial, sans-serif`;
+    }
+  });
+
   wrapper.querySelectorAll<HTMLElement>(".pptx-preview-slide-wrapper").forEach((el, i) => {
+    // Snímek se kreslí v bodech (1 pt = 1 px před zmenšením), proto px.
+    const mapa = prostrkani[i];
+    if (mapa?.size) {
+      el.querySelectorAll<HTMLElement>("span").forEach((s) => {
+        if (s.children.length) return;
+        const v = mapa.get(s.textContent ?? "");
+        if (v) s.style.letterSpacing = `${v}px`;
+      });
+    }
     el.style.boxShadow = "0 1px 4px rgba(0,0,0,.25)";
     const notes = slides[i]?.notes ?? [];
     if (!notes.length) return;
