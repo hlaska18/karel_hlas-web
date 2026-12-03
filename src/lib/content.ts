@@ -131,6 +131,11 @@ export const BADGES: Badge[] = [
   // Nejnovější nahoře – seznam se čte odshora a nejčerstvější odznak má být
   // první, co člověk uvidí.
   {
+    src: "/images/badges/teacher-essentials.png",
+    alt: "Canva: Teacher Essentials",
+    href: "/certs/teacher-essentials.pdf",
+  },
+  {
     src: "/images/badges/minecraft-ambassador.png",
     alt: "Minecraft Education: Minecraft Ambassador",
     href: "https://education.minecraft.net/en-us/community/minecraft-ambassador",
@@ -163,7 +168,7 @@ export const BADGES: Badge[] = [
   {
     src: "/images/badges/ai-skills-for-students.png",
     alt: "Canva: AI skills for students",
-    href: "https://www.canva.com/design-school/courses/ai-skills-for-students-course",
+    href: "/certs/ai-skills-for-students.pdf",
   },
   {
     src: "/images/badges/ai-ve-vyuce.png",
