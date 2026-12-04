@@ -820,7 +820,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Karel (výjimka z režimu údržby, jen text): popis říká, že simulace soubory jen přejmenovala a skutečný
   ransomware mění i obsah; místo „šifruje dál“ je „může přejmenovávat další soubory“ (program přejmenuje jednou
   při spuštění, pak jen běží). Id, kontrola úlohy i kód beze změny. Ve výzvě na ploše (`VYZVA_TEXT` ve virus.ts)
-  je „U skutečného útoku soubory většinou vrátí jen záloha“ (dřív „jediná věc, která tohle vrátí zpátky“).
+  Karlovo znění: přejmenování pomůže pouze v simulaci, při skutečném útoku je nejspolehlivější nepoškozená záloha,
+  někdy existuje dešifrovací nástroj (dřív „Záloha je jediná věc, která tohle vrátí zpátky“).
 
 ## Otevřené / nápady (nic naléhavého)
 

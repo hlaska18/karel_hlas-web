@@ -88,7 +88,9 @@ CO SI Z TOHO ODNÉST
 1. Přípona říká, co soubor JE. Když je schovaná, nevidíš to.
    Zapni si zobrazení přípon a podívej se na název ještě jednou.
 2. Program umí všechno, co umíš ty. Antivirus není záruka.
-3. U skutečného útoku soubory většinou vrátí jen záloha.
+3. Přejmenování souborů pomůže pouze v této simulaci. Při skutečném útoku
+   je nejspolehlivější cestou obnovy nepoškozená záloha; někdy existuje
+   také dešifrovací nástroj.
 
 CO TEĎ
 - Ve Správci úloh (pravým tlačítkem na hlavní panel) najdi proces ${PROCES} a ukonči ho.
