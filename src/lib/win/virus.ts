@@ -88,7 +88,7 @@ CO SI Z TOHO ODNÉST
 1. Přípona říká, co soubor JE. Když je schovaná, nevidíš to.
    Zapni si zobrazení přípon a podívej se na název ještě jednou.
 2. Program umí všechno, co umíš ty. Antivirus není záruka.
-3. Záloha je jediná věc, která tohle vrátí zpátky.
+3. U skutečného útoku soubory většinou vrátí jen záloha.
 
 CO TEĎ
 - Ve Správci úloh (pravým tlačítkem na hlavní panel) najdi proces ${PROCES} a ukonči ho.

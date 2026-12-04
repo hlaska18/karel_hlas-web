@@ -819,8 +819,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 ### Windows: úloha „Ukliď po škodlivém programu“ (4. 12. 2026)
 - Karel (výjimka z režimu údržby, jen text): popis říká, že simulace soubory jen přejmenovala a skutečný
   ransomware mění i obsah; místo „šifruje dál“ je „může přejmenovávat další soubory“ (program přejmenuje jednou
-  při spuštění, pak jen běží). Id, kontrola úlohy i kód beze změny. Text výzvy na ploše (`VYZVA_TEXT` ve virus.ts)
-  dál tvrdí „Záloha je jediná věc, která tohle vrátí zpátky“ – Karel zatím nerozhodl.
+  při spuštění, pak jen běží). Id, kontrola úlohy i kód beze změny. Ve výzvě na ploše (`VYZVA_TEXT` ve virus.ts)
+  je „U skutečného útoku soubory většinou vrátí jen záloha“ (dřív „jediná věc, která tohle vrátí zpátky“).
 
 ## Otevřené / nápady (nic naléhavého)
 
