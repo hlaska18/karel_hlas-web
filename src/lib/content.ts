@@ -136,6 +136,11 @@ export const BADGES: Badge[] = [
     href: "/certs/teacher-essentials.pdf",
   },
   {
+    src: "/images/badges/ai-skills-for-students.png",
+    alt: "Canva: AI skills for students",
+    href: "/certs/ai-skills-for-students.pdf",
+  },
+  {
     src: "/images/badges/minecraft-ambassador.png",
     alt: "Minecraft Education: Minecraft Ambassador",
     href: "https://education.minecraft.net/en-us/community/minecraft-ambassador",
@@ -164,11 +169,6 @@ export const BADGES: Badge[] = [
     src: "/images/badges/anthropic-teaching-ai-fluency.png",
     alt: "Anthropic: Teaching AI Fluency",
     href: "https://verify.skilljar.com/c/v7uvcqdjfgm9",
-  },
-  {
-    src: "/images/badges/ai-skills-for-students.png",
-    alt: "Canva: AI skills for students",
-    href: "/certs/ai-skills-for-students.pdf",
   },
   {
     src: "/images/badges/ai-ve-vyuce.png",

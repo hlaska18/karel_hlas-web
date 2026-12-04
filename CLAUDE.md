@@ -19,6 +19,8 @@ konci práce ho aktualizuj, ať ví i další relace.
 - Piš česky a tykej. Odpovídej věcně, bez omáčky.
 - Commity česky **bez diakritiky**, na konci řádek
   `Co-Authored-By: Claude <noreply@anthropic.com>`.
+- **Hotovou práci rovnou commitni, neptej se** (Karel 4. 12. 2026). Platí pro commit, ne pro push.
+  Nedodělané věci a varianty k výběru necommituj.
 - Na main pushuje Karel přes GitHub Desktop. Bez jeho výslovného pokynu
   na main nepushuj (každý push jde rovnou na web).
 - **Simulátor Windows neměň** bez výslovné žádosti (ani sdílené komponenty,
