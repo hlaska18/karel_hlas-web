@@ -816,6 +816,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Zátěžový test `src/lib/win/odolnost.test.ts`: tisíce náhodných příkazů a operací, kontroluje pád, strom
   a že nic nezmizelo bez mazání. Proti verzi před opravou padá hned. Commitnuto 1. 12. 2026, nepushnuto.
 
+### Windows: úloha „Ukliď po škodlivém programu“ (4. 12. 2026)
+- Karel (výjimka z režimu údržby, jen text): popis říká, že simulace soubory jen přejmenovala a skutečný
+  ransomware mění i obsah; místo „šifruje dál“ je „může přejmenovávat další soubory“ (program přejmenuje jednou
+  při spuštění, pak jen běží). Id, kontrola úlohy i kód beze změny. Text výzvy na ploše (`VYZVA_TEXT` ve virus.ts)
+  dál tvrdí „Záloha je jediná věc, která tohle vrátí zpátky“ – Karel zatím nerozhodl.
+
 ## Otevřené / nápady (nic naléhavého)
 
 - Karel si může projít PDF náhledy plánů a listů hodin 1, 4, 6 (vyexportované

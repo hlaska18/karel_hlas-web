@@ -596,9 +596,9 @@ export const UKOLY: Ukol[] = [
     skupina: "Delší úlohy",
     nazev: "Ukliď po škodlivém programu",
     popis:
-      "Když jsi spustil ten podezřelý soubor: ukonči jeho proces ve Správci úloh, vrať souborům původní příponu a smaž výzvu k výkupnému i samotnou návnadu.",
+      "Když jsi spustil ten podezřelý soubor: ukonči jeho proces ve Správci úloh, vrať souborům původní příponu a smaž výzvu k výkupnému i samotnou návnadu. V této simulaci program soubory jen přejmenoval. Skutečný vyděračský program (ransomware) mění i jejich obsah, takže pouhé přejmenování k obnově nestačí.",
     kroky: [
-      "Pravým tlačítkem na hlavní panel → Správce úloh. Ukonči proces toho podezřelého programu – dokud běží, šifruje dál.",
+      "Pravým tlačítkem na hlavní panel → Správce úloh. Ukonči proces toho podezřelého programu – dokud běží, může přejmenovávat další soubory.",
       "V Průzkumníku najdi soubory, kterým na konci názvu přibyla cizí přípona.",
       "Každý přejmenuj tak, že tu přidanou příponu smažeš a necháš původní název.",
       "Smaž z plochy soubor s výzvou k výkupnému.",

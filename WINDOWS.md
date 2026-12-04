@@ -154,6 +154,9 @@ položky, které na disku byly od začátku. Nikdo tedy nepřijde o vlastní pr�
 
 Jak z toho ven:
  - Správce úloh (Ctrl+Shift+Esc) → svhost.exe → Ukončit úlohu,
+ - smazat souborům přidanou příponu. Jde to JEN V SIMULACI, protože se mění
+   pouze název. Skutečný ransomware mění i obsah a přejmenování nepomůže –
+   úloha to žákům říká, stojí za to to říct i nahlas,
  - komu se povedlo Dokumenty předtím zazálohovat do ZIPu, rozbalí si je zpátky.
 
 DOPORUČENÉ POŘADÍ V HODINĚ: nejdřív nechat žáky udělat zálohu, teprve potom
