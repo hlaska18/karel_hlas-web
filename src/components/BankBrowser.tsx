@@ -167,9 +167,11 @@ type Interaktivni = {
   cesta: string;
   popis: Record<Lang, string>;
   cta: Record<Lang, string>;
+  /** Cizí web (celá adresa): otevře se v nové kartě a bez `?z=en`. */
+  cizi?: boolean;
 };
 
-const TOOL_INTERACTIVE: Record<string, Interaktivni> = {
+const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
   Databáze: {
     cesta: "/sql",
     popis: {
@@ -178,14 +180,27 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni> = {
     },
     cta: { cs: "Otevřít DBLAB", en: "Open DBLAB" },
   },
-  "Digitální gramotnost": {
-    cesta: "/sitova-dilna",
-    popis: {
-      cs: "NETLAB, síťová dílna: oprav porouchaný internet, zapoj nový router a vyžeň cizí zařízení z Wi-Fi. Přímo v prohlížeči, nic se neinstaluje.",
-      en: "NETLAB, a network workshop: fix a broken internet connection, plug in a new router and kick a stranger off the Wi-Fi. Right in your browser, nothing to install. The workshop is in Czech.",
+  "Digitální gramotnost": [
+    {
+      cesta: "/sitova-dilna",
+      popis: {
+        cs: "NETLAB, síťová dílna: oprav porouchaný internet, zapoj nový router a vyžeň cizí zařízení z Wi-Fi. Přímo v prohlížeči, nic se neinstaluje.",
+        en: "NETLAB, a network workshop: fix a broken internet connection, plug in a new router and kick a stranger off the Wi-Fi. Right in your browser, nothing to install. The workshop is in Czech.",
+      },
+      cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
     },
-    cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
-  },
+    // Karel 7. 12. 2026: „dej to za netlab“. Cizí web, autor podle adresy
+    // (na stránce jméno není). Popis podle stránky: 15 úloh, PDF, CZ/EN/UA/GR.
+    {
+      cesta: "https://site.zdenekstasta.cz/",
+      cizi: true,
+      popis: {
+        cs: "Síťová stavebnice Zdeňka Šťasty: postav síť z počítačů, switche a routeru, propoj ji kabely a sleduj pakety. 15 úloh se kontroluje samo, výsledek se odevzdá jako PDF.",
+        en: "Network building kit by Zdeněk Šťasta: build a network from computers, a switch and a router, connect it with cables and watch the packets. 15 tasks check themselves and the result is handed in as a PDF. Also in English.",
+      },
+      cta: { cs: "Otevřít stavebnici", en: "Open the kit" },
+    },
+  ],
   "Internet a bezpečnost": {
     cesta: "/sitova-dilna",
     popis: {
@@ -604,9 +619,12 @@ export function BankBrowser({
           )}
 
           {/* Interaktivní nástroj k tématu (Databáze → /sql, Operační systémy → /windows) */}
-          {tool && !needle && TOOL_INTERACTIVE[tool] && (
+          {tool && !needle && TOOL_INTERACTIVE[tool] &&
+            ([] as Interaktivni[]).concat(TOOL_INTERACTIVE[tool]).map((nastroj) => (
             <a
-              href={interaktivniOdkaz(TOOL_INTERACTIVE[tool].cesta, lang)}
+              key={nastroj.cesta}
+              href={nastroj.cizi ? nastroj.cesta : interaktivniOdkaz(nastroj.cesta, lang)}
+              {...(nastroj.cizi ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               /* Na úzké obrazovce sloupec, teprve od `sm` vedle sebe. Dokud
                  tu byl jeden řádek pořád, text se na mobilu vmáčkl mezi ikonu
                  a tlačítko a zbyla z něj nudle o třech slovech na řádek. */
@@ -617,16 +635,16 @@ export function BankBrowser({
                   <Play className="h-5 w-5" />
                 </span>
                 <span className="font-medium text-zinc-900 dark:text-white">
-                  {TOOL_INTERACTIVE[tool].popis[lang]}
+                  {nastroj.popis[lang]}
                 </span>
               </span>
               {/* Odsazení na mobilu srovná tlačítko pod text, ne pod ikonu. */}
               <span className="inline-flex shrink-0 items-center gap-1.5 pl-[3.25rem] text-sm font-semibold text-accent-700 dark:text-accent-300 sm:pl-0">
-                {TOOL_INTERACTIVE[tool].cta[lang]}
+                {nastroj.cta[lang]}
                 <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </span>
             </a>
-          )}
+          ))}
 
           {tool && LESSON_CONFIG[tool] && !needle ? (
             <ToolLessons
