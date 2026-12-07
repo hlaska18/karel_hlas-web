@@ -823,6 +823,13 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   Karlovo znění: přejmenování pomůže pouze v simulaci, při skutečném útoku je nejspolehlivější nepoškozená záloha,
   někdy existuje dešifrovací nástroj (dřív „Záloha je jediná věc, která tohle vrátí zpátky“).
 
+### Síťová stavebnice Zdeňka Šťasty (7. 12. 2026)
+- Karel: „Přidej k sítím“ https://site.zdenekstasta.cz/ (stavba sítě tažením, Simulace paketů, 15 úloh s hvězdami,
+  odevzdání v PDF, pokročilá úroveň, CZ/EN/UA/GR). Je v kartě lekce 4 Digitální gramotnosti vedle Laboratoře:
+  `_zdroj.json` přímo v `1L/2/Podklady k aktivitám`, název „4. Síťová stavebnice…“.
+- Nově: odkaz v `_zdroj.json` s předponou „N. “ dostane `lessonNo` a předpona se nezobrazí (materials.ts), takže
+  jde do karty hodiny jako soubory. Autor je na webu neuvedený, jméno je z adresy.
+
 ## Otevřené / nápady (nic naléhavého)
 
 - Karel si může projít PDF náhledy plánů a listů hodin 1, 4, 6 (vyexportované
