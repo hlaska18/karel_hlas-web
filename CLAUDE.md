@@ -832,6 +832,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   se při nalezeném pruhu neukáže. Úprava `_zdroj.json` s číslem lekce z 07c6511 je vrácená (nic ji nepoužívalo).
 - Karel 8. 12.: NETLAB i na „síť“ apod. Pruh má `hledej` (skloňované tvary, `HLEDEJ_SIT`), hledání porovnává
   začátky slov („word“ nenajde „password“) a víceslovné hledání musí sedět celé.
+- **NETLAB i Síťová stavebnice jsou samostatné jednotky** (Karel 8. 12.): nepatří do plánů ani listů hodiny 4
+  ani jiných hodin, nenavrhovat jejich zapojení do hodin Digitální gramotnosti.
 
 ## Otevřené / nápady (nic naléhavého)
 
