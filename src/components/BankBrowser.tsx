@@ -192,33 +192,36 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
       "database databases query queries table",
   },
   "Digitální gramotnost": [
-    {
-      cesta: "/sitova-dilna",
-      popis: {
-        cs: "NETLAB, síťová dílna: oprav porouchaný internet, zapoj nový router a vyžeň cizí zařízení z Wi-Fi. Přímo v prohlížeči, nic se neinstaluje.",
-        en: "NETLAB, a network workshop: fix a broken internet connection, plug in a new router and kick a stranger off the Wi-Fi. Right in your browser, nothing to install. The workshop is in Czech.",
-      },
-      cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
-      hledej: `${HLEDEJ_SIT} porucha poruchy ping ipconfig nslookup tracert dílna`,
-    },
-    // Karel 7. 12. 2026: „dej to za netlab“. Cizí web; autora potvrzuje jeho
-    // osobní web zdenekstasta.cz (Projekty). Popis podle stránky: 15 úloh, PDF.
+    // Karel 8. 12. 2026: nejdřív postav (stavebnice), pak oprav (NETLAB). Popis
+    // začíná slovesem, ať učitel hned pozná účel, a končí tím, jak žák odevzdá.
+    // Jsou to samostatné jednotky – navzájem na sebe ani na hodiny neodkazují.
+    // Stavebnice je cizí web; autora potvrzuje jeho osobní web zdenekstasta.cz
+    // (Projekty). Popis podle stránky: 15 úloh, export do PDF k odevzdání v Teams.
     {
       cesta: "https://site.zdenekstasta.cz/",
       cizi: true,
       popis: {
-        cs: "Síťová stavebnice Zdeňka Šťasty: postav síť z počítačů, switche a routeru, propoj ji kabely a sleduj pakety. 15 úloh se kontroluje samo, výsledek se odevzdá jako PDF.",
-        en: "Network building kit by Zdeněk Šťasta: build a network from computers, a switch and a router, connect it with cables and watch the packets. 15 tasks check themselves and the result is handed in as a PDF. Also in English.",
+        cs: "Postav síť: v Síťové stavebnici Zdeňka Šťasty propojíš počítače, switch a router kabely a sleduješ, kudy jdou pakety. 15 úloh se kontroluje samo, odevzdává se PDF (třeba do Teams).",
+        en: "Build a network: in Zdeněk Šťasta's Network building kit you connect computers, a switch and a router with cables and watch where the packets go. 15 tasks check themselves; you hand in a PDF (e.g. in Teams). Also in English.",
       },
       cta: { cs: "Otevřít stavebnici", en: "Open the kit" },
       hledej: `${HLEDEJ_SIT} topologie simulace`,
+    },
+    {
+      cesta: "/sitova-dilna",
+      popis: {
+        cs: "Oprav síť: v NETLABu, síťové dílně, zjistíš, proč doma nejde internet, zapojíš nový router a vyženeš cizí zařízení z Wi-Fi. Odevzdává se kód postupu, učitel ho vloží do Přehledu třídy. Přímo v prohlížeči, nic se neinstaluje.",
+        en: "Fix a network: in NETLAB, a network workshop, you find out why the internet is down at home, plug in a new router and kick a stranger off the Wi-Fi. You hand in a progress code that the teacher pastes into the class overview. Right in your browser, nothing to install. The workshop is in Czech.",
+      },
+      cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
+      hledej: `${HLEDEJ_SIT} porucha poruchy ping ipconfig nslookup tracert dílna`,
     },
   ],
   "Internet a bezpečnost": {
     cesta: "/sitova-dilna",
     popis: {
-      cs: "Zabezpeč domácí Wi-Fi v NETLABu: heslo, WPS, síť pro hosty a cizí zařízení.",
-      en: "Secure a home Wi-Fi in NETLAB: password, WPS, guest network and a stranger's device. The workshop is in Czech.",
+      cs: "Zabezpeč domácí Wi-Fi v NETLABu: heslo, WPS, síť pro hosty a cizí zařízení. Odevzdává se kód postupu, učitel ho vloží do Přehledu třídy.",
+      en: "Secure a home Wi-Fi in NETLAB: password, WPS, guest network and a stranger's device. You hand in a progress code that the teacher pastes into the class overview. The workshop is in Czech.",
     },
     cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
     hledej: `${HLEDEJ_SIT} heslo WPS zabezpečení`,

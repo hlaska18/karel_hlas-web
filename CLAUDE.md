@@ -834,6 +834,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   začátky slov („word“ nenajde „password“) a víceslovné hledání musí sedět celé.
 - **NETLAB i Síťová stavebnice jsou samostatné jednotky** (Karel 8. 12.): nepatří do plánů ani listů hodiny 4
   ani jiných hodin, nenavrhovat jejich zapojení do hodin Digitální gramotnosti.
+- Pořadí pruhů (Karel 8. 12.): nejdřív stavebnice („Postav síť…“), pod ní NETLAB („Oprav síť…“). Popis začíná
+  slovesem účelu a končí tím, jak žák odevzdá (PDF do Teams / kód postupu do Přehledu třídy).
 
 ## Otevřené / nápady (nic naléhavého)
 
