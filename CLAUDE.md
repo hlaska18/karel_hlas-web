@@ -827,9 +827,9 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Karel: „Přidej k sítím“ https://site.zdenekstasta.cz/ (stavba sítě tažením, Simulace paketů, 15 úloh s hvězdami,
   odevzdání v PDF, pokročilá úroveň, CZ/EN/UA/GR), pak „dej to za netlab“: v tématu Digitální gramotnost je druhý
   pruh pod NETLABem (`TOOL_INTERACTIVE` v BankBrowser.tsx bere i pole, `cizi: true` = nová karta). Autor je na
-  webu neuvedený, jméno je z adresy.
-- Zůstalo z první verze: odkaz v `_zdroj.json` s předponou „N. “ dostane `lessonNo` a předpona se nezobrazí
-  (materials.ts), takže jde do karty hodiny jako soubory. Teď to nic nepoužívá.
+  stránce neuvedený, potvrzuje ho osobní web zdenekstasta.cz (Projekty → Síťová stavebnice).
+- Po externí kontrole 8. 12.: pruhy najde i hledání (`pruhyProHledani`, stejný cíl jen jednou), prázdná hláška
+  se při nalezeném pruhu neukáže. Úprava `_zdroj.json` s číslem lekce z 07c6511 je vrácená (nic ji nepoužívalo).
 
 ## Otevřené / nápady (nic naléhavého)
 

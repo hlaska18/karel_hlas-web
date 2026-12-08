@@ -858,18 +858,13 @@ export function getBankItems(): BankItem[] {
                 if (!existing.courseIds.includes(courseId)) existing.courseIds.push(courseId);
                 continue;
               }
-              // „4. Síťová stavebnice“ v Podkladech k aktivitám: číslo před
-              // tečkou zařadí cizí odkaz do karty své hodiny jako soubory
-              // („4. Laboratoř…“) a v názvu se, stejně jako u nich, nezobrazí.
-              const cisloLekce = /^\d+[.)]\s/.test(src.cs) ? parseInt(src.cs, 10) : undefined;
               seen.set(key, {
                 href: src.url ?? "",
-                label: { cs: displayName(src.cs), en: displayName(src.en ?? src.cs) },
+                label: { cs: src.cs, en: src.en ?? src.cs },
                 ext: "link",
                 kind: "link",
                 sizeBytes: 0,
                 tool,
-                lessonNo: cisloLekce,
                 topicNo: topicIndex + 1,
                 topicLabel,
                 audience,

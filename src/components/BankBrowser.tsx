@@ -189,8 +189,8 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
       },
       cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
     },
-    // Karel 7. 12. 2026: „dej to za netlab“. Cizí web, autor podle adresy
-    // (na stránce jméno není). Popis podle stránky: 15 úloh, PDF, CZ/EN/UA/GR.
+    // Karel 7. 12. 2026: „dej to za netlab“. Cizí web; autora potvrzuje jeho
+    // osobní web zdenekstasta.cz (Projekty). Popis podle stránky: 15 úloh, PDF.
     {
       cesta: "https://site.zdenekstasta.cz/",
       cizi: true,
@@ -209,10 +209,24 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
     },
     cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
   },
-  // Operační systémy tu schválně NEJSOU. Pruh umí jen jeden odkaz, a od chvíle,
-  // kdy k Windows přibyl macOS, by jeden z nich zamlčel – přitom oba stojí
-  // hned pod ním ve výpisu, každý s vlastním popisem, co v něm žák najde.
+  // Operační systémy tu schválně NEJSOU. Pruhů může být víc (pole), ale
+  // Windows i macOS stojí hned pod nimi ve výpisu, každý s vlastním popisem,
+  // co v něm žák najde – pruh by je jen zopakoval.
 };
+
+/**
+ * Pruhy, které odpovídají hledání. Nejsou mezi materiály (`items`), takže by je
+ * hledání jinak nenašlo (externí kontrola 8. 12. 2026: „Síťová stavebnice“).
+ * Stejný cíl jen jednou – NETLAB má pruh ve dvou tématech.
+ */
+function pruhyProHledani(needle: string): Interaktivni[] {
+  const nalezene: Interaktivni[] = [];
+  for (const n of Object.values(TOOL_INTERACTIVE).flat()) {
+    const text = stripDia([n.popis.cs, n.popis.en, n.cta.cs, n.cta.en].join(" "));
+    if (text.includes(needle) && !nalezene.some((x) => x.cesta === n.cesta)) nalezene.push(n);
+  }
+  return nalezene;
+}
 
 /** Z anglické verze se přidá `?z=en`: kurz SQL se otevře anglicky a odkaz zpět vede na /en. */
 function interaktivniOdkaz(cesta: string, lang: Lang): string {
@@ -500,6 +514,11 @@ export function BankBrowser({
   }, [items, needle, tool, lang]);
 
   const showList = needle !== "" || tool !== null;
+  const pruhy: Interaktivni[] = needle
+    ? pruhyProHledani(needle)
+    : tool && TOOL_INTERACTIVE[tool]
+      ? ([] as Interaktivni[]).concat(TOOL_INTERACTIVE[tool])
+      : [];
 
   // Složkový pohled má smysl až od pár souborů a od dvou složek výš; u dvou
   // materiálů ve dvou složkách by přidal jen dvě kliknutí navíc. Při hledání
@@ -618,9 +637,8 @@ export function BankBrowser({
             </p>
           )}
 
-          {/* Interaktivní nástroj k tématu (Databáze → /sql, Operační systémy → /windows) */}
-          {tool && !needle && TOOL_INTERACTIVE[tool] &&
-            ([] as Interaktivni[]).concat(TOOL_INTERACTIVE[tool]).map((nastroj) => (
+          {/* Interaktivní nástroje k tématu (Databáze → DBLAB, Digitální gramotnost → NETLAB a stavebnice), při hledání ty, které odpovídají */}
+          {pruhy.map((nastroj) => (
             <a
               key={nastroj.cesta}
               href={nastroj.cizi ? nastroj.cesta : interaktivniOdkaz(nastroj.cesta, lang)}
@@ -669,7 +687,7 @@ export function BankBrowser({
             </ul>
           )}
 
-          {results.length === 0 && (
+          {results.length === 0 && pruhy.length === 0 && (
             <p className="mt-10 text-center text-zinc-600 dark:text-zinc-400">
               {s.empty}
             </p>
