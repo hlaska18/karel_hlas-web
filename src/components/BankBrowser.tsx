@@ -169,7 +169,15 @@ type Interaktivni = {
   cta: Record<Lang, string>;
   /** Cizí web (celá adresa): otevře se v nové kartě a bez `?z=en`. */
   cizi?: boolean;
+  /** Slova navíc pro hledání (i skloňované tvary – hledání je podle podřetězce). */
+  hledej?: string;
 };
+
+// Karel 8. 12. 2026: NETLAB se má ukázat i na „síť“ a podobně.
+const HLEDEJ_SIT =
+  "síť sítě síti sítí sítím sítích sítěmi síťový síťová síťové počítačová síť počítačové sítě " +
+  "LAN Wi-Fi wifi router routery switch přepínač kabel kabely IP adresa DNS DHCP internet paket pakety " +
+  "network networks networking cable packet";
 
 const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
   Databáze: {
@@ -179,6 +187,9 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
       en: "DBLAB: an interactive SQL course inside a virtual DB Browser – right in your browser, nothing to install. The program and the lessons are in English; the practice data stay in Czech, with a glossary.",
     },
     cta: { cs: "Otevřít DBLAB", en: "Open DBLAB" },
+    hledej:
+      "SQL databáze databázi databází dotaz dotazy SELECT tabulka tabulky DB Browser SQLite " +
+      "database databases query queries table",
   },
   "Digitální gramotnost": [
     {
@@ -188,6 +199,7 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
         en: "NETLAB, a network workshop: fix a broken internet connection, plug in a new router and kick a stranger off the Wi-Fi. Right in your browser, nothing to install. The workshop is in Czech.",
       },
       cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
+      hledej: `${HLEDEJ_SIT} porucha poruchy ping ipconfig nslookup tracert dílna`,
     },
     // Karel 7. 12. 2026: „dej to za netlab“. Cizí web; autora potvrzuje jeho
     // osobní web zdenekstasta.cz (Projekty). Popis podle stránky: 15 úloh, PDF.
@@ -199,6 +211,7 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
         en: "Network building kit by Zdeněk Šťasta: build a network from computers, a switch and a router, connect it with cables and watch the packets. 15 tasks check themselves and the result is handed in as a PDF. Also in English.",
       },
       cta: { cs: "Otevřít stavebnici", en: "Open the kit" },
+      hledej: `${HLEDEJ_SIT} topologie simulace`,
     },
   ],
   "Internet a bezpečnost": {
@@ -208,6 +221,7 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
       en: "Secure a home Wi-Fi in NETLAB: password, WPS, guest network and a stranger's device. The workshop is in Czech.",
     },
     cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
+    hledej: `${HLEDEJ_SIT} heslo WPS zabezpečení`,
   },
   // Operační systémy tu schválně NEJSOU. Pruhů může být víc (pole), ale
   // Windows i macOS stojí hned pod nimi ve výpisu, každý s vlastním popisem,
@@ -220,10 +234,16 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
  * Stejný cíl jen jednou – NETLAB má pruh ve dvou tématech.
  */
 function pruhyProHledani(needle: string): Interaktivni[] {
+  // Každé slovo hledání musí být začátkem některého slova pruhu („sít“ najde
+  // „sitova“, ale „word“ nenajde „password“). Víceslovné hledání musí sedět celé.
+  const slova = needle.split(/[^a-z0-9]+/).filter(Boolean);
+  if (slova.length === 0) return [];
   const nalezene: Interaktivni[] = [];
   for (const n of Object.values(TOOL_INTERACTIVE).flat()) {
-    const text = stripDia([n.popis.cs, n.popis.en, n.cta.cs, n.cta.en].join(" "));
-    if (text.includes(needle) && !nalezene.some((x) => x.cesta === n.cesta)) nalezene.push(n);
+    const text = stripDia([n.popis.cs, n.popis.en, n.cta.cs, n.cta.en, n.hledej ?? ""].join(" "));
+    const slovaPruhu = text.split(/[^a-z0-9]+/);
+    const sedi = slova.every((w) => slovaPruhu.some((t) => t.startsWith(w)));
+    if (sedi && !nalezene.some((x) => x.cesta === n.cesta)) nalezene.push(n);
   }
   return nalezene;
 }

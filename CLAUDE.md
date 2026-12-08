@@ -830,6 +830,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   stránce neuvedený, potvrzuje ho osobní web zdenekstasta.cz (Projekty → Síťová stavebnice).
 - Po externí kontrole 8. 12.: pruhy najde i hledání (`pruhyProHledani`, stejný cíl jen jednou), prázdná hláška
   se při nalezeném pruhu neukáže. Úprava `_zdroj.json` s číslem lekce z 07c6511 je vrácená (nic ji nepoužívalo).
+- Karel 8. 12.: NETLAB i na „síť“ apod. Pruh má `hledej` (skloňované tvary, `HLEDEJ_SIT`), hledání porovnává
+  začátky slov („word“ nenajde „password“) a víceslovné hledání musí sedět celé.
 
 ## Otevřené / nápady (nic naléhavého)
 
