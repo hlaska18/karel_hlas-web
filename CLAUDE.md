@@ -882,6 +882,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   písmen (`spc`, Canva ho dává nadpisům záporné) a polím s `a:spAutoFit` přidává 3 % šířky, protože prohlížeč kreslí
   text o 1–2 % širší než PowerPoint a těsné nadpisy se zalamovaly. V PowerPointu jsem to ověřit nemohl
   (skript PowerPoint na Macu hlásí chybu −9074).
+  Od 9. 12. 2026 náhled u souborů s řádkováním v bodech ruší horní okraj odstavců (pptx-preview dává každému
+  0,2 velikosti písma; dvouodstavcový nadpis Canva kurzu h1 jinak sjel do podtitulu) a skupiny tvarů (`p:grpSp`)
+  rozbaluje na samostatné tvary (`rozbalSkupiny`; knihovna z tenké čáry v IaB 2 udělala obdélník přes půl snímku).
+  Zbývá: písmo Catamaran (IaB nadpisy) sedí v náhledu asi o 20 bodů níž než v Canvě, takže světlý pruh pod
+  nadpisem v IaB 2 snímek 2 ukousne spodek slova „rozhodnutím“. Prohlížeč centruje písmo s velkými metrikami
+  v řádku jinak než Canva; nechané být.
 - Známé drobnosti, které vznikly v Canvě (nechané Karlovi): AI ilustrace s vymyšleným rozhraním (G4 a G5 notebooky,
   IaB 3 a 10 snímek 4, Canva kurz h4 a h5), drobné značky (G5 snímek 4),
   čára (G6 snímek 3), slabé „duchy“ (IaB 4 snímek 2), zděděné tučné „Vrať…“ (IaB 5 a 8 snímek 6), Canva kurz h1 snímek 4 má text v obrázku. G4 a G5 učí GIMP a Inkscape jako původní hodiny.

@@ -139,25 +139,85 @@ async function readPptxData(
 
 const NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main";
 
+const NS_P = "http://schemas.openxmlformats.org/presentationml/2006/main";
+
+/**
+ * Rozbalí skupiny tvarů (`p:grpSp`) na samostatné tvary s přepočtenými
+ * souřadnicemi. pptx-preview souřadnice uvnitř skupiny přepočítává špatně:
+ * v prezentaci Internet a bezpečnost 2 (snímek 2) vyšel z tenké čáry obdélník
+ * 347 980 px široký a přikryl půl snímku (9. 12. 2026). Vzhled se nemění,
+ * skupina jen určuje, kam se vnitřní souřadnice promítnou. Otočené nebo
+ * převrácené skupiny necháváme být.
+ */
+export function rozbalSkupiny(doc: Document): boolean {
+  const xfrmTvaru = (el: Element): Element | undefined => {
+    const pr = Array.from(el.children).find((c) => c.localName === "spPr" || c.localName === "xfrm");
+    if (!pr) return undefined;
+    return pr.localName === "xfrm" ? pr : Array.from(pr.children).find((c) => c.localName === "xfrm");
+  };
+  const cislo = (el: Element | undefined, at: string) => Number(el?.getAttribute(at) ?? NaN);
+  const dite = (el: Element | undefined, jmeno: string) =>
+    el ? Array.from(el.children).find((c) => c.localName === jmeno) : undefined;
+  let zmena = false;
+  // nejvnitřnější skupiny první, ať vnější už vidí rozbalené tvary
+  const skupiny = Array.from(doc.getElementsByTagNameNS(NS_P, "grpSp")).reverse();
+  for (const g of skupiny) {
+    const grpSpPr = dite(g, "grpSpPr");
+    const x = dite(grpSpPr, "xfrm");
+    if (!x || !g.parentNode) continue;
+    if ((x.getAttribute("rot") ?? "0") !== "0") continue;
+    if (x.getAttribute("flipH") === "1" || x.getAttribute("flipH") === "true") continue;
+    if (x.getAttribute("flipV") === "1" || x.getAttribute("flipV") === "true") continue;
+    const off = dite(x, "off"), ext = dite(x, "ext"), chOff = dite(x, "chOff"), chExt = dite(x, "chExt");
+    const gx = cislo(off, "x"), gy = cislo(off, "y"), gw = cislo(ext, "cx"), gh = cislo(ext, "cy");
+    const cx0 = cislo(chOff, "x"), cy0 = cislo(chOff, "y"), cw = cislo(chExt, "cx"), ch = cislo(chExt, "cy");
+    if (![gx, gy, gw, gh, cx0, cy0, cw, ch].every(Number.isFinite) || cw <= 0 || ch <= 0) continue;
+    const sx = gw / cw, sy = gh / ch;
+    const deti = Array.from(g.children).filter((c) => c.localName !== "nvGrpSpPr" && c.localName !== "grpSpPr");
+    // tvar bez souřadnic by po rozbalení skončil jinde – takovou skupinu nech
+    if (deti.some((d) => d.localName !== "grpSp" && !dite(xfrmTvaru(d), "off"))) continue;
+    for (const d of deti) {
+      const dx = d.localName === "grpSp" ? dite(dite(d, "grpSpPr"), "xfrm") : xfrmTvaru(d);
+      const dOff = dite(dx, "off"), dExt = dite(dx, "ext");
+      if (dOff) {
+        dOff.setAttribute("x", String(Math.round(gx + (cislo(dOff, "x") - cx0) * sx)));
+        dOff.setAttribute("y", String(Math.round(gy + (cislo(dOff, "y") - cy0) * sy)));
+      }
+      if (dExt) {
+        dExt.setAttribute("cx", String(Math.round(cislo(dExt, "cx") * sx)));
+        dExt.setAttribute("cy", String(Math.round(cislo(dExt, "cy") * sy)));
+      }
+      // Vnořená (otočená) skupina zůstala: mění se jen její off/ext, vnitřní
+      // souřadnice (chOff/chExt) se přes ně promítnou samy.
+      g.parentNode.insertBefore(d, g);
+    }
+    g.parentNode.removeChild(g);
+    zmena = true;
+  }
+  return zmena;
+}
+
 /**
  * Přepíše výchozí formát odstavce (`a:pPr/a:defRPr`) do každého běhu textu
  * (`a:r/a:rPr`). Prezentace z jiných nástrojů (např. Internet a bezpečnost)
  * mají velikost, tučnost i barvu písma jen tam – pptx-preview to nečte a nadpis
  * pak vyšel drobný a netučný. Pro PowerPoint je to totéž, jen zapsané v běhu.
  */
-async function normalizePptx(data: ArrayBuffer): Promise<ArrayBuffer> {
+async function normalizePptx(data: ArrayBuffer): Promise<{ data: ArrayBuffer; bodoveRadkovani: boolean }> {
   await nactiKnihovnu("jszip");
   const JSZip = (window as unknown as { JSZip?: JsZipGlobal }).JSZip;
   if (!JSZip) throw new Error("JSZip se nenačetlo");
   const zip = await JSZip.loadAsync(data);
   const parts = Object.keys(zip.files).filter((p) => /^ppt\/slides\/slide\d+\.xml$/.test(p));
   let changed = false;
+  let bodoveRadkovani = false;
   for (const path of parts) {
     const xml = await zip.file(path)!.async("string");
-    if (!xml.includes("defRPr") && !xml.includes("spcPts") && !xml.includes("spAutoFit")) continue;
+    if (!xml.includes("defRPr") && !xml.includes("spcPts") && !xml.includes("spAutoFit") && !xml.includes("grpSp>")) continue;
     const doc = new DOMParser().parseFromString(xml, "application/xml");
     if (doc.getElementsByTagName("parsererror").length) continue;
     let touched = false;
+    if (rozbalSkupiny(doc)) touched = true;
     // Prohlížeč kreslí text o 1–2 % širší než PowerPoint. Canva dělá textová
     // pole přesně na šířku textu (`a:spAutoFit`), takže se v náhledu nadpis,
     // který v PowerPointu vyjde na řádek, zalomil („ZAČN/I“). Poli přidáme 3 %.
@@ -191,6 +251,7 @@ async function normalizePptx(data: ArrayBuffer): Promise<ArrayBuffer> {
           pct.setAttribute("val", String(Math.round((val / sz) * 100000)));
           lnSpc.replaceChild(pct, pts);
           touched = true;
+          bodoveRadkovani = true;
         }
       }
       const def = pPr && Array.from(pPr.children).find((c) => c.localName === "defRPr");
@@ -216,7 +277,7 @@ async function normalizePptx(data: ArrayBuffer): Promise<ArrayBuffer> {
       changed = true;
     }
   }
-  return changed ? zip.generateAsync({ type: "arraybuffer" }) : data;
+  return { data: changed ? await zip.generateAsync({ type: "arraybuffer" }) : data, bodoveRadkovani };
 }
 
 /**
@@ -302,7 +363,8 @@ export async function renderPptx(
   // Snímky bez vlastního písma by jinak dostaly výchozí patkové písmo prohlížeče.
   host.style.fontFamily = 'Calibri, "Segoe UI", Arial, sans-serif';
   container.appendChild(host);
-  await g.init(host, { width, height: Math.round(width * ratio) }).preview(await normalizePptx(data.slice(0)));
+  const upravena = await normalizePptx(data.slice(0));
+  await g.init(host, { width, height: Math.round(width * ratio) }).preview(upravena.data);
 
   const wrapper = host.querySelector<HTMLElement>(".pptx-preview-wrapper");
   if (!wrapper || !wrapper.querySelector(".pptx-preview-slide-wrapper")) {
@@ -322,6 +384,18 @@ export async function renderPptx(
       el.style.fontFamily = `${f}, Calibri, "Segoe UI", Arial, sans-serif`;
     }
   });
+
+  // Knihovna dává každému odstavci horní okraj 0,2 velikosti písma (náhrada za
+  // výšku řádku 1,2 v PowerPointu). U řádkování v bodech (Canva) je ale rozestup
+  // řádků už celý v line-height, okraj je navíc: obří nadpis o dvou odstavcích
+  // pak sjel o ~60 bodů do podtitulu (Canva kurz h1, 9. 12. 2026). V takových
+  // souborech okraj odstavců zrušíme; mezery před/za odstavcem (padding) zůstávají.
+  if (upravena.bodoveRadkovani) {
+    wrapper.querySelectorAll<HTMLElement>(".pptx-preview-slide-wrapper div > p").forEach((p) => {
+      const odstavec = p.parentElement;
+      if (odstavec && odstavec.firstElementChild === p && odstavec.style.marginTop) odstavec.style.marginTop = "0px";
+    });
+  }
 
   wrapper.querySelectorAll<HTMLElement>(".pptx-preview-slide-wrapper").forEach((el, i) => {
     // Snímek se kreslí v bodech (1 pt = 1 px před zmenšením), proto px.
