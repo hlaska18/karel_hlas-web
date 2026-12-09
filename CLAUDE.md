@@ -788,9 +788,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Ověřená fakta (listopad 2026): Canva pro vzdělávání zdarma pro ZŠ/SŠ, žáci jen na pozvánku učitele (odkaz
   nebo kód pozvánky, mění se po 4 h), žáci mají z AI ve výchozím stavu jen Magic Media, Dream Lab a Magic
   Insights, PPTX export jen u prezentací a bez animací a videí, hudba zdarma jen k osobnímu užití, sadu pro
-  značku zakládá jen správce (proto „karta stylu“). **České popisky tlačítek mimo ověřené (Stáhnout,
-  Standardní/Tiskové PDF, Průhledné pozadí, Pozvat lidi, kód pozvánky, Změnit velikost) ať Karel zkontroluje
-  ve své Canvě.** Odkazy pro učitele: canva.com/education, Teacher essentials (7 lekcí, ~1 h, anglicky,
+  značku zakládá jen správce (proto „karta stylu“). **Popisky ověřené 9. 12. 2026 v Karlově Canvě pro
+  vzdělávání:** Sdílet → Stáhnout, typ souboru PDF s předvolbou **Digitální** (96 dpi) nebo **Tisk** (300 dpi)
+  – „Standardní/Tiskové PDF“ v Canvě už není (jen v nápovědě), Průhledné pozadí, Nastavení → Lidé → Pozvat
+  lidi → Zkopírovat odkaz na pozvánku / Přes kód, tlačítko změny velikosti **„Změň vel.“** (Kopíruj a změň vel.,
+  Změnit velikost tohoto návrhu). Opraveno v obsah.py, dokumentech, zadáních a v prezentaci h1 (soubor i návrh
+  v Canvě; řádek na snímku 4 je v obrázku pozadí – v .pptx přepsaný v obrázku, v Canvě překrytý záplatou). Odkazy pro učitele: canva.com/education, Teacher essentials (7 lekcí, ~1 h, anglicky,
   certifikát neakreditovaný), nápověda Canva + Canvas LMS.
 - Neodučené. Ve 4. hodině je PowerPoint z Office 365 (ne jiný program).
 

@@ -25,7 +25,7 @@ PRAVIDLA
   Nic nesmí nechtěně přesahovat přes okraj.
 
 ULOŽ
-Stáhnout → PNG. Pak ještě jednou Stáhnout → Standardní PDF.
+Sdílet → Stáhnout → PNG. Pak ještě jednou Stáhnout → PDF (předvolba Digitální).
 Oba soubory pojmenuj Prijmeni_Jmeno_pozvanka.
 
 DO PRACOVNÍHO SEŠITU

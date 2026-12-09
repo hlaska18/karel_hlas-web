@@ -6,11 +6,13 @@ Fakta o Canvě ověřená 30. 11. 2026 na canva.com (nápověda a stránky vzdě
   - Canva pro vzdělávání je zdarma pro učitele a žáky základních a středních
     škol na celém světě; učitel se ověřuje (školní doména hned, jinak doklady,
     posouzení do 48 hodin). Žák se dostane dovnitř jen pozvánkou od učitele.
-  - Pozvánka: Nastavení → Lidé → Pozvat lidi → odkaz na pozvánku; pro žáky bez
-    e-mailu kód pozvánky, který se sám obnovuje každé 4 hodiny.
+  - Pozvánka: Nastavení → Lidé → Pozvat lidi → Zkopírovat odkaz na pozvánku;
+    pro žáky bez e-mailu kód pozvánky (Pozvat lidi → Přes kód), který se sám
+    obnovuje každé 4 hodiny.
   - AI pro žáky ve výchozím stavu jen Magic Media, Dream Lab a Magic Insights,
     ostatní zapíná správce školního účtu (každou funkci zvlášť).
-  - Stáhnout: PNG, JPG, Standardní PDF (96 dpi), Tiskové PDF (300 dpi), MP4,
+  - Sdílet → Stáhnout: typ souboru PNG, JPG, PDF s předvolbou Digitální (96 dpi)
+    nebo Tisk (300 dpi; nápověda je jmenuje Standardní a Tiskové PDF), MP4,
     PPTX (jen prezentace; v PowerPointu může vypadat jinak, animace a vložená
     videa nejsou podporované).
   - Licence: obsah zdarma smí do školních projektů i příspěvků na sociální sítě;
@@ -19,11 +21,13 @@ Fakta o Canvě ověřená 30. 11. 2026 na canva.com (nápověda a stránky vzdě
     přeprodávat ani použít jako součást loga (kromě písem).
   - Sadu pro značku v Canvě pro vzdělávání zakládají jen správci, proto si žáci
     styl zapisují na kartu stylu.
-  - Změnit velikost mají v Canvě pro vzdělávání i žáci.
-České názvy tlačítek jsou ze strojově přeložené nápovědy; ověřené jsou jen ty,
-které tu stojí v uvozovkách (Stáhnout, Standardní PDF, Tiskové PDF, Průhledné
-pozadí, Nastavení → Lidé → Pozvat lidi, kód pozvánky, Změnit velikost). Ostatní
-se popisují polohou na obrazovce.
+  - Změnu velikosti mají v Canvě pro vzdělávání i žáci: tlačítko „Změň vel.“
+    nahoře v editoru, v nabídce „Kopíruj a změň vel.“ (původní návrh zůstane)
+    a „Změnit velikost tohoto návrhu“.
+Názvy tlačítek ověřené 9. 12. 2026 v Karlově Canvě pro vzdělávání (česky):
+Sdílet → Stáhnout, typ souboru PDF/PNG/PPTX/MP4 Video, předvolby Digitální a
+Tisk, Průhledné pozadí, Nastavení → Lidé → Pozvat lidi, Zkopírovat odkaz na
+pozvánku, Přes kód, Změň vel. Ostatní se popisují polohou na obrazovce.
 """
 
 NAZEV_KURZU = "Canva na 6 hodin"
@@ -98,7 +102,7 @@ HODINY = [
             "kroky": [
                 ("Připoj se", "Otevři odkaz na pozvánku (nebo zadej kód) a založ návrh A4 na výšku."),
                 ("Pozvánka", "Den otevřených dveří: co, kdy, kde, pro koho a jeden obrázek nebo tvar."),
-                ("Ulož", "Stáhnout → PNG a Standardní PDF. Název Prijmeni_Jmeno_pozvanka."),
+                ("Ulož", "Sdílet → Stáhnout → PNG, pak PDF (předvolba Digitální). Název Prijmeni_Jmeno_pozvanka."),
             ],
             "odevzdej": "Pozvánku v PNG a PDF a jednu větu: proč šablona, nebo prázdné plátno.",
             "notes": (
@@ -109,7 +113,7 @@ HODINY = [
                 "18–34 MIN · POZVÁNKA\n"
                 "Údaje jsou v zadání. Kontroluj hlavně, jestli tam jsou všechny čtyři: co, kdy, kde, pro koho. Kdo vybere šablonu, musí z ní smazat cizí texty (anglické nadpisy, smyšlená jména).\n\n"
                 "34–38 MIN · STAŽENÍ\n"
-                "Stáhnout, vybrat PNG; pak znovu, vybrat Standardní PDF. Soubory pojmenovat podle pravidla.\n\n"
+                "Sdílet → Stáhnout, vybrat PNG; pak znovu, vybrat PDF s předvolbou Digitální. Soubory pojmenovat podle pravidla.\n\n"
                 "KDYŽ NENÍ ČAS\n"
                 "Stažení PDF ať dodělají doma. Připojení do třídy nekrať – bez něj nejde další hodina."
             ),
@@ -129,19 +133,19 @@ HODINY = [
             "body": [
                 ("Údaje dřív než ozdoby", "Pozvánka, která neřekne kdy a kde, nesplnila úkol."),
                 ("PNG na obrazovku", "Obrázek do e-mailu, na web, na sociální síť."),
-                ("PDF na tisk", "Tiskové PDF má 300 dpi, Standardní 96 dpi."),
+                ("PDF na tisk", "PDF Tisk: 300 dpi, Digitální: 96 dpi."),
             ],
             "notes": (
                 "CO ŘEKNEŠ\n"
                 "Ukaž dvě tři pozvánky ze třídy (se souhlasem autora). „Co se tu povedlo? Najdete hned, kdy máte přijít?“\n"
-                "Pak formáty: „PNG je obrázek – na obrazovku. PDF drží stránku přesně, jak je – na tisk. Do tiskárny dejte Tiskové PDF, má vyšší rozlišení.“\n\n"
+                "Pak formáty: „PNG je obrázek – na obrazovku. PDF drží stránku přesně, jak je – na tisk. Do tiskárny dejte PDF s předvolbou Tisk, má vyšší rozlišení.“\n\n"
                 "POZOR\n"
-                "Canva podle nápovědy dává Standardní PDF v 96 dpi a Tiskové PDF v 300 dpi. Víc čísel netřeba."
+                "Canva podle nápovědy dává PDF s předvolbou Digitální v 96 dpi a s předvolbou Tisk v 300 dpi. Víc čísel netřeba."
             ),
         },
         "exit": {
             "otazka": "Kdy stáhneš pozvánku jako PNG a kdy jako PDF? Proč?",
-            "ocekavane": "PNG na obrazovku (e-mail, web, sociální síť), PDF na tisk; do tiskárny Tiskové PDF, protože má vyšší rozlišení.",
+            "ocekavane": "PNG na obrazovku (e-mail, web, sociální síť), PDF na tisk; do tiskárny PDF s předvolbou Tisk, protože má vyšší rozlišení.",
             "notes": "Exit ticket, poslední dvě minuty.\n\nOČEKÁVANÁ ODPOVĚĎ\nPNG na obrazovku, PDF na tisk, s důvodem. Odpověď „PDF je lepší“ bez důvodu vrať.",
         },
         "scenar": [
@@ -199,7 +203,7 @@ HODINY = [
             "  Nejvýše dvě písma.\n"
             "  Nic nesmí nechtěně přesahovat přes okraj.\n\n"
             "ULOŽ\n"
-            "Stáhnout → PNG. Pak ještě jednou Stáhnout → Standardní PDF.\n"
+            "Sdílet → Stáhnout → PNG. Pak ještě jednou Stáhnout → PDF (předvolba Digitální).\n"
             "Oba soubory pojmenuj Prijmeni_Jmeno_pozvanka.\n\n"
             "DO PRACOVNÍHO SEŠITU\n"
             "Jedna věta: proč jsi zvolil/a šablonu, nebo prázdné plátno.\n"
@@ -325,7 +329,7 @@ HODINY = [
             "Žák zvětší všechno, včetně drobností.",
             "Při zkracování zmizí datum přihlášek.",
         ],
-        "rychlici": "Udělej druhou verzi plakátu na šířku (Změnit velikost) a oprav, co se rozpadlo.",
+        "rychlici": "Udělej druhou verzi plakátu na šířku (Změň vel. → Kopíruj a změň vel.) a oprav, co se rozpadlo.",
         "body": 6,
         "kriteria": [
             ("Čtyři konkrétní chyby původního plakátu", 2),
@@ -485,7 +489,7 @@ HODINY = [
             "Obrázek z vyhledávače „protože tam byl“.",
             "Barevný text na barevné fotce bez podkladu.",
         ],
-        "rychlici": "Udělej z příspěvku příběh na výšku (Změnit velikost) a ověř ho znovu v Coblisu.",
+        "rychlici": "Udělej z příspěvku příběh na výšku (Změň vel. → Kopíruj a změň vel.) a ověř ho znovu v Coblisu.",
         "body": 6,
         "kriteria": [
             ("Věta Určeno pro a paleta nejvýše čtyř barev s kódy", 2),
@@ -814,7 +818,7 @@ HODINY = [
             "Titulky malé nebo příliš krátce.",
             "Záběry spolužáků bez jejich souhlasu.",
         ],
-        "rychlici": "Udělej verzi na šířku pro projekci na chodbě (Změnit velikost) a oprav titulky, které se posunuly.",
+        "rychlici": "Udělej verzi na šířku pro projekci na chodbě (Změň vel. → Kopíruj a změň vel.) a oprav titulky, které se posunuly.",
         "body": 6,
         "kriteria": [
             ("Scénář se 4–6 záběry, časem a textem", 2),
@@ -874,7 +878,7 @@ HODINY = [
         "cil": "Dvojice navrhne jednotný styl školní akce (plakát, příspěvek, snímek), ověří ho testem pěti sekund a obhájí svá rozhodnutí.",
         "vystup": "Karta stylu, plakát, příspěvek a snímek (PDF nebo PNG) a technický list.",
         "rozvrzeni": "3 min úvod · 5 min výklad · 25 min práce · 10 min obhajoby ve skupinách · 2 min exit ticket.",
-        "pojmy": ["Jednotný styl", "Karta stylu", "Změnit velikost", "Technický list"],
+        "pojmy": ["Jednotný styl", "Karta stylu", "Změna velikosti", "Technický list"],
         "podklady": ["6. Zadání – závěrečný projekt.txt"],
         "pred": [
             "Projekt je ve dvojicích. Rozděl je předem, ať se v hodině neztrácí čas.",
@@ -967,7 +971,7 @@ HODINY = [
         },
         "scenar": [
             ("0–3", "Jak poznat stejnou akci bez textu."),
-            ("3–8", "Karta stylu, Změnit velikost, pravidlo pro AI."),
+            ("3–8", "Karta stylu, změna velikosti, pravidlo pro AI."),
             ("8–13", "Výběr akce a karta stylu."),
             ("13–28", "Plakát, příspěvek, snímek."),
             ("28–33", "Test pěti sekund od jiné dvojice, oprava."),
@@ -976,12 +980,12 @@ HODINY = [
         ],
         "zavery": [
             ("Jednotný styl", "Stejná paleta, písma a motiv na všech třech výstupech."),
-            ("Změnit velikost", "Převede rozměr, ale hierarchii je potřeba zkontrolovat znovu."),
+            ("Změna velikosti", "Tlačítko Změň vel. převede rozměr, ale hierarchii je potřeba zkontrolovat znovu."),
             ("Poctivost", "Zdroje, licence a AI uvedené v technickém listu."),
         ],
         "chyby": [
             "Tři výstupy ve třech stylech, protože chyběla karta stylu.",
-            "Po Změnit velikost je datum mimo plátno.",
+            "Po změně velikosti je datum mimo plátno.",
             "AI obrázek vydávaný za fotku akce.",
         ],
         "rychlici": "Přidejte čtvrtý výstup: 15sekundové video ve stejném stylu.",
@@ -1012,7 +1016,7 @@ HODINY = [
             "  Plakát A4 na výšku.\n"
             "  Příspěvek 1080 × 1080 px.\n"
             "  Snímek 16 : 9.\n"
-            "Smíte použít Změnit velikost, ale každý výstup potom zkontrolujte:\n"
+            "Smíte použít Změň vel. → Kopíruj a změň vel., ale každý výstup potom zkontrolujte:\n"
             "je vidět, co se koná, kdy a kde?\n\n"
             "3. TEST PĚTI SEKUND (od jiné dvojice, u každého výstupu)\n"
             + TEST_PETI_SEKUND
@@ -1045,7 +1049,7 @@ RUBRIKA = [
 
 TEST = [
     ("Proč vybíráš rozměr návrhu dřív, než začneš skládat obsah?", "Návrh má pevnou velikost; po pozdější změně se obsah musí přeskládat."),
-    ("Který formát stáhneš pro tisk plakátu ve vysoké kvalitě?", "Tiskové PDF (300 dpi)."),
+    ("Který formát stáhneš pro tisk plakátu ve vysoké kvalitě?", "PDF s předvolbou Tisk (300 dpi)."),
     ("Co je hierarchie v návrhu?", "Pořadí důležitosti vyjádřené velikostí, polohou a kontrastem: nejdůležitější je nejvíc vidět."),
     ("Kolik písem patří na plakát a jak bez dalších písem odlišíš nadpis?", "Nejvýše dvě; nadpis odliší velikost a tučnost (řez)."),
     ("Proč nefunguje žlutý text na bílém pozadí?", "Obě barvy jsou světlé; text se od pozadí neliší světlostí, chybí kontrast."),
@@ -1053,7 +1057,7 @@ TEST = [
     ("Smíš do školního projektu použít obrázek z vyhledávače? A obrázek zdarma z Canvy?", "Z vyhledávače ne (patří někomu jinému); zdarma z Canvy ano, licence školní projekty dovoluje."),
     ("Co se může stát, když prezentaci z Canvy stáhneš jako PPTX?", "V PowerPointu může vypadat jinak (písma), animace a vložená videa se nepřevezmou."),
     ("Proč má upoutávka titulky, i když má hudbu?", "Video se často pouští bez zvuku; informaci nesou titulky, hudba jen náladu."),
-    ("Co uděláš po použití funkce Změnit velikost?", "Zkontroluji hierarchii a čitelnost na novém rozměru (např. jestli datum nezmizelo mimo plátno)."),
+    ("Co uděláš po změně velikosti návrhu (Změň vel.)?", "Zkontroluji hierarchii a čitelnost na novém rozměru (např. jestli datum nezmizelo mimo plátno)."),
 ]
 
 ODKAZY_UCITEL = [
