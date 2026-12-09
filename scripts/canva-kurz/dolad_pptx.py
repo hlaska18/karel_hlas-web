@@ -32,14 +32,34 @@ def font(F,n,sz):
     if k not in cache: cache[k]=ImageFont.truetype(io.BytesIO(F[n]),max(1,int(sz*10)))
     return cache[k]
 def radky(tk,W,k):
+    # Slovo delsi nez pole se tu nedeli: Canva ho (s kerningem) vykresli na radek.
+    # Rozdelene slovo je chyba, kterou resi dlouha_slova(), ne stav k zachovani.
     n=1; cur=0
     for w,sp in tk:
         w*=k
         if cur==0: cur=w
         elif cur+sp*k+w<=W: cur+=sp*k+w
         else: n+=1; cur=w
-        while cur>W and w>W: n+=1; cur-=W; w-=W
     return n
+def dlouha_slova(tks,W,bp,ext,off,algn,vypln,rot,log,popis):
+    """PowerPoint (i nahled) slovo sirsi nez pole rozdeli: z "a dvoufaktorove" (pevna
+    mezera) zbylo "e" na dalsim radku pres "overeni" (IaB 2, 9. 12. 2026). Slovo musi mit
+    aspon 3 % rezervy. Je-li v kazdem odstavci jen jedno slovo, staci wrap="none";
+    jinak se pole rozsiri (ne u vyplnenych a otocenych tvaru). Vraci novou sirku W."""
+    nejdelsi=max((w for t in tks for w,_ in t),default=0)
+    if nejdelsi*1.03<=W or bp.get('wrap')=='none': return W
+    jednoslovne=all(len(t)==1 for t in tks)
+    if jednoslovne:
+        bp.set('wrap','none'); log.append(f'{popis} DLOUHE SLOVO -> wrap none'); return W
+    # otocene pole na stred jde rozsirit: stred, kolem ktereho se otaci, zustane
+    if vypln or (rot and algn!='ctr'):
+        log.append(f'{popis} POZOR dlouhe slovo ve vyplnenem/otocenem poli, nezvetseno'); return W
+    cx=int(ext.get('cx')); d=round((nejdelsi*1.04-W)*12700)
+    ext.set('cx',str(cx+d))
+    if algn=='ctr': off.set('x',str(int(off.get('x'))-d//2))
+    elif algn=='r': off.set('x',str(int(off.get('x'))-d))
+    log.append(f'{popis} DLOUHE SLOVO pole +{d/12700:.0f} pt')
+    return nejdelsi*1.04
 def tokeny(p,F):
     toks=[]; prev_space=0; glue=False
     for r in p.findall('a:r',ns):
@@ -60,7 +80,7 @@ def kriticke(tk,W,a):
     while k<1.2 and radky(tk,W,k)==a: k+=0.0025
     return k
 PRECHOD='<p:transition xmlns:p="%s" spd="med"><p:fade/></p:transition>'%P
-def zpracuj(src,dst,log):
+def zpracuj(src,dst,log,jen_slova=False):
     zin=zipfile.ZipFile(src); F=fonty(zin); cache.clear()
     zout=zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED)
     for item in zin.infolist():
@@ -85,6 +105,11 @@ def zpracuj(src,dst,log):
                 rot=int(xfrm.get('rot') or 0)
                 tks=[tokeny(p,F) for p in ps]
                 if any(t is None for t in tks): log.append(f's{si} NEZMERENO "{text}"'); continue
+                algn0=(ps[0].find('a:pPr',ns).get('algn') if ps[0].find('a:pPr',ns) is not None else None)
+                W=dlouha_slova(tks,W,bp,ext,off,algn0,vypln,rot,log,f's{si} "{text}"')
+                if bp.get('wrap')=='none': continue
+                cx=int(ext.get('cx'))
+                if jen_slova: continue
                 pocty=[radky(t,W,1.0) for t in tks]
                 if all(n==1 for n in pocty):
                     navic=0.06; bp.set('wrap','none')
@@ -109,4 +134,6 @@ def zpracuj(src,dst,log):
         zout.writestr(item,data)
     zout.close()
 if __name__=='__main__':
-    log=[]; zpracuj(sys.argv[1],sys.argv[2],log); print('\n'.join(log) or 'ok')
+    # --jen-slova: jen kontrola dlouhych slov, jde pustit i na uz doladeny soubor z banky
+    js='--jen-slova' in sys.argv; a=[x for x in sys.argv[1:] if x!='--jen-slova']
+    log=[]; zpracuj(a[0],a[1],log,js); print('\n'.join(log) or 'ok')

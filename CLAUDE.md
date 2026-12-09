@@ -902,6 +902,11 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   export z Canvy, ne už doladěný soubor** (víceřádková pole by se rozšířila podruhé). Postup: export → zmenšit
   obrázky (max 1920 px, PNG → JPEG q82) → `dolad_pptx.py` → banka → kontrola v PowerPointu (řazení snímků).
   V PowerPointu ověřeno 1. 12. na G1, G7, IaB 3 a Canva kurz h4.
+  Od 9. 12. 2026 skript hlídá i **slovo delší než pole** (`dlouha_slova`): dřív ho počítal jako rozdělené a pole
+  rozšířil jen tak, aby rozdělené zůstalo – v IaB 2 spadlo „é“ z „a dvoufaktorové“ (pevná mezera) do „ověření“.
+  Slovo musí mít 3 % rezervy; pole s jedním slovem v každém odstavci dostane `wrap="none"`, jinak se rozšíří.
+  Tahle část jde pustit i na hotový soubor z banky: `dolad_pptx.py --jen-slova vstup.pptx vystup.pptx`
+  (opakované spuštění nic nemění). Opravené 9. 12. v 11 prezentacích, text beze změny.
 - **Přechody v Canvě:** všech 24 návrhů má na všech stránkách přechod Rozpuštění (0,5 s); export do PPTX ho nese
   jako `p:fade`. Pevné mezery v samotných návrzích v Canvě nejsou (jen v .pptx v bance).
 - **Obojí v bance:** `_canva.json` ve složce prezentací (`{"soubor.pptx": "https://canva.link/…"}`) přidá
