@@ -15,19 +15,44 @@ import { t, type Lang } from "@/lib/content";
  * Právě ručně psané „34 úloh" se jednou rozjelo se skutečností.
  */
 
-function vykresli(lang: Lang, windows: number, macos: number, dilna = 20, dblab = 22) {
+function vykresli(lang: Lang, windows: number, macos: number, dilna = 20, dblab = 22, algolab = 8) {
   return render(
     <LanguageProvider lang={lang} tr={t[lang]}>
-      <HeroSimulatory ulohy={{ windows, macos, dilna, dblab }} />
+      <HeroSimulatory ulohy={{ windows, macos, dilna, dblab, algolab }} />
     </LanguageProvider>,
   );
 }
 
 describe("HeroSimulatory", () => {
-  it("vede na oba simulátory, pod nimi do NETLABu a DBLABu", () => {
+  it("vede na oba simulátory, pod nimi do NETLABu, DBLABu a ALGOLABu", () => {
     vykresli("cs", 33, 14);
     const odkazy = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
-    expect(odkazy).toEqual(["/windows", "/macos", "/sitova-dilna", "/sql"]);
+    expect(odkazy).toEqual(["/windows", "/macos", "/sitova-dilna", "/sql", "/algolab"]);
+  });
+
+  it("ALGOLAB ukáže předaný počet hodin a i z angličtiny vede na českou /algolab", () => {
+    vykresli("cs", 33, 14, 20, 22, 8);
+    expect(screen.getAllByRole("link")[4].textContent).toContain("ALGOLAB8 hodin · jménem či kódem");
+    cleanup();
+    vykresli("cs", 33, 14, 20, 22, 3);
+    expect(screen.getAllByRole("link")[4].textContent).toContain("3 hodiny");
+    cleanup();
+    vykresli("en", 33, 14, 20, 22, 8);
+    const algolab = screen.getAllByRole("link")[4];
+    expect(algolab.getAttribute("href")).toBe("/algolab");
+    expect(algolab.textContent).toContain("8 lessons in Czech");
+  });
+
+  it("ALGOLAB má vlastní zadání s výběrem hodiny a Moje práce", async () => {
+    const zapis = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText: zapis } });
+    vykresli("cs", 33, 14);
+    fireEvent.click(screen.getByRole("button", { name: /Zkopírovat zadání – ALGOLAB/ }));
+    await waitFor(() => expect(zapis).toHaveBeenCalled());
+    const text: string = zapis.mock.calls[0][0];
+    expect(text).toMatch(/\n\nhttps:\/\/karelhlas\.vercel\.app\/algolab\n\n/);
+    expect(text).toContain("vyber hodinu");
+    expect(text).toContain("Moje práce");
   });
 
   it("DBLAB ukáže předaný počet lekcí, anglicky je anglicky a vede na ?z=en", () => {
@@ -70,7 +95,7 @@ describe("HeroSimulatory", () => {
     const zapis = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText: zapis } });
     vykresli("cs", 33, 14);
-    expect(screen.getAllByRole("button", { name: /Zkopírovat zadání/ })).toHaveLength(4);
+    expect(screen.getAllByRole("button", { name: /Zkopírovat zadání/ })).toHaveLength(5);
     fireEvent.click(screen.getByRole("button", { name: /Zkopírovat zadání – NETLAB/ }));
     await waitFor(() => expect(zapis).toHaveBeenCalled());
     const text: string = zapis.mock.calls[0][0];

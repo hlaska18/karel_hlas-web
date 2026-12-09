@@ -10,8 +10,6 @@ export const metadata: Metadata = {
   title: "ALGOLAB",
   description: POPIS,
   alternates: { canonical: "/algolab" },
-  // Rozpracované: zatím bez odkazu z webu a mimo vyhledávače.
-  robots: { index: false, follow: false },
   ...sdileni({ title: "ALGOLAB – algoritmická dílna", description: POPIS, url: "/algolab" }),
 };
 

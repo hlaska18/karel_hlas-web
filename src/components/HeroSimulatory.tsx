@@ -7,11 +7,11 @@ import { SITE } from "@/lib/content";
 import { ZnakWindows } from "@/components/ZnakWindows";
 import { ZnakJablko } from "@/components/ZnakJablko";
 import { ZnakDilna } from "@/components/ZnakDilna";
-import { Database } from "lucide-react";
+import { Database, Grid3x3 } from "lucide-react";
 import type { Lang } from "@/lib/content";
 
 /**
- * Tlačítka na oba simulátory, NETLAB a DBLAB v pravém sloupci úvodu – nahradila
+ * Tlačítka na oba simulátory, NETLAB, DBLAB a ALGOLAB v pravém sloupci úvodu – nahradila
  * ukázku materiálů (tři náhodné soubory z banky).
  *
  * Vzhled drží stoh článků pod nimi: stejná skleněná karta, čtverec se
@@ -24,7 +24,7 @@ import type { Lang } from "@/lib/content";
  * se do simulátorů vstupuje jménem, bez kódu.
  */
 
-export type PoctyUloh = { windows: number; macos: number; dilna: number; dblab: number };
+export type PoctyUloh = { windows: number; macos: number; dilna: number; dblab: number; algolab: number };
 
 /** Anglicky „tasks“, ne „exercises“ jako na dlaždici – kratší řádek
  *  se v kartě široké 22 rem neořízne. */
@@ -45,6 +45,13 @@ function pocetZakazek(n: number, lang: Lang): string {
 function pocetLekci(n: number, lang: Lang): string {
   if (lang === "en") return `${n} ${n === 1 ? "lesson" : "lessons"}`;
   const slovo = n >= 1 && n <= 4 ? "lekce" : "lekcí";
+  return `${n} ${slovo}`;
+}
+
+/** ALGOLAB má hodiny (jako panel „Osm hodin“ v něm). */
+function pocetHodin(n: number, lang: Lang): string {
+  if (lang === "en") return `${n} ${n === 1 ? "lesson" : "lessons"}`;
+  const slovo = n === 1 ? "hodina" : n >= 2 && n <= 4 ? "hodiny" : "hodin";
   return `${n} ${slovo}`;
 }
 
@@ -93,6 +100,16 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
       poznamka: tr.hero.simNoteDblab,
       zadani: tr.hero.zadatTextDblab,
       znak: <Database className="h-6 w-6" aria-hidden />,
+    },
+    {
+      /* Karel 9. 12. 2026: ALGOLAB do úvodu. Jen česky, proto bez `?z=en`.
+         Značka je táž mřížka jako v hlavičce ALGOLABu. */
+      href: "/algolab",
+      nazev: tr.hero.simAlgolab,
+      pocet: pocetHodin(ulohy.algolab, lang),
+      poznamka: tr.hero.simNoteAlgolab,
+      zadani: tr.hero.zadatTextAlgolab,
+      znak: <Grid3x3 className="h-6 w-6" aria-hidden />,
     },
   ];
 

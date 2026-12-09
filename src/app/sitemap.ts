@@ -44,5 +44,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      // ALGOLAB: algoritmická dílna na osm hodin, v úvodu od 9. 12. 2026.
+      url: `${SITE.url}/algolab`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
 }

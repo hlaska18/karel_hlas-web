@@ -16,6 +16,7 @@ import { UKOLY } from "@/lib/win/ukoly";
 import { UKOLY_MAC } from "@/lib/mac/ukoly";
 import { UKOLY_SIT } from "@/lib/dilna/ukoly";
 import { VSECHNY_LEKCE } from "@/lib/dbb/kurz";
+import { HODINY } from "@/lib/algolab/stav";
 import { t } from "@/lib/content";
 
 /** Celý web na jedné stránce (one-page). Jazyk přichází z adresy (/ nebo /en). */
@@ -40,7 +41,7 @@ export function Site({
         {/* Počty úloh se berou ze skutečných seznamů úloh tady na serveru,
             ať se do prohlížeče nemusí posílat celé simulace. */}
         <Hero
-          ulohy={{ windows: UKOLY.length, macos: UKOLY_MAC.length, dilna: UKOLY_SIT.length, dblab: VSECHNY_LEKCE.length }}
+          ulohy={{ windows: UKOLY.length, macos: UKOLY_MAC.length, dilna: UKOLY_SIT.length, dblab: VSECHNY_LEKCE.length, algolab: HODINY.length }}
           stats={getBankStats(items)}
         />
         <BankSection items={items} />

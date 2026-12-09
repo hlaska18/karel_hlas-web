@@ -1136,10 +1136,14 @@ type Dict = {
     simMacos: string;
     simDilna: string;
     simDblab: string;
+    /** ALGOLAB v úvodu od 9. 12. 2026 (Karel: „Ukaž“). Do té doby skrytý. */
+    simAlgolab: string;
     /** Řádek pod názvem simulátoru nebo labu. `{tasks}` je počet úloh i se slovem. Přihlášení kódem postupu: Windows a macOS od 7. 11. 2026, NETLAB od 11. 11. 2026. */
     simNoteKod: string;
     /** DBLAB je v angličtině anglicky (`?z=en`), proto vlastní řádek místo „in Czech“. */
     simNoteDblab: string;
+    /** ALGOLAB je jen česky; počet hodin místo úloh. */
+    simNoteAlgolab: string;
     /** Štítek vpravo na tlačítku simulátoru. */
     simOpen: string;
     /**
@@ -1156,6 +1160,8 @@ type Dict = {
     zadatTextDilna: string;
     /** Totéž pro DBLAB: lekce a Moje výsledky jsou v panelu Kurz SQL. */
     zadatTextDblab: string;
+    /** Totéž pro ALGOLAB: hodina se vybírá vlevo, kód postupu je jen k pokračování (hodnotí se hodina 8). */
+    zadatTextAlgolab: string;
     zadatCopy: string;
     zadatCopied: string;
     /**
@@ -1460,8 +1466,10 @@ export const t: Record<Lang, Dict> = {
       simMacos: "Virtuální macOS",
       simDilna: "NETLAB",
       simDblab: "DBLAB (kurz SQL)",
+      simAlgolab: "ALGOLAB",
       simNoteKod: "{tasks} · jménem či kódem",
       simNoteDblab: "{tasks} · jménem či kódem",
+      simNoteAlgolab: "{tasks} · jménem či kódem",
       simOpen: "Spustit",
       zadatTitle: "Jak zadat simulátor nebo lab žákům",
       zadatKroky: [
@@ -1469,6 +1477,7 @@ export const t: Record<Lang, Dict> = {
         "Žáci pracují na počítači s myší (na telefonu to nejde). Přihlásí se jménem a příjmením, nic se jim nezakládá. Ve Windows a na Macu jsou úlohy v tlačítku Úkoly vpravo dole, v NETLABu zakázky v levém panelu, v DBLABu lekce v panelu Kurz SQL. Odškrtávají se samy.",
         "Na konci hodiny ti žák pošle kód postupu jako odpověď. Ve Windows a na Macu ho najde v panelu Úkoly pod Moje výsledky, v NETLABu pod tlačítkem Kód postupu nahoře, v DBLABu pod Moje výsledky v panelu Kurz SQL. Práce se ukládá jen v prohlížeči. Na jiném počítači může pokračovat, když se místo jménem přihlásí kódem postupu.",
         "Kódy vlož do Přehledu třídy. Ve Windows a na Macu je v panelu Úkoly, v NETLABu dole v levém panelu (Pro učitele: Přehled třídy), v DBLABu v nabídce Nápověda. Stačí celé zprávy, kódy se v nich najdou samy. Přehled stáhneš do Excelu.",
+        "ALGOLAB je jinak: hodiny 1–7 se nehodnotí, kód postupu v Moje práce slouží žákovi jen k pokračování. Známku dává hodina 8. Otevři ji, v části Pro vyučující vytvoř zadání a pošli žákům text pro třídu. Jejich odevzdané zprávy vyhodnotíš tamtéž.",
       ],
       zadatText:
         "Úkol: {nazev}\n\nOtevři na počítači (ne v telefonu) tuto adresu:\n\n{url}\n\n1. Přihlas se svým jménem a příjmením.\n2. Vpravo dole klikni na Úkoly a plň úlohy – odškrtávají se samy.\n3. Na konci klikni v panelu Úkoly na Moje výsledky, zkopíruj kód postupu a pošli mi ho jako odpověď.\n",
@@ -1476,10 +1485,13 @@ export const t: Record<Lang, Dict> = {
         "Úkol: {nazev}\n\nOtevři na počítači (ne v telefonu) tuto adresu:\n\n{url}\n\n1. Přihlas se svým jménem a příjmením.\n2. Vlevo vyber zakázku a plň ji – hotové se odškrtávají samy.\n3. Na konci klikni nahoře na Kód postupu, zkopíruj ho a pošli mi ho jako odpověď.\n",
       zadatTextDblab:
         "Úkol: {nazev}\n\nOtevři na počítači (ne v telefonu) tuto adresu:\n\n{url}\n\n1. Přihlas se svým jménem a příjmením.\n2. Plň lekce v panelu Kurz SQL – splněné úkoly se odškrtávají samy.\n3. Na konci klikni v panelu Kurz SQL na Moje výsledky, zkopíruj kód postupu a pošli mi ho jako odpověď.\n",
+      zadatTextAlgolab:
+        "Úkol: {nazev}\n\nOtevři na počítači (ne v telefonu) tuto adresu:\n\n{url}\n\n1. Přihlas se svým jménem a příjmením.\n2. Vlevo vyber hodinu, kterou máš zadanou, a projdi ji až do konce.\n3. Chceš pokračovat na jiném počítači? Klikni nahoře na Moje práce, zkopíruj kód postupu a při přihlášení ho vlož místo jména.\n",
       zadatCopy: "Zkopírovat zadání",
       zadatCopied: "Zkopírováno",
       novinkyTitle: "Co je nového v simulátorech a labech",
       novinky: [
+        "Prosinec 2026: přibyl ALGOLAB, algoritmická dílna na osm hodin (efektivita algoritmů, rozděl a panuj, dynamické programování, heuristiky, grafy, laboratoř efektivity a závěrečné ověření se známkou). Běží jen česky.",
         "Listopad 2026: kurz SQL se nově jmenuje DBLAB. Adresa /sql, lekce i kódy postupu jsou beze změny. Ve Windows, na Macu, v NETLABu i v DBLABu jde v práci pokračovat rovnou při přihlášení. Kdo je tu poprvé, napíše jméno, kdo pokračuje z jiného počítače, vloží místo jména svůj kód postupu. Odškrtnou se mu splněné úlohy, soubory, plocha ani rozdělaná práce se nepřenesou. V DBLABu se jméno nově píše hned na začátku, ne až v Moje výsledky.",
         "Síťové úlohy jsem ze simulátoru Windows vyndal, jsou teď v NETLABu v tématu Digitální gramotnost: 20 zakázek se schématem domácí sítě, Terminálem a routerem. U pěti poruch si žák tipne, kde je chyba, doloží to příkazy, opraví ji a opravu ověří.",
         "Kódy se síťovými úlohami (WSIT1- i WIN1-) Přehled třídy čte dál a ukáže je v sekci NETLAB. Rozdělaná práce se v tomtéž prohlížeči přenese do NETLABu sama.",
@@ -2333,8 +2345,10 @@ export const t: Record<Lang, Dict> = {
       simMacos: "Virtual macOS",
       simDilna: "NETLAB",
       simDblab: "DBLAB (SQL course)",
+      simAlgolab: "ALGOLAB",
       simNoteKod: "{tasks} in Czech",
       simNoteDblab: "{tasks} in English",
+      simNoteAlgolab: "{tasks} in Czech",
       simOpen: "Open",
       zadatTitle: "How to assign a simulator or lab",
       zadatKroky: [
@@ -2342,6 +2356,7 @@ export const t: Record<Lang, Dict> = {
         "Students work on a computer with a mouse (it does not run on phones). They sign in with their full name; no account is created. In Windows and macOS, tasks are under the Úkoly (Tasks) button bottom right; in NETLAB, jobs are in the left panel; in DBLAB, lessons are in the SQL Course panel. They tick themselves off.",
         "At the end of the lesson the student sends you the progress code as a reply. In Windows and macOS it is under Moje výsledky (My results) in the task panel; in NETLAB under the Kód postupu (Progress code) button at the top; in DBLAB under My Results in the SQL Course panel. Work is saved only in the browser. On another computer, students can continue by signing in with their progress code instead of their name.",
         "Paste the codes into Pro učitele: Přehled třídy (class overview). In Windows and macOS it is in the task panel; in NETLAB at the bottom of the left panel; in DBLAB in the Help menu. Whole messages are fine; the codes are found automatically. You can download the overview for Excel.",
+        "ALGOLAB works differently: lessons 1–7 are not graded, and the progress code under Moje práce (My work) only lets students continue. Lesson 8 gives the grade. Open it, create an assignment under Pro vyučující (For teachers) and send students the class text. You evaluate their submitted messages in the same place.",
       ],
       zadatText:
         "Task: {nazev}\n\nOpen this address on a computer (not a phone):\n\n{url}\n\n1. Sign in with your full name.\n2. Click Úkoly (Tasks) bottom right and work through the tasks – they tick themselves off.\n3. At the end click Moje výsledky (My results) in the task panel, copy the progress code and send it to me as a reply.\n\n(The simulator is in Czech.)\n",
@@ -2349,10 +2364,13 @@ export const t: Record<Lang, Dict> = {
         "Task: {nazev}\n\nOpen this address on a computer (not a phone):\n\n{url}\n\n1. Sign in with your full name.\n2. Pick a job on the left (Zakázky) and work through it – finished jobs tick themselves off.\n3. At the end click Kód postupu (Progress code) at the top, copy the code and send it to me as a reply.\n\n(NETLAB is in Czech.)\n",
       zadatTextDblab:
         "Task: {nazev}\n\nOpen this address on a computer (not a phone):\n\n{url}\n\n1. Sign in with your full name.\n2. Work through the lessons in the SQL Course panel – completed tasks tick themselves off.\n3. At the end click My Results in the SQL Course panel, copy the progress code and send it to me as a reply.\n",
+      zadatTextAlgolab:
+        "Task: {nazev}\n\nOpen this address on a computer (not a phone):\n\n{url}\n\n1. Sign in with your full name.\n2. On the left, pick the lesson you were given and work through it to the end.\n3. Want to continue on another computer? Click Moje práce (My work) at the top, copy the progress code and paste it instead of your name when you sign in.\n\n(ALGOLAB is in Czech.)\n",
       zadatCopy: "Copy the assignment",
       zadatCopied: "Copied",
       novinkyTitle: "New in simulators and labs",
       novinky: [
+        "December 2026: new ALGOLAB, an algorithms workshop for eight lessons (efficiency of algorithms, divide and conquer, dynamic programming, heuristics, graphs, an efficiency lab and a graded final check). It is in Czech only.",
         "November 2026: the SQL course is now called DBLAB. The address /sql, the lessons and the progress codes are unchanged. In Windows, macOS, NETLAB and DBLAB, students can continue their work right at sign-in. First time here, they type their name; continuing from another computer, they paste their progress code instead of the name. Completed tasks are ticked off; files, the desktop and unfinished work do not carry over. In DBLAB the name is now typed right at the start, not later in My Results.",
         "I took the network tasks out of the Windows simulator. They are now in NETLAB in the Digital literacy topic: 20 jobs with a diagram of a home network, a Terminal and a router. With five faults, students guess where the problem is, back it up with commands, fix it and verify the fix. NETLAB is in Czech.",
         "The class overview still reads codes with network tasks (WSIT1- and WIN1-) and shows them in the NETLAB section. Work in progress moves to NETLAB by itself in the same browser.",

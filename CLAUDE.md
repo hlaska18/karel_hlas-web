@@ -837,6 +837,14 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Pořadí pruhů (Karel 8. 12.): nejdřív stavebnice („Postav síť…“), pod ní NETLAB („Oprav síť…“). Popis začíná
   slovesem účelu a končí tím, jak žák odevzdá (PDF do Teams / kód postupu do Přehledu třídy).
 
+### ALGOLAB v úvodu, ověření od Karla (9. 12. 2026)
+- **ALGOLAB je veřejný** (Karel: „Ukaž“): karta pod DBLABem v „Simulátory a laby“ (`HeroSimulatory.tsx`, „8 hodin ·
+  jménem či kódem“, anglicky „in Czech“, bez `?z=en`, značka Grid3x3 jako v hlavičce), vlastní zadání
+  `zadatTextAlgolab`, pátý krok v návodu „Jak zadat“ (hodiny 1–7 bez hodnocení, známka v hodině 8 přes Pro vyučující),
+  první novinka. `/algolab` bez noindexu, v sitemapě a v llms.txt. Starší věty „zatím skryté“ výš už neplatí.
+- **Školní počítače po odhlášení úložiště prohlížeče nemažou** (Karel 9. 12. ověřil na /windows) – postup žáků zůstává.
+- „Jen na počítači“ na Karlových Windows (21. 11.) se už neopakuje, čísla z konzole nebudou. Tlačítko Spustit přesto zůstává.
+
 ## Otevřené / nápady (nic naléhavého)
 
 - Karel si může projít PDF náhledy plánů a listů hodin 1, 4, 6 (vyexportované

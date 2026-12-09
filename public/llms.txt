@@ -11,6 +11,7 @@ Karlovy vlastní materiály jsou pod licencí CC BY-NC-SA 4.0. Výjimkou je cvi�
 - [Virtuální Windows 11](https://karelhlas.vercel.app/windows): simulace Windows 11 k procvičení práce se soubory, Nastavení a příkazového řádku.
 - [Virtuální macOS](https://karelhlas.vercel.app/macos): simulace macOS k porovnání s Windows (Finder, Dock, Terminál).
 - [NETLAB](https://karelhlas.vercel.app/sitova-dilna): síťová dílna, cvičná domácí síť (ipconfig, ping, nslookup, tracert, nový router, poruchy, zabezpečení Wi-Fi).
+- [ALGOLAB](https://karelhlas.vercel.app/algolab): algoritmická dílna na osm hodin (efektivita algoritmů, rozděl a panuj, dynamické programování, heuristiky, grafy, laboratoř efektivity, závěrečné ověření se známkou). Jen česky.
 - [English version](https://karelhlas.vercel.app/en): the same material bank in English.
 
 ## Další
