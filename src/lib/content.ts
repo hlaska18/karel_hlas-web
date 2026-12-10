@@ -87,29 +87,26 @@ export type Clanek = {
  * ne mrtvý soubor – stahovat je pokaždé znovu by byla zbytečná práce.
  */
 export const CLANKY: Clanek[] = [
+  // Karel 10. 12. 2026 vybral z mého hledání: průzkum, studie, esej.
   {
-    title: "What Are Autonomous AI Agents? 2026 Examples",
-    source: "DevelopersMatrix",
-    url: "https://developersmatrix.com/blog/autonomous-ai-agents-examples-2026",
-    logo: { src: "/images/clanky/developersmatrix.png", pomer: 1.376 },
+    title: "AI používá ve škole 9 z 10 středoškoláků, pravidla chybí",
+    source: "ISIC",
+    url: "https://www.isic.cz/clanek/ai-pouziva-pro-skolni-ucely-devet-z-deseti-studentu-ale-pravidla-ma-jen-petina-skol",
+    logo: { src: "/images/clanky/isic.png", pomer: 1 },
+    jazyk: "cs",
+  },
+  {
+    title: "Is This Code Mine? Student Ownership When AI Agents Write the Spec and the Code",
+    source: "arXiv",
+    url: "https://arxiv.org/abs/2611.21501",
+    logo: { src: "/images/clanky/arxiv.png", pomer: 2.216 },
     jazyk: "en",
   },
   {
-    title: "AI Agents: Complete Overview (2026)",
-    source: "CogitX",
-    url: "https://cogitx.ai/blog/ai-agents-complete-overview-2026",
-    logo: { src: "/images/clanky/cogitx.png", pomer: 1.766 },
-    jazyk: "en",
-  },
-  {
-    title: "AI agent trends 2026 report",
-    source: "Google Cloud",
-    url: "https://cloud.google.com/resources/content/ai-agent-trends-2026",
-    pozor: {
-      cs: "report až po vyplnění firemního formuláře",
-      en: "report behind a business sign-up form",
-    },
-    logo: { src: "/images/clanky/googlecloud.png", pomer: 1.243 },
+    title: "Teaching Coding When AI Can Write the Code",
+    source: "O'Reilly Radar",
+    url: "https://www.oreilly.com/radar/teaching-coding-when-ai-can-write-the-code/",
+    logo: { src: "/images/clanky/oreilly.png", pomer: 1.205 },
     jazyk: "en",
   },
 ];
