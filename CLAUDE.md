@@ -425,9 +425,19 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 
 ### Ostatní předměty: otevření jako u témat (3. 11. 2026)
 - Karel: rolovací nabídka přestává stačit, nástrojů přibývá. Klik na dlaždici předmětu
-  schová mřížku a ukáže obsah předmětu s „Zpět na předměty“ (`CrossSubject.tsx`), nástroje
+  ukáže obsah předmětu (`CrossSubject.tsx`; od 10. 12. rozbalený pod řádkem, viz níž), nástroje
   jsou karty a klikací je celá karta. Adresa `?predmet=fyzika#jinam` (klíč je `icon`, stejný
   v obou jazycích). Výška dlaždic je teď z CSS (`auto-rows-fr`), měření v JS je pryč.
+
+### Dlaždice se rozbalují pod řádkem (10. 12. 2026)
+- Karel vybral ze dvou variant (druhá: dlaždice „přelitá“ do hlavičky přes View Transitions). Témata v bance
+  i předměty v „Nejen do informatiky“: mřížka zůstane a obsah se rozbalí přes celou šířku pod řádkem s kliknutou
+  dlaždicí (`RozbalenyRadek.tsx`, `konecRadku` v `lib/otevirani.ts`, přepočet při změně šířky okna). Otevřená
+  dlaždice má zelený obrys a `aria-expanded`, zavírá se křížkem nebo druhým klikem; klik na jinou obsah přepne.
+  Šipku (kosočtverec) od panelu k dlaždici Karel nechtěl. Tlačítka „Zpět na témata/předměty“ zmizela
+  (křížek: „Zavřít téma“, „Zavřít předmět“). Hledání dál nahradí mřížku výsledky.
+- Předměty mají `auto-rows-fr`; při otevřeném panelu se vypne a dlaždice drží výšku změřenou před otevřením
+  (`vyskaDlazdice`), jinak by se všechny řádky natáhly na výšku panelu.
 
 ### AI Hub: stejně velké karty (3. 11. 2026)
 - Popisek karty nástroje (`why`) drž na 100–125 znacích (cs i en) a název na jednom řádku,
