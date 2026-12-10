@@ -452,7 +452,6 @@ export function ipconfig(sit: SitStav | undefined, argumenty: string[]): Vyslede
       `${tecky("Primární přípona DNS")}`,
       `${tecky("Typ uzlu")}Hybridní`,
       `${tecky("Směrování IP povoleno")}Ne`,
-      "",
     );
   }
   vystup.push("", "Adaptér sítě Ethernet Ethernet:", "");
@@ -475,7 +474,8 @@ export function ipconfig(sit: SitStav | undefined, argumenty: string[]): Vyslede
   }
   vystup.push(`${tecky("Přípona DNS podle připojení")}${s.pripona}`);
   popisAdapteru();
-  vystup.push(`${tecky("Místní IPv6 adresa Link-local")}fe80::14c2:8b3f:9a21:5d07%12`);
+  // U /all píšou Windows 11 „(Preferred)“ i u IPv6 (výpis ze školního PC 10. 12. 2026).
+  vystup.push(`${tecky("Místní IPv6 adresa Link-local")}fe80::14c2:8b3f:9a21:5d07%12${vse ? "(Upřednostňováno)" : ""}`);
   vystup.push(`${tecky(s.apipa ? "Adresa IPv4 automatické konfigurace" : "Adresa IPv4")}${s.adresa}${vse ? "(Upřednostňováno)" : ""}`);
   vystup.push(`${tecky("Maska podsítě")}${s.maska}`);
   vystup.push(`${tecky("Výchozí brána")}${s.brana}`);
