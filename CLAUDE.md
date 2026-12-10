@@ -702,7 +702,7 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Neopravené drobnosti z testu (Karel nerozhodl): cmd u `cd Neexistuje` píše navíc název cesty; na Macu je v nabídce
   Soubor „Nová složka“ vždy zašedlá, po přepnutí na Terminál v Docku nejde psaní do okna, `ls -a` bez `.` a `..`,
   `ls /Volumes` bez Macintosh HD. Ověřit na Karlově Macu: nová složka „bez názvu“ a české názvy složek ve Finderu.
-- Úvod: karta **DBLAB (kurz SQL)** pod NETLABem (`HeroSimulatory.tsx`, 22 lekcí z `VSECHNY_LEKCE`, anglicky „in English“
+- Úvod: karta **DBLAB** (od 10. 12. bez „(kurz SQL)“, Karel) pod NETLABem (`HeroSimulatory.tsx`, 22 lekcí z `VSECHNY_LEKCE`, anglicky „in English“
   a `/sql?z=en`), vlastní zadání `zadatTextDblab`. Rubrika článků má strop **3** (`KOLIK_CLANKU`), ranní rutina
   `rano-clanky-karel-hlas` má v zadání pořád čtyři (její úprava mi neprošla).
 
@@ -842,7 +842,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 
 ### ALGOLAB v úvodu, ověření od Karla (9. 12. 2026)
 - **ALGOLAB je veřejný** (Karel: „Ukaž“): karta pod DBLABem v „Simulátory a laby“ (`HeroSimulatory.tsx`, „8 hodin ·
-  jménem či kódem“, anglicky „in Czech“, bez `?z=en`, značka Grid3x3 jako v hlavičce), vlastní zadání
+  jménem či kódem“, anglicky „in Czech“, bez `?z=en`; značka je od 10. 12. zahnutá šipka `ZnakAlgolab.tsx`,
+  hlavička ALGOLABu má dál mřížku Grid3x3), vlastní zadání
   `zadatTextAlgolab`, pátý krok v návodu „Jak zadat“ (hodiny 1–7 bez hodnocení, známka v hodině 8 přes Pro vyučující),
   první novinka. `/algolab` bez noindexu, v sitemapě a v llms.txt. Starší věty „zatím skryté“ výš už neplatí.
 - **Školní počítače po odhlášení úložiště prohlížeče nemažou** (Karel 9. 12. ověřil na /windows) – postup žáků zůstává.

@@ -57,7 +57,7 @@ describe("HeroSimulatory", () => {
 
   it("DBLAB ukáže předaný počet lekcí, anglicky je anglicky a vede na ?z=en", () => {
     vykresli("cs", 33, 14, 20, 22);
-    expect(screen.getAllByRole("link")[3].textContent).toContain("DBLAB (kurz SQL)22 lekcí · jménem či kódem");
+    expect(screen.getAllByRole("link")[3].textContent).toContain("DBLAB22 lekcí · jménem či kódem");
     cleanup();
     vykresli("cs", 33, 14, 20, 3);
     expect(screen.getAllByRole("link")[3].textContent).toContain("3 lekce");

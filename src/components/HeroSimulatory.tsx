@@ -7,7 +7,8 @@ import { SITE } from "@/lib/content";
 import { ZnakWindows } from "@/components/ZnakWindows";
 import { ZnakJablko } from "@/components/ZnakJablko";
 import { ZnakDilna } from "@/components/ZnakDilna";
-import { Database, Grid3x3 } from "lucide-react";
+import { ZnakAlgolab } from "@/components/ZnakAlgolab";
+import { Database } from "lucide-react";
 import type { Lang } from "@/lib/content";
 
 /**
@@ -103,13 +104,13 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
     },
     {
       /* Karel 9. 12. 2026: ALGOLAB do úvodu. Jen česky, proto bez `?z=en`.
-         Značka je táž mřížka jako v hlavičce ALGOLABu. */
+         Značka je zahnutá šipka (Karel 10. 12. 2026, dřív mřížka z hlavičky ALGOLABu). */
       href: "/algolab",
       nazev: tr.hero.simAlgolab,
       pocet: pocetHodin(ulohy.algolab, lang),
       poznamka: tr.hero.simNoteAlgolab,
       zadani: tr.hero.zadatTextAlgolab,
-      znak: <Grid3x3 className="h-6 w-6" aria-hidden />,
+      znak: <ZnakAlgolab className="h-6 w-6" />,
     },
   ];
 
