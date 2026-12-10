@@ -36,6 +36,7 @@ def radky(tk,W,k):
     # Rozdelene slovo je chyba, kterou resi dlouha_slova(), ne stav k zachovani.
     n=1; cur=0
     for w,sp in tk:
+        if sp is None: n+=1; cur=0; continue
         w*=k
         if cur==0: cur=w
         elif cur+sp*k+w<=W: cur+=sp*k+w
@@ -46,13 +47,14 @@ def dlouha_slova(tks,W,bp,ext,off,algn,vypln,rot,log,popis):
     mezera) zbylo "e" na dalsim radku pres "overeni" (IaB 2, 9. 12. 2026). Slovo musi mit
     aspon 3 % rezervy. Je-li v kazdem odstavci jen jedno slovo, staci wrap="none";
     jinak se pole rozsiri (ne u vyplnenych a otocenych tvaru). Vraci novou sirku W."""
-    nejdelsi=max((w for t in tks for w,_ in t),default=0)
+    nejdelsi=max((w for t in tks for w,sp in t if sp is not None),default=0)
     if nejdelsi*1.03<=W or bp.get('wrap')=='none': return W
     jednoslovne=all(len(t)==1 for t in tks)
     if jednoslovne:
         bp.set('wrap','none'); log.append(f'{popis} DLOUHE SLOVO -> wrap none'); return W
-    # otocene pole na stred jde rozsirit: stred, kolem ktereho se otaci, zustane
-    if vypln or (rot and algn!='ctr'):
+    # otocene pole na stred jde rozsirit: stred, kolem ktereho se otaci, zustane;
+    # u mirne natoceneho (do 10°) se text posune jen o zlomek bodu
+    if vypln or (abs(rot)>600000 and algn!='ctr'):
         log.append(f'{popis} POZOR dlouhe slovo ve vyplnenem/otocenem poli, nezvetseno'); return W
     cx=int(ext.get('cx')); d=round((nejdelsi*1.04-W)*12700)
     ext.set('cx',str(cx+d))
@@ -60,9 +62,47 @@ def dlouha_slova(tks,W,bp,ext,off,algn,vypln,rot,log,popis):
     elif algn=='r': off.set('x',str(int(off.get('x'))-d))
     log.append(f'{popis} DLOUHE SLOVO pole +{d/12700:.0f} pt')
     return nejdelsi*1.04
+def vyska_radku(p):
+    v=p.find('a:pPr/a:lnSpc/a:spcPts',ns)
+    if v is not None: return int(v.get('val'))/100
+    sz=max(int(r.get('sz'))/100 for r in p.findall('a:r/a:rPr',ns) if r.get('sz'))
+    v=p.find('a:pPr/a:lnSpc/a:spcPct',ns)
+    return sz*1.2*(int(v.get('val'))/100000 if v is not None else 1)
+def vyska_sedi(tks,ps,W,H,bp,ext,off,algn,vypln,rot,log,popis):
+    """Canva dela pole presne na vysku textu. Kdyz text o 3 % sirsi (tak ho kresli
+    PowerPoint) prida radek, prepadne pres dalsi text: nadradek "Hodina 2 / 10 · ..."
+    vyplnoval sirku na bod, G6 s1 chybelo 0,5 % do tri radku (10. 12. 2026).
+    Cilem je vyska pole od Canvy, ne pocet radku namereny tady (ten uz muze byt preteceny).
+    Jednoradkove odstavce dostanou wrap="none", jinak se pole rozsiri nejvys o 10 %."""
+    lh=[vyska_radku(p) for p in ps]
+    vys=lambda Wx,k: sum(radky(t,Wx,k)*l for t,l in zip(tks,lh))
+    mez=H+0.5*min(lh)  # radek navic je vic nez pul radku pres vysku pole
+    if vys(W,1.03)<=mez: return W
+    if sum(lh)>=H*0.92:
+        bp.set('wrap','none'); log.append(f'{popis} RADEK NAVIC -> wrap none'); return W
+    if vypln or (abs(rot)>600000 and algn!='ctr'):
+        log.append(f'{popis} POZOR radek navic ve vyplnenem/otocenem poli, nezvetseno'); return W
+    for k in [1+x/1000 for x in range(5,105,5)]:
+        if vys(W*k,1.03)<=mez: break
+    else:
+        log.append(f'{popis} POZOR radek navic, nestaci ani +10 % sirky – opravit v Canve'); return W
+    # Rozsirene pole nesmi naopak radek ubrat: nadpis IaB 9 "Soukromi, / GDPR a / autorska prava"
+    # je v Canve zalomeny jinak, nez dava mereni, a sirsi pole z nej udelalo dva radky.
+    # Takove pole se zalomi rucne (a:br v miste zlomu z Canvy) – skript ho jen nahlasi.
+    if vys(W*k,1.0)<H-0.5*min(lh):
+        log.append(f'{popis} POZOR zalomeni nejednoznacne, zalomit rucne podle Canvy'); return W
+    cx=int(ext.get('cx')); d=round(W*(k-1)*12700)
+    ext.set('cx',str(cx+d))
+    if algn=='ctr': off.set('x',str(int(off.get('x'))-d//2))
+    elif algn=='r': off.set('x',str(int(off.get('x'))-d))
+    log.append(f'{popis} RADEK NAVIC pole +{d/12700:.0f} pt ({100*(k-1):.1f} %)')
+    return W*k
 def tokeny(p,F):
     toks=[]; prev_space=0; glue=False
-    for r in p.findall('a:r',ns):
+    for r in p:
+        if r.tag=='{%s}br'%A:  # zalomeni radku (Shift+Enter) = token (0, None)
+            toks.append((0,None)); prev_space=0; glue=False; continue
+        if r.tag!='{%s}r'%A: continue
         rPr=r.find('a:rPr',ns); t=(r.findtext('a:t',namespaces=ns) or '')
         lat=rPr.find('a:latin',ns) if rPr is not None else None
         if lat is None or lat.get('typeface') not in F or rPr.get('sz') is None: return None
@@ -108,6 +148,9 @@ def zpracuj(src,dst,log,jen_slova=False):
                 algn0=(ps[0].find('a:pPr',ns).get('algn') if ps[0].find('a:pPr',ns) is not None else None)
                 W=dlouha_slova(tks,W,bp,ext,off,algn0,vypln,rot,log,f's{si} "{text}"')
                 if bp.get('wrap')=='none': continue
+                H=(int(ext.get('cy'))-int(bp.get('tIns',45720))-int(bp.get('bIns',45720)))/12700
+                W=vyska_sedi(tks,ps,W,H,bp,ext,off,algn0,vypln,rot,log,f's{si} "{text}"')
+                if bp.get('wrap')=='none': continue
                 cx=int(ext.get('cx'))
                 if jen_slova: continue
                 pocty=[radky(t,W,1.0) for t in tks]
@@ -134,6 +177,6 @@ def zpracuj(src,dst,log,jen_slova=False):
         zout.writestr(item,data)
     zout.close()
 if __name__=='__main__':
-    # --jen-slova: jen kontrola dlouhych slov, jde pustit i na uz doladeny soubor z banky
+    # --jen-slova: jen kontrola dlouhych slov a radku navic, jde pustit i na uz doladeny soubor z banky
     js='--jen-slova' in sys.argv; a=[x for x in sys.argv[1:] if x!='--jen-slova']
     log=[]; zpracuj(a[0],a[1],log,js); print('\n'.join(log) or 'ok')

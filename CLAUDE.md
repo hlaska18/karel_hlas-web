@@ -907,6 +907,13 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   Slovo musí mít 3 % rezervy; pole s jedním slovem v každém odstavci dostane `wrap="none"`, jinak se rozšíří.
   Tahle část jde pustit i na hotový soubor z banky: `dolad_pptx.py --jen-slova vstup.pptx vystup.pptx`
   (opakované spuštění nic nemění). Opravené 9. 12. v 11 prezentacích, text beze změny.
+  Od 10. 12. hlídá i **řádek navíc** (`vyska_sedi`): text o 3 % širší se musí vejít do výšky pole od Canvy
+  (cílem je výška z Canvy, ne počet řádků naměřený skriptem). Jednořádkové odstavce → `wrap="none"`, jinak
+  pole širší nejvýš o 10 %, ale nesmí tím ubrat řádek (pak hlásí „zalomit ručně“). Opraveno 15 prezentací
+  (nadřádky „Hodina N / X · …“ vyplňovaly šířku na bod, G6 s1 a s5, Canva h4 s6 aj.). Pozor: pevné mezery,
+  které skript doplňuje, mění místa zlomu proti Canvě – nadpis IaB 9 se kvůli „a autorská“ rozpadal na čtyři
+  řádky. Má proto ruční zalomení `a:br` jako v Canvě („Soukromí, / GDPR a / autorská práva“); skript `a:br` bere
+  jako pevný konec řádku.
 - **Přechody v Canvě:** všech 24 návrhů má na všech stránkách přechod Rozpuštění (0,5 s); export do PPTX ho nese
   jako `p:fade`. Pevné mezery v samotných návrzích v Canvě nejsou (jen v .pptx v bance).
 - **Obojí v bance:** `_canva.json` ve složce prezentací (`{"soubor.pptx": "https://canva.link/…"}`) přidá
