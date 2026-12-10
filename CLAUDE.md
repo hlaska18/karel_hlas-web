@@ -870,6 +870,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   s Windows – neměnit bez Karlova pokynu.
 - Další velký projekt (simulátor sítí, Python/Pyodide, cvičná pošta) rada
   23. 9. zamítla; znovu se otevře, až se ozve 5 cizích učitelů.
+- **Repo je od 10. 12. 2026 v ~/Projekty/Web, mimo iCloud** (Karel). iCloud na Ploše dělal v `.git` kopie
+  „HEAD 2“ a GitHub Desktop pak nešel stáhnout. ~/Desktop/Web je stará kopie, nepracovat v ní.
 - Lokální kopie: ~/CascadeProjects/karel_hlas-web (git stash obsahuje staré
   rozdělané změny z doby commitu d074ba4 – nejspíš nepotřebné).
 - Karlův Mac: Node 22.23.3 (nainstalováno 25. 9. 2026). Vercel má od 18. 10. 2026
