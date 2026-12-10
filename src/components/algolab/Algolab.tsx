@@ -11,7 +11,8 @@
 
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import Link from "next/link";
-import { ArrowLeft, Grid3x3, Save } from "lucide-react";
+import { ArrowLeft, Save } from "lucide-react";
+import { ZnakAlgolab } from "@/components/ZnakAlgolab";
 import { jePrazdna, type PraceAlgolabu } from "@/lib/algolab/kod";
 import { KLIC_JMENA, ctiJmeno, jeVSezeni, jmenoPlatne, zapamatujSezeni } from "@/lib/algolab/prihlaseni";
 import { klicHodiny, vychoziLekce, zDatLekce } from "@/lib/algolab/lekce";
@@ -163,7 +164,7 @@ export function Algolab() {
       <div className="relative flex h-full w-full flex-col bg-[#080d0b] text-[#e8f3ef] [&_:focus-visible]:outline [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#6fe3c2]">
         <header className="flex h-14 shrink-0 items-center justify-between border-b border-white/10 px-5">
           <div className="flex items-center gap-3">
-            <Grid3x3 className="h-6 w-6 text-[#6fe3c2]" aria-hidden="true" />
+            <ZnakAlgolab className="h-6 w-6 text-[#6fe3c2]" />
             <h1 className="text-[17px] font-semibold">ALGOLAB</h1>
             <span className="text-[13px] text-[#a6bdb4]">algoritmická dílna, výsledky zůstávají v prohlížeči</span>
           </div>

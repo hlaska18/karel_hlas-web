@@ -1,6 +1,6 @@
 /**
- * Zahnutá šipka (nahoru, ostrý roh, doprava) – značka ALGOLABu na kartě
- * v úvodu webu (`HeroSimulatory.tsx`). Karel 10. 12. 2026 místo mřížky.
+ * Zahnutá šipka (nahoru, ostrý roh, doprava) – značka ALGOLABu v jeho hlavičce
+ * (`algolab/Algolab.tsx`) i na kartě v úvodu (`HeroSimulatory.tsx`). Karel 10. 12. 2026 místo mřížky.
  */
 export function ZnakAlgolab({ className = "h-6 w-6" }: { className?: string }) {
   return (

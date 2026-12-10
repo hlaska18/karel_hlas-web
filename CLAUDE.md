@@ -843,7 +843,7 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 ### ALGOLAB v úvodu, ověření od Karla (9. 12. 2026)
 - **ALGOLAB je veřejný** (Karel: „Ukaž“): karta pod DBLABem v „Simulátory a laby“ (`HeroSimulatory.tsx`, „8 hodin ·
   jménem či kódem“, anglicky „in Czech“, bez `?z=en`; značka je od 10. 12. zahnutá šipka `ZnakAlgolab.tsx`,
-  hlavička ALGOLABu má dál mřížku Grid3x3), vlastní zadání
+  i v hlavičce ALGOLABu), vlastní zadání
   `zadatTextAlgolab`, pátý krok v návodu „Jak zadat“ (hodiny 1–7 bez hodnocení, známka v hodině 8 přes Pro vyučující),
   první novinka. `/algolab` bez noindexu, v sitemapě a v llms.txt. Starší věty „zatím skryté“ výš už neplatí.
 - **Školní počítače po odhlášení úložiště prohlížeče nemažou** (Karel 9. 12. ověřil na /windows) – postup žáků zůstává.
