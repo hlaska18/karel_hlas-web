@@ -2,7 +2,7 @@
 
 import { Mlhovina } from "@/components/Mlhovina";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { konecRadku } from "@/lib/otevirani";
+import { animovatPanel, konecRadku } from "@/lib/otevirani";
 import { RozbalenyRadek } from "@/components/RozbalenyRadek";
 import { useZabalit } from "@/lib/zabalit";
 import Image from "next/image";
@@ -88,12 +88,15 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
   // řádky na výšku panelu. Při otevřeném panelu se proto stejná výška drží
   // ručně – změřená před otevřením.
   const [vyskaDlazdice, setVyskaDlazdice] = useState<number | null>(null);
+  // Panel se právě sbaluje; předmět se zavře až po animaci (`zavriHned`).
+  const [zaviraSe, setZaviraSe] = useState(false);
   const otevri = (icon: string) => {
     // Druhé kliknutí na otevřenou dlaždici ji zavře.
     if (otevreny === icon) {
-      zpet();
+      if (!zaviraSe) zpet();
       return;
     }
+    setZaviraSe(false);
     if (mrizkaRef.current) {
       const vysky = [...mrizkaRef.current.querySelectorAll<HTMLElement>("[data-predmet], [data-pozvanka]")].map(
         (d) => d.getBoundingClientRect().height,
@@ -105,6 +108,11 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
     zapisDoAdresy(icon);
   };
   const zpet = () => {
+    if (otevreny && animovatPanel()) setZaviraSe(true);
+    else zavriHned();
+  };
+  const zavriHned = () => {
+    setZaviraSe(false);
     if (otevreny) fokusPoZmene.current = { kam: "dlazdice", icon: otevreny };
     setOtevreny(null);
     zapisDoAdresy(null);
@@ -196,7 +204,7 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
                 />
               </Reveal>
               {predmet && i === konec && (
-                <RozbalenyRadek key={predmet.icon} onZavrit={zpet} zavritPopis={c.back}>
+                <RozbalenyRadek key={predmet.icon} onZavrit={zpet} zavira={zaviraSe} onZavreno={zavriHned} zavritPopis={c.back}>
                   <DetailPredmetu item={predmet} items={items} nadpisRef={nadpisRef} />
                 </RozbalenyRadek>
               )}
@@ -230,7 +238,7 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
             </a>
           </Reveal>
           {predmet && konec === c.items.length && (
-            <RozbalenyRadek key={predmet.icon} onZavrit={zpet} zavritPopis={c.back}>
+            <RozbalenyRadek key={predmet.icon} onZavrit={zpet} zavira={zaviraSe} onZavreno={zavriHned} zavritPopis={c.back}>
               <DetailPredmetu item={predmet} items={items} nadpisRef={nadpisRef} />
             </RozbalenyRadek>
           )}

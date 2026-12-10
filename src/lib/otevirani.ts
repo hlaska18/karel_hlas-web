@@ -22,3 +22,13 @@ export function konecRadku(seznam: HTMLElement | null | undefined, el: HTMLEleme
   while (i + 1 < dlazdice.length && dlazdice[i + 1].offsetTop === nahore) i++;
   return i;
 }
+
+/**
+ * Řádky panelu naskakují postupně a panel se při zavření animovaně sbalí
+ * (Karel 10. 12. 2026). Nikdy při „omezit pohyb“.
+ */
+export function animovatPanel(): boolean {
+  // Bez matchMedia (testy v jsdom) se zavírá hned.
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}

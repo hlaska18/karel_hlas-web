@@ -2,7 +2,7 @@
 
 import { Mlhovina } from "@/components/Mlhovina";
 import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { konecRadku } from "@/lib/otevirani";
+import { animovatPanel, konecRadku } from "@/lib/otevirani";
 import { RozbalenyRadek } from "@/components/RozbalenyRadek";
 import { useZabalit } from "@/lib/zabalit";
 import {
@@ -413,17 +413,25 @@ export function BankBrowser({
   // Mřížka zůstává a obsah tématu se rozbalí pod řádkem s dlaždicí
   // (Karel 10. 12. 2026). `konec` = za kterou dlaždicí panel stojí.
   const [konec, setKonec] = useState<number | null>(null);
+  // Panel se právě sbaluje; téma se zavře až po animaci (`zavriHned`).
+  const [zaviraSe, setZaviraSe] = useState(false);
   const otevriTema = (name: string) => {
     // Druhé kliknutí na otevřenou dlaždici ji zavře.
     if (tool === name) {
-      zpetNaTemata();
+      if (!zaviraSe) zpetNaTemata();
       return;
     }
+    setZaviraSe(false);
     fokusPoZmene.current = { kam: "tema" };
     setTool(name);
     zapisTemaDoAdresy(name);
   };
   const zpetNaTemata = () => {
+    if (tool && animovatPanel()) setZaviraSe(true);
+    else zavriHned();
+  };
+  const zavriHned = () => {
+    setZaviraSe(false);
     if (tool) fokusPoZmene.current = { kam: "dlazdice", tool };
     setTool(null);
     zapisTemaDoAdresy(null);
@@ -731,7 +739,7 @@ export function BankBrowser({
                 </button>
               </li>
               {tool && i === konec && (
-                <RozbalenyRadek key={tool} onZavrit={zpetNaTemata} zavritPopis={s.zavrit}>
+                <RozbalenyRadek key={tool} onZavrit={zpetNaTemata} zavira={zaviraSe} onZavreno={zavriHned} zavritPopis={s.zavrit}>
                   {obsah}
                 </RozbalenyRadek>
               )}

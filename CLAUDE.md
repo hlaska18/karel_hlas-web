@@ -436,6 +436,9 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   dlaždice má zelený obrys a `aria-expanded`, zavírá se křížkem nebo druhým klikem; klik na jinou obsah přepne.
   Šipku (kosočtverec) od panelu k dlaždici Karel nechtěl. Tlačítka „Zpět na témata/předměty“ zmizela
   (křížek: „Zavřít téma“, „Zavřít předmět“). Hledání dál nahradí mřížku výsledky.
+- Řádky obsahu panelu naskakují postupně (45 ms po sobě, od devátého najednou) a při zavření odejdou odspodu
+  nahoru, pak se panel sbalí; téma/předmět se zavře až po animaci (`zaviraSe` → `zavriHned`). Bez animace při
+  „omezit pohyb“ (`animovatPanel`). Klik na jinou dlaždici obsah přepne bez sbalení.
 - Předměty mají `auto-rows-fr`; při otevřeném panelu se vypne a dlaždice drží výšku změřenou před otevřením
   (`vyskaDlazdice`), jinak by se všechny řádky natáhly na výšku panelu.
 
