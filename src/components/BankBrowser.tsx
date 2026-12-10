@@ -1,7 +1,9 @@
 "use client";
 
 import { Mlhovina } from "@/components/Mlhovina";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { konecRadku } from "@/lib/otevirani";
+import { RozbalenyRadek } from "@/components/RozbalenyRadek";
 import { useZabalit } from "@/lib/zabalit";
 import {
   Search,
@@ -10,7 +12,6 @@ import {
   Users,
   Eye,
   ExternalLink,
-  ArrowLeft,
   ArrowRight,
   FileSpreadsheet,
   FileText,
@@ -56,7 +57,7 @@ const STR: Record<
   Lang,
   {
     searchPlaceholder: string;
-    back: string;
+    zavrit: string;
     searchResults: string;
     empty: string;
     teacherBadge: string;
@@ -81,7 +82,7 @@ const STR: Record<
 > = {
   cs: {
     searchPlaceholder: "Hledat v materiálech do informatiky…",
-    back: "Zpět na témata",
+    zavrit: "Zavřít téma",
     searchResults: "Výsledky hledání: ",
     empty: "Nic neodpovídá. Zkus jiné slovo nebo se vrať na témata.",
     teacherBadge: "učitelé",
@@ -106,7 +107,7 @@ const STR: Record<
   },
   en: {
     searchPlaceholder: "Search computer science materials…",
-    back: "Back to topics",
+    zavrit: "Close topic",
     searchResults: "Search results: ",
     empty: "Nothing matches. Try another word or go back to topics.",
     teacherBadge: "teachers",
@@ -409,7 +410,15 @@ export function BankBrowser({
       /* bez History API zůstane adresa, jak byla */
     }
   };
+  // Mřížka zůstává a obsah tématu se rozbalí pod řádkem s dlaždicí
+  // (Karel 10. 12. 2026). `konec` = za kterou dlaždicí panel stojí.
+  const [konec, setKonec] = useState<number | null>(null);
   const otevriTema = (name: string) => {
+    // Druhé kliknutí na otevřenou dlaždici ji zavře.
+    if (tool === name) {
+      zpetNaTemata();
+      return;
+    }
     fokusPoZmene.current = { kam: "tema" };
     setTool(name);
     zapisTemaDoAdresy(name);
@@ -435,6 +444,19 @@ export function BankBrowser({
       dlazdiceRef.current
         ?.querySelector<HTMLElement>(`[data-tool="${CSS.escape(cil.tool)}"]`)
         ?.focus();
+  }, [tool]);
+
+  // Za kterou dlaždici vložit rozbalený obsah (konec řádku). Znovu při změně
+  // šířky okna, protože se mění počet sloupců.
+  useLayoutEffect(() => {
+    if (!tool) return;
+    const spocitej = () => {
+      const el = dlazdiceRef.current?.querySelector<HTMLElement>(`[data-tool="${CSS.escape(tool)}"]`);
+      setKonec(konecRadku(dlazdiceRef.current, el));
+    };
+    spocitej();
+    window.addEventListener("resize", spocitej);
+    return () => window.removeEventListener("resize", spocitej);
   }, [tool]);
 
   // Proklik z homepage dlaždice: ?tema=Excel rovnou otevře obor.
@@ -536,7 +558,6 @@ export function BankBrowser({
     return base;
   }, [items, needle, tool, lang]);
 
-  const showList = needle !== "" || tool !== null;
   const pruhy: Interaktivni[] = needle
     ? pruhyProHledani(needle)
     : tool && TOOL_INTERACTIVE[tool]
@@ -551,89 +572,13 @@ export function BankBrowser({
     [needle, tool, results],
   );
 
-  return (
-    <div>
-      {/* Vyhledávání */}
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-600" />
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          aria-label={s.searchPlaceholder}
-          placeholder={s.searchPlaceholder}
-          className="glass-soft w-full rounded-karta py-3.5 pl-12 pr-4 text-base text-zinc-800 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-500/50 dark:text-zinc-100"
-        />
-      </div>
-
-      {/* ── Galerie dlaždic (když se nehledá a není vybraná dlaždice) ──
-          Tři sloupce až od `lg`. Dřív naskakovaly už od `sm`, kde má dlaždice
-          212 px: ikona si vezme 78, mezera 12 a na název zbude 80 px – proto
-          se „Grafika a multimédia“ lámalo na tři řádky a lepilo se na ikonu.
-          Dva sloupce dají textu ~150 px a název se vejde na dva řádky. */}
-      {!showList && (
-        // Obal kvůli mlhovině pod dlaždicemi: matné sklo potřebuje, co
-        // rozmazat (Karel 27. 9. 2026). Uvnitř <ul> by byla neplatné HTML.
-        // Výška v pixelech, ne v % obalu – stejně jako v „Nejen do
-        // informatiky“, kde se mlhovina s rostoucí mřížkou posouvala.
-        <div className="relative isolate mt-6">
-        <Mlhovina varianta={4} className="-left-[12%] -top-[130px] h-[1000px] w-[125%]" />
-        <ul ref={dlazdiceRef} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {tiles.map((t) => {
-            const Icon = toolIcon(t.name);
-            return (
-              <li key={t.name}>
-                <button
-                  type="button"
-                  onClick={() => otevriTema(t.name)}
-                  data-tool={t.name}
-                  className="povrch dlazdice group flex h-full w-full flex-col items-center gap-2 overflow-hidden rounded-karta p-4 text-center transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-600/15 sm:flex-row sm:items-center sm:gap-3 sm:p-5 sm:text-left"
-                >
-                  {/* Text: na mobilu pod ikonou (přes celou šířku), na desktopu vlevo */}
-                  <span className="order-2 flex min-w-0 flex-col gap-0.5 sm:order-1 sm:flex-1 sm:gap-1">
-                    <span className="font-display text-base font-semibold tracking-podnadpis text-zinc-900 dark:text-white sm:text-lg">
-                      {toolLabel(t.name, lang)}
-                    </span>
-                    {/* Složení tématu, ne jen počet souborů. Učitel se ptá
-                        „co s tím odučím", ne „kolik toho tam je" – a u témat
-                        bez vlastních souborů to navíc říká rovnou, že tu
-                        nic ke stažení není. */}
-                    <span className="text-xs text-zinc-600 dark:text-zinc-400 sm:text-sm">
-                      {tileSubtitle(t.pocty, lang)}
-                    </span>
-                  </span>
-                  {/* Velká „plovoucí" ikona: na mobilu nahoře menší, na desktopu vyplní pravou část */}
-                  <span className="order-1 flex aspect-square w-20 shrink-0 items-center justify-center sm:order-2 sm:w-[46%] sm:max-w-[9.5rem]">
-                    {hasToolGlassIcon(t.name) ? (
-                      <ToolGlassIcon
-                        tool={t.name}
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <Icon className="h-12 w-12 text-accent-700 dark:text-accent-400 transition group-hover:scale-105 sm:h-14 sm:w-14" />
-                    )}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        </div>
-      )}
-
-      {/* ── Seznam materiálů (hledání nebo vybraná dlaždice) ── */}
-      {showList && (
-        <>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            {tool && !needle && (
-              <button
-                type="button"
-                onClick={zpetNaTemata}
-                className="inline-flex items-center gap-1.5 rounded-full glass-soft px-3.5 py-2 text-sm font-medium text-zinc-700 transition hover:text-accent-700 dark:text-accent-400 dark:text-zinc-200 dark:hover:text-accent-400"
-              >
-                <ArrowLeft className="h-4 w-4" /> {s.back}
-              </button>
-            )}
+  // Při hledání výsledky nahradí mřížku; otevřené téma se rozbalí v mřížce.
+  const ukazMrizku = needle === "";
+  const seznamNaMiste = needle !== "";
+  const obsah = (
+    <>
+          {/* V rozbaleném panelu bez horního odsazení a s místem pro křížek vpravo. */}
+          <div className={`flex flex-wrap items-center gap-3 ${needle ? "mt-5" : "pr-10"}`}>
             {/* `role="status"`: čtečka oznámí počet výsledků při hledání.
                 `tabIndex={-1}`: sem skočí fokus po otevření tématu. */}
             <p
@@ -715,8 +660,90 @@ export function BankBrowser({
               {s.empty}
             </p>
           )}
-        </>
+    </>
+  );
+
+  return (
+    <div>
+      {/* Vyhledávání */}
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-600" />
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          aria-label={s.searchPlaceholder}
+          placeholder={s.searchPlaceholder}
+          className="glass-soft w-full rounded-karta py-3.5 pl-12 pr-4 text-base text-zinc-800 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-500/50 dark:text-zinc-100"
+        />
+      </div>
+
+      {/* ── Galerie dlaždic (když se nehledá a není vybraná dlaždice) ──
+          Tři sloupce až od `lg`. Dřív naskakovaly už od `sm`, kde má dlaždice
+          212 px: ikona si vezme 78, mezera 12 a na název zbude 80 px – proto
+          se „Grafika a multimédia“ lámalo na tři řádky a lepilo se na ikonu.
+          Dva sloupce dají textu ~150 px a název se vejde na dva řádky. */}
+      {ukazMrizku && (
+        // Obal kvůli mlhovině pod dlaždicemi: matné sklo potřebuje, co
+        // rozmazat (Karel 27. 9. 2026). Uvnitř <ul> by byla neplatné HTML.
+        // Výška v pixelech, ne v % obalu – stejně jako v „Nejen do
+        // informatiky“, kde se mlhovina s rostoucí mřížkou posouvala.
+        <div className="relative isolate mt-6">
+        <Mlhovina varianta={4} className="-left-[12%] -top-[130px] h-[1000px] w-[125%]" />
+        <ul ref={dlazdiceRef} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+          {tiles.map((t, i) => {
+            const Icon = toolIcon(t.name);
+            const otevrena = tool === t.name;
+            return (
+              <Fragment key={t.name}>
+              <li data-dlazdice>
+                <button
+                  type="button"
+                  onClick={() => otevriTema(t.name)}
+                  data-tool={t.name}
+                  aria-expanded={otevrena}
+                  className={`povrch dlazdice group flex h-full w-full flex-col items-center gap-2 overflow-hidden rounded-karta p-4 text-center transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-600/15 sm:flex-row sm:items-center sm:gap-3 sm:p-5 sm:text-left ${otevrena ? "outline outline-2 outline-offset-2 outline-accent-500" : ""}`}
+                >
+                  {/* Text: na mobilu pod ikonou (přes celou šířku), na desktopu vlevo */}
+                  <span className="order-2 flex min-w-0 flex-col gap-0.5 sm:order-1 sm:flex-1 sm:gap-1">
+                    <span className="font-display text-base font-semibold tracking-podnadpis text-zinc-900 dark:text-white sm:text-lg">
+                      {toolLabel(t.name, lang)}
+                    </span>
+                    {/* Složení tématu, ne jen počet souborů. Učitel se ptá
+                        „co s tím odučím", ne „kolik toho tam je" – a u témat
+                        bez vlastních souborů to navíc říká rovnou, že tu
+                        nic ke stažení není. */}
+                    <span className="text-xs text-zinc-600 dark:text-zinc-400 sm:text-sm">
+                      {tileSubtitle(t.pocty, lang)}
+                    </span>
+                  </span>
+                  {/* Velká „plovoucí" ikona: na mobilu nahoře menší, na desktopu vyplní pravou část */}
+                  <span className="order-1 flex aspect-square w-20 shrink-0 items-center justify-center sm:order-2 sm:w-[46%] sm:max-w-[9.5rem]">
+                    {hasToolGlassIcon(t.name) ? (
+                      <ToolGlassIcon
+                        tool={t.name}
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <Icon className="h-12 w-12 text-accent-700 dark:text-accent-400 transition group-hover:scale-105 sm:h-14 sm:w-14" />
+                    )}
+                  </span>
+                </button>
+              </li>
+              {tool && i === konec && (
+                <RozbalenyRadek key={tool} onZavrit={zpetNaTemata} zavritPopis={s.zavrit}>
+                  {obsah}
+                </RozbalenyRadek>
+              )}
+              </Fragment>
+            );
+          })}
+        </ul>
+        </div>
       )}
+
+      {/* ── Seznam materiálů (hledání nebo vybraná dlaždice) ── */}
+      {seznamNaMiste && obsah}
 
       {preview && (
         <PreviewModal

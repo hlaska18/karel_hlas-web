@@ -1642,7 +1642,7 @@ export const t: Record<Lang, Dict> = {
       materialsLabel: "Materiály k předmětu",
       toolsLabel: "Nástroje do hodin",
       download: "Stáhnout",
-      back: "Zpět na předměty",
+      back: "Zavřít předmět",
       items: [
         {
           subject: "Český jazyk",
@@ -2519,7 +2519,7 @@ export const t: Record<Lang, Dict> = {
       materialsLabel: "Materials for this subject",
       toolsLabel: "Tools for lessons",
       download: "Download",
-      back: "Back to subjects",
+      back: "Close subject",
       items: [
         {
           subject: "Czech language",

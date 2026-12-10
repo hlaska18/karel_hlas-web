@@ -1,11 +1,12 @@
 "use client";
 
 import { Mlhovina } from "@/components/Mlhovina";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { konecRadku } from "@/lib/otevirani";
+import { RozbalenyRadek } from "@/components/RozbalenyRadek";
 import { useZabalit } from "@/lib/zabalit";
 import Image from "next/image";
 import {
-  ArrowLeft,
   ArrowRight,
   ChevronDown,
   Download,
@@ -46,9 +47,9 @@ function souboryPredmetu(item: Subject, items: BankItem[]) {
  * řekli, že nadpis „Word – práce s textem" čtou jako název programu, kdežto
  * „ČEŠTINA" na dlaždici je věta „někdo myslel na mě".
  *
- * Klik na dlaždici vymění mřížku za obsah předmětu, stejně jako dlaždice témat
- * v bance (one-page). Rozbalování na místě přestalo stačit, jak nástrojů
- * přibývá (Karel 3. 11. 2026). Uvnitř jsou dvě různé věci:
+ * Klik na dlaždici rozbalí obsah předmětu přes celou šířku pod jejím řádkem,
+ * mřížka zůstává (Karel 10. 12. 2026, stejně jako dlaždice témat v bance;
+ * dřív obsah mřížku nahradil). Uvnitř jsou dvě různé věci:
  *  - MATERIÁLY – Karlovy vlastní soubory, vedou do banky,
  *  - NÁSTROJE – cizí služby, vedou ven. U každé je poznámka s tím, co
  *    učitele zaskočí (účet, jazyk, expirace odkazu, limity) – to je ta část,
@@ -61,7 +62,6 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
   // takže adresa ?predmet=fyzika přežije i přepnutí jazyka.
   const [otevreny, setOtevreny] = useState<string | null>(null);
   const mrizkaRef = useRef<HTMLUListElement | null>(null);
-  const detailRef = useRef<HTMLDivElement | null>(null);
   const nadpisRef = useRef<HTMLHeadingElement | null>(null);
   // Kam po přepnutí pohledu s fokusem. Jen z kliknutí, ne ze sdíleného odkazu.
   const fokusPoZmene = useRef<{ kam: "detail" } | { kam: "dlazdice"; icon: string } | null>(null);
@@ -81,7 +81,25 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
       /* bez History API zůstane adresa, jak byla */
     }
   };
+  // Mřížka zůstává a obsah předmětu se rozbalí pod řádkem s dlaždicí
+  // (Karel 10. 12. 2026). `konec` = za kterou dlaždicí panel stojí.
+  const [konec, setKonec] = useState<number | null>(null);
+  // Mřížka má `auto-rows-fr` (stejně vysoké dlaždice), což by natáhlo všechny
+  // řádky na výšku panelu. Při otevřeném panelu se proto stejná výška drží
+  // ručně – změřená před otevřením.
+  const [vyskaDlazdice, setVyskaDlazdice] = useState<number | null>(null);
   const otevri = (icon: string) => {
+    // Druhé kliknutí na otevřenou dlaždici ji zavře.
+    if (otevreny === icon) {
+      zpet();
+      return;
+    }
+    if (mrizkaRef.current) {
+      const vysky = [...mrizkaRef.current.querySelectorAll<HTMLElement>("[data-predmet], [data-pozvanka]")].map(
+        (d) => d.getBoundingClientRect().height,
+      );
+      if (vysky.length) setVyskaDlazdice(Math.round(Math.max(...vysky)));
+    }
     fokusPoZmene.current = { kam: "detail" };
     setOtevreny(icon);
     zapisDoAdresy(icon);
@@ -91,6 +109,21 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
     setOtevreny(null);
     zapisDoAdresy(null);
   };
+  // Za kterou dlaždici vložit rozbalený obsah (konec řádku). Znovu při změně
+  // šířky okna, protože se mění počet sloupců.
+  useLayoutEffect(() => {
+    if (!otevreny) return;
+    const spocitej = () =>
+      setKonec(
+        konecRadku(
+          mrizkaRef.current,
+          mrizkaRef.current?.querySelector<HTMLElement>(`[data-predmet="${CSS.escape(otevreny)}"]`),
+        ),
+      );
+    spocitej();
+    window.addEventListener("resize", spocitej);
+    return () => window.removeEventListener("resize", spocitej);
+  }, [otevreny]);
   useZabalit(() => {
     setOtevreny(null);
     zapisDoAdresy(null);
@@ -101,10 +134,9 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
     fokusPoZmene.current = null;
     if (!cil) return;
     if (cil.kam === "detail") {
-      // Mřížka zmizela a stránka se zkrátila: bez posunu by učitel od spodních
-      // dlaždic skončil někde pod obsahem předmětu.
-      detailRef.current?.scrollIntoView({ block: "start" });
-      nadpisRef.current?.focus({ preventScroll: true });
+      // Panel je hned pod dlaždicí; fokus na nadpis posune stránku jen tolik,
+      // kolik je potřeba.
+      nadpisRef.current?.focus();
     } else {
       mrizkaRef.current
         ?.querySelector<HTMLElement>(`[data-predmet="${CSS.escape(cil.icon)}"]`)
@@ -148,14 +180,27 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
         {/* Mlhovina pod dlaždicemi – matné sklo potřebuje, co rozmazat.
             Mřížka se při otevření předmětu jen schová (`hidden`): po návratu
             se dlaždice znovu neodhalují s animací a fokus má kam skočit. */}
-        <div hidden={Boolean(predmet)} className="relative isolate mt-8">
+        <div className="relative isolate mt-8">
         <Mlhovina varianta={5} className="-left-[12%] -top-[130px] h-[1000px] w-[125%]" />
         {/* `auto-rows-fr`: všechny dlaždice stejně vysoké (Karel 28. 9. 2026). */}
-        <ul ref={mrizkaRef} className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul ref={mrizkaRef} className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${predmet ? "" : "auto-rows-fr"}`}>
           {c.items.map((it, i) => (
-            <Reveal as="li" key={it.icon} delay={0.05 * i} className="flex">
-              <SubjectTile item={it} items={items} onOpen={() => otevri(it.icon)} />
-            </Reveal>
+            <Fragment key={it.icon}>
+              <Reveal as="li" delay={0.05 * i} className="flex">
+                <SubjectTile
+                  item={it}
+                  items={items}
+                  onOpen={() => otevri(it.icon)}
+                  otevrena={otevreny === it.icon}
+                  minVyska={predmet ? vyskaDlazdice : null}
+                />
+              </Reveal>
+              {predmet && i === konec && (
+                <RozbalenyRadek key={predmet.icon} onZavrit={zpet} zavritPopis={c.back}>
+                  <DetailPredmetu item={predmet} items={items} nadpisRef={nadpisRef} />
+                </RozbalenyRadek>
+              )}
+            </Fragment>
           ))}
 
           {/* Výzva jako plnohodnotná dlaždice: mřížka je celá a sběr od kolegů
@@ -163,6 +208,8 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
           <Reveal as="li" delay={0.05 * c.items.length} className="flex">
             <a
               href={`mailto:${SITE.email}`}
+              data-pozvanka
+              style={predmet && vyskaDlazdice ? { minHeight: vyskaDlazdice } : undefined}
               className="povrch dlazdice group flex w-full flex-col justify-center rounded-karta border border-dashed border-black/10 p-5 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-600/15 dark:border-white/15"
             >
               <span className="flex items-center gap-3">
@@ -182,21 +229,14 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
               </span>
             </a>
           </Reveal>
+          {predmet && konec === c.items.length && (
+            <RozbalenyRadek key={predmet.icon} onZavrit={zpet} zavritPopis={c.back}>
+              <DetailPredmetu item={predmet} items={items} nadpisRef={nadpisRef} />
+            </RozbalenyRadek>
+          )}
         </ul>
         </div>
 
-        {predmet && (
-          <div ref={detailRef} className="mt-8 scroll-mt-24">
-            <button
-              type="button"
-              onClick={zpet}
-              className="inline-flex items-center gap-1.5 rounded-full glass-soft px-3.5 py-2 text-sm font-medium text-zinc-700 transition hover:text-accent-700 dark:text-zinc-200 dark:hover:text-accent-400"
-            >
-              <ArrowLeft className="h-4 w-4" /> {c.back}
-            </button>
-            <DetailPredmetu item={predmet} items={items} nadpisRef={nadpisRef} />
-          </div>
-        )}
 
         <p className="mt-8 flex items-start gap-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -213,10 +253,16 @@ function SubjectTile({
   item,
   items,
   onOpen,
+  otevrena,
+  minVyska,
 }: {
   item: Subject;
   items: BankItem[];
   onOpen: () => void;
+  /** Při otevřeném panelu: stejná výška všech dlaždic (viz `vyskaDlazdice`). */
+  minVyska?: number | null;
+  /** Je pod touhle dlaždicí rozbalený obsah? */
+  otevrena?: boolean;
 }) {
   /**
    * Je co otevírat? Předmět, který nemá ani materiály, ani nástroje, se
@@ -229,9 +275,16 @@ function SubjectTile({
   const Zahlavi = maObsah ? "button" : "div";
   return (
     <Zahlavi
-      {...(maObsah ? { type: "button" as const, onClick: onOpen } : {})}
+      {...(maObsah
+        ? {
+            type: "button" as const,
+            onClick: onOpen,
+            "aria-expanded": otevrena,
+          }
+        : {})}
       data-predmet={item.icon}
-      className="povrch dlazdice group flex w-full items-center gap-3 rounded-karta p-5 text-left transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-600/15 active:scale-[0.99] active:duration-100"
+      style={minVyska ? { minHeight: minVyska } : undefined}
+      className={`povrch dlazdice group flex w-full items-center gap-3 rounded-karta p-5 text-left transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-600/15 active:scale-[0.99] active:duration-100 ${otevrena ? "outline outline-2 outline-offset-2 outline-accent-500" : ""}`}
     >
       <span className="flex h-14 w-14 shrink-0 items-center justify-center">
         <Image
@@ -274,7 +327,8 @@ function DetailPredmetu({
 
   return (
     <>
-      <div className="mt-5 flex items-center gap-3">
+      {/* Odsazení vpravo: v rohu panelu je křížek Zavřít. */}
+      <div className="flex items-center gap-3 pr-10">
         <span className="flex h-14 w-14 shrink-0 items-center justify-center">
           <Image
             src={`/images/subjects/${item.icon}.png`}
