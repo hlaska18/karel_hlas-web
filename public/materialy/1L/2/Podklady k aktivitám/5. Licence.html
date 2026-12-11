@@ -236,6 +236,54 @@ details.slovnik>summary:focus-visible{outline:2px solid var(--a700);outline-offs
 
 footer{padding:24px 4px 0;color:var(--grey);font-size:13px}
 footer p{margin:6px 0}
+/* ================= Tmavý režim (podle nastavení systému) ================= */
+@media (prefers-color-scheme: dark){
+  :root{color-scheme:dark;--bg:#06110d;--soft:#0d1c17;--fg:#e4f1ec;--grey:#9db3aa;--line:rgba(111,227,194,.15);
+    --a500:#2fd0a6;--a600:#3fd6ad;--a700:#34c99f;--a800:#b6f2df;--a50:rgba(20,178,139,.16);
+    --rust:#ff8a6b;--rust-l:rgba(255,120,90,.13);--ok:#5fe0b3;--ok-l:rgba(20,178,139,.16);--amber:#f3c04a;--amber-l:rgba(243,192,74,.13);
+    --kom-l:rgba(243,170,60,.16);--pred-l:rgba(140,120,240,.18);--free-l:rgba(80,160,230,.17);--open-l:rgba(20,178,139,.16)}
+  .mlhovina{opacity:.42}
+  h1 span{background-image:linear-gradient(120deg,#6fe3c2,#2fd0a6 55%,#5fd0e0)}
+  .cipky span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);box-shadow:none}
+  .sklo{background:rgba(13,30,25,.78);border-color:rgba(255,255,255,.09);
+    box-shadow:inset 0 -14px 26px -16px rgba(20,178,139,.2),0 18px 40px -20px rgba(0,0,0,.7)}
+  @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.sklo{background:rgba(12,28,23,.55)}}
+  .mod-hlava .cis,button.hl,button.hl[disabled],button.hl[disabled]:hover,.chk button.on,.scen button.on[disabled]{color:#04130e}
+  details.pojmy-box>summary,.pojem,.fakt,.scen,.foto{background:rgba(255,255,255,.05)}
+  button{background:rgba(255,255,255,.04)}
+  button:hover{color:#04130e}
+  button[disabled],button[disabled]:hover{background:transparent}
+  .res.spatne,.karta.spatne:after{color:#ff9b80}
+  .res.skoro,.zamek-pozn{color:#f3c04a}
+  .tip{background:linear-gradient(135deg,rgba(70,50,10,.72),rgba(95,62,12,.5));border-color:rgba(243,192,74,.28);
+    box-shadow:0 16px 32px -24px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+  .tip>.tip-st{color:#f3c04a}
+  .tip>.tip-ot{color:#fff4da}
+  .tip button{background:rgba(255,255,255,.06);color:#ffe2a3;border-color:rgba(243,192,74,.4);box-shadow:none}
+  .tip button:hover{background:rgba(243,192,74,.2);color:#fff;border-color:#f3c04a}
+  .tip button[disabled],.tip button[disabled]:hover{background:transparent;color:#ffe2a3}
+  .chk{border-top-color:rgba(111,227,194,.2)}
+  .trid{background:rgba(255,255,255,.035)}
+  .hromadka{background:rgba(0,0,0,.18);border-color:rgba(111,227,194,.2)}
+  .karta{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:none}
+  .karta:hover{background:rgba(20,178,139,.18)}
+  .karta[aria-pressed="true"],.karta[aria-pressed="true"]:hover{background:#0b9273;border-color:#0b9273;color:#fff}
+  .kos{background:rgba(255,255,255,.035)}
+  .kos-h:hover{filter:brightness(1.15)}
+  .scen.ok{background:rgba(20,178,139,.13);border-color:rgba(95,224,179,.38)}
+  .scen.ne{background:rgba(255,120,90,.1);border-color:rgba(255,138,107,.38)}
+  .citace{background:rgba(0,0,0,.22);border-color:rgba(111,227,194,.25)}
+  .krast{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(20,178,139,.1))}
+  /* Okno prohlížeče: Edge v tmavém motivu, samotná stránka portálu zůstává světlá */
+  .prohlizec{border-color:#3b3b3b;box-shadow:0 22px 44px -22px rgba(0,0,0,.85)}
+  .w-lista{background:#1f1f1f;color:#e8e8e8}
+  .w-karta,.w-nastroje{background:#2c2c2c}
+  .w-nastroje{border-bottom-color:#3b3b3b}
+  .w-lista path,.w-lista rect,.w-nastroje svg path{stroke:#d6d6d6}
+  .w-nastroje svg:nth-of-type(2) path{stroke:#6f6f6f}
+  .prohlizec .adresa{background:#1f1f1f;border-color:#3b3b3b;color:#e8e8e8}
+  .portal{--fg:#0a0f0d;--rust:#b8492c;--rust-l:#fdeee9;--ok:#0a745d;--ok-l:#e3f6ee;--amber:#c99512;--amber-l:#fff7e3;color:#0a0f0d;background:#fff}
+}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.cesta a:hover{transform:none}}
 </style>
 </head>

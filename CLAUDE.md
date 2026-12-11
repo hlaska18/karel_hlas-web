@@ -130,6 +130,7 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   nainstalované je aplikační“) – opravené. Neudělané nálezy rady: programy v třídění se kryjí s pracovním listem
   (Spotify, VLC, Minecraft) a plánem (Fortnite), „Oficiální stránka“ v modulu 02 napovídá, citace hodnotí pořadí,
   chybí SA. Sklo zůstává (Karel: „vypadá to suprově“), nepushovat hned.
+  Má i tmavý režim podle systému (`prefers-color-scheme`); stránka portálu v okně Edge (Windows 11) zůstává světlá.
   Pravidla ES5, offline, omezit pohyb a 375 px platí dál. Mlhovina je `position:fixed; z-index:-1` – body proto nesmí
   mít vlastní pozadí (barva je na html), jinak ji překryje.
 
