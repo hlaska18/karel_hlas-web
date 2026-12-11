@@ -177,7 +177,6 @@ button.hl[disabled],button.hl[disabled]:hover{background:var(--a700);color:#fff}
 .odhal.past{background:var(--rust-l);border-left:4px solid var(--rust)}
 .odhal.skoro{background:var(--amber-l);border-left:4px solid var(--amber)}
 .odhal.dobre{background:var(--ok-l);border-left:4px solid var(--ok)}
-.p-el.vybrano{box-shadow:0 0 0 3px var(--fg)}
 
 /* Smíš, nebo nesmíš */
 .situace{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));grid-gap:10px}
@@ -562,8 +561,6 @@ footer p{margin:6px 0}
     };
     for(var n=0;n<b.length;n++){
       b[n].addEventListener('click',function(){
-        for(var m=0;m<b.length;m++)b[m].classList.remove('vybrano');
-        this.classList.add('vybrano');
         if(tipnuto)return;
         tipnuto=true;
         var v=VYSL[this.getAttribute('data-d')];
