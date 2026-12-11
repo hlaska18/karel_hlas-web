@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoř – software a licence</title>
+<style>
+:root{--teal:#0c8a83;--teal-d:#076663;--teal-l:#e6f4f2;--ink:#17211e;--grey:#5c6965;--cream:#f7f6f2;--line:#e2e1da;
+  --rust:#c45a3e;--rust-l:#fbece7;--ok:#1e6b45;--ok-l:#e3f3ea;--amber:#d9a21b;--amber-l:#fff7e3;
+  --kom:#b7791f;--kom-l:#fdf3e1;--pred:#6b55c9;--pred-l:#efecfb;--free:#2b7bb9;--free-l:#e8f2fa;--open:#1e8a55;--open-l:#e5f4ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+button{font:inherit}
+code{font-family:Consolas,Menlo,monospace;background:#eef2f1;padding:1px 6px;border-radius:4px;font-size:15px}
+
+/* Hlavička */
+header{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:40px 32px 36px}
+header:before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(12,138,131,.55),rgba(12,138,131,0) 68%)}
+header>*{position:relative;max-width:1060px;margin-left:auto;margin-right:auto}
+header .lbl{color:#7fd6cf;font-weight:700;letter-spacing:.1em;font-size:13px;text-transform:uppercase}
+header h1{margin:8px auto 8px;font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.01em}
+header p{margin:0 auto;color:#c3cdc9;font-size:17px;max-width:1060px}
+header .meta{display:flex;flex-wrap:wrap;margin-top:18px}
+header .meta span{margin:0 8px 8px 0;padding:4px 12px;border:1px solid rgba(255,255,255,.18);border-radius:20px;font-size:13px;color:#dfe7e4}
+.bar{height:5px;background:linear-gradient(90deg,var(--teal),#7fd6cf)}
+main{max-width:1100px;margin:0 auto;padding:30px 22px 60px}
+
+/* Rozcestník */
+.cesta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));grid-gap:10px}
+.cesta a{display:block;height:100%;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);
+  text-decoration:none;font-size:15px;font-weight:600;line-height:1.35;box-shadow:0 1px 2px rgba(23,33,30,.05);transition:border-color .15s,transform .15s}
+.cesta a b{display:block;font-size:12px;letter-spacing:.08em;color:var(--teal-d);margin-bottom:2px}
+.cesta .navic a b{color:var(--rust)}
+.cesta a:hover{border-color:var(--teal);transform:translateY(-1px)}
+.cesta a:focus{outline:3px solid #7fd6cf;outline-offset:2px}
+.jakpouzit{margin:14px 0 0;font-size:14px;color:var(--grey)}
+
+/* Moduly */
+.mod{background:#fff;border:1px solid var(--line);border-radius:16px;margin:26px 0;overflow:hidden;
+  box-shadow:0 1px 2px rgba(23,33,30,.05),0 10px 30px -18px rgba(23,33,30,.25)}
+.mod>h2{display:flex;align-items:center;margin:0;padding:18px 24px;border-bottom:1px solid var(--line);font-size:21px;line-height:1.3;
+  background:linear-gradient(180deg,#fbfbf9,#fff)}
+.mod>h2 span{flex:none;display:inline-block;background:var(--teal);color:#fff;border-radius:6px;font-size:12px;padding:4px 10px;
+  margin-right:12px;letter-spacing:.07em}
+.mod.navic>h2 span{background:var(--rust)}
+.body{padding:22px 24px 24px}
+.body>p:first-child{margin-top:0}
+.uvod{font-size:17px;max-width:780px}
+@media (max-width:600px){.mod>h2{padding:16px 16px;font-size:19px}.body{padding:18px 16px 20px}header{padding:30px 18px 28px}main{padding:22px 14px 50px}}
+
+/* Nový pojem */
+.pojmy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));grid-gap:12px;margin:0 0 20px}
+.pojem{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 18px;background:#fbfbf9;overflow:hidden}
+.pojem:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
+.pojem .stitek{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-d)}
+.pojem h3{margin:2px 0 4px;font-size:17px}
+.pojem p{margin:0;font-size:15px}
+.pojem .jako{display:block;margin-top:6px;color:var(--grey);font-size:14px}
+
+/* Tlačítka */
+button{font-size:14px;padding:8px 15px;border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:8px;cursor:pointer;
+  transition:background .15s,color .15s,box-shadow .15s}
+button:hover{background:var(--teal);color:#fff}
+button:focus{outline:3px solid #7fd6cf;outline-offset:2px}
+button.hl{background:var(--teal);color:#fff;font-weight:600}
+button.hl:hover{background:var(--teal-d)}
+button[disabled],button[disabled]:hover{opacity:.45;cursor:default;background:#fff;color:var(--teal-d)}
+button.hl[disabled],button.hl[disabled]:hover{background:var(--teal);color:#fff}
+.ovl{display:flex;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.ovl>*{margin:0 10px 8px 0}
+
+/* Tipni si nejdřív */
+.tip{background:var(--amber-l);border:1px solid #f1dc9f;border-left:5px solid var(--amber);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:15px}
+.tip>b{color:#7a5a00}
+.tip button{margin:8px 8px 0 0;border-color:#c99512;color:#6b4f00}
+.tip button:hover{background:#c99512;color:#fff}
+.tip button.on[disabled],.tip button.on[disabled]:hover{opacity:1;background:#c99512;color:#fff}
+.tip button[disabled]{border-color:#c99512;color:#6b4f00}
+.res{font-size:14px;margin-top:10px;font-weight:600;min-height:20px}
+.res.dobre{color:var(--ok)}
+.res.spatne{color:#a33c1e}
+.res.skoro{color:#7a5a00}
+.zamceno{position:relative}
+.zamceno>.zamek-pozn{display:block}
+.zamek-pozn{display:none;margin:0 0 10px;font-size:14px;font-weight:600;color:#7a5a00}
+
+/* Rychlá kontrola */
+.chk{margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}
+.chk>b{font-size:14px}
+.chk>span{font-size:14px}
+.chk button{margin:8px 8px 0 0;text-align:left}
+.chk button.on{background:var(--teal);color:#fff}
+.otazka{background:var(--rust-l);border-left:4px solid var(--rust);border-radius:8px;padding:10px 14px;margin:14px 0 0;font-size:15px}
+.zjedn{font-size:14px;color:var(--grey);margin:12px 0 0}
+.zjedn b{color:var(--ink)}
+
+/* Třídění karet */
+.trid{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fcfcfa}
+.trid .pokyn{margin:0 0 10px;font-size:14px;color:var(--grey)}
+.hromadka{display:flex;flex-wrap:wrap;min-height:48px;padding:8px 8px 0;border:2px dashed var(--line);border-radius:10px;margin-bottom:14px;background:#fff}
+.hromadka:empty:before{content:"Všechny karty jsou rozdané.";color:var(--grey);font-size:14px;padding:4px 4px 12px}
+.karta{margin:0 8px 8px 0;padding:7px 13px;border:1px solid #c9d3d0;color:var(--ink);background:#fff;border-radius:8px;font-weight:600;
+  box-shadow:0 1px 0 rgba(23,33,30,.08)}
+.karta:hover{background:#f2f8f7;color:var(--ink);border-color:var(--teal)}
+.karta[aria-pressed="true"],.karta[aria-pressed="true"]:hover{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 0 0 3px #bfe7e3}
+.karta.ok{border-color:var(--ok);background:var(--ok-l)}
+.karta.ok:after{content:" ✓";color:var(--ok)}
+.karta.spatne{border-color:var(--rust);background:var(--rust-l)}
+.karta.spatne:after{content:" ✗";color:#a33c1e}
+.kose{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));grid-gap:10px}
+.kos{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.kos-h{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:10px 12px;color:var(--ink);background:#f4f7f6}
+.kos-h b{display:block;font-size:15px}
+.kos-h small{display:block;font-size:13px;color:var(--grey);font-weight:400}
+.kos-h:hover{background:#e9f3f1;color:var(--ink)}
+.vybira .kos-h{box-shadow:inset 0 0 0 2px var(--teal);background:#e9f3f1}
+.kos-obsah{display:flex;flex-wrap:wrap;align-content:flex-start;padding:8px 8px 0;min-height:52px;flex:1}
+.kos.k-s .kos-h,.kos.k-kom .kos-h{background:var(--kom-l)}
+.kos.k-a .kos-h{background:var(--teal-l)}
+.kos.k-pred .kos-h{background:var(--pred-l)}
+.kos.k-free .kos-h{background:var(--free-l)}
+.kos.k-open .kos-h{background:var(--open-l)}
+.kos.k-s .kos-h{background:#eef0f6}
+.vysvetleni{margin:10px 0 0;padding-left:20px;font-size:15px}
+.vysvetleni li{margin:3px 0}
+.vysvetleni:empty{display:none}
+.trid .res:empty{min-height:0;margin:0}
+.zamceno .trid{opacity:.55}
+
+/* Tabulka licencí */
+.tab{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--grey);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+.lic{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.skryto{display:none}
+
+/* Stahovací stránka */
+.prohlizec{border:1px solid #cfd6d3;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 8px 24px -16px rgba(23,33,30,.35)}
+.prohlizec .lista{display:flex;align-items:center;padding:8px 12px;background:#eef1f0;border-bottom:1px solid #d9dfdc}
+.prohlizec .tecky i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c9d1ce;margin-right:5px}
+.prohlizec .adresa{flex:1;margin-left:10px;background:#fff;border-radius:14px;padding:3px 12px;font:13px Consolas,Menlo,monospace;color:var(--grey);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.portal{display:grid;grid-template-columns:3fr 2fr;grid-gap:16px;padding:18px}
+@media (max-width:700px){.portal{grid-template-columns:1fr}}
+.portal h3{margin:0;font-size:22px}
+.portal .podt{margin:2px 0 14px;color:var(--grey);font-size:14px}
+.portal .hvezdy{color:#e0a400;letter-spacing:2px}
+.p-el{display:block;width:100%;margin:0 0 4px;text-align:left}
+.p-rychle{padding:14px 16px;font-size:18px;font-weight:700;color:#fff;background:#f07c1a;border:0;border-radius:10px;box-shadow:0 3px 0 #c45f08}
+.p-rychle small{display:block;font-size:12px;font-weight:400;opacity:.9}
+.p-rychle:hover{background:#e46f0d;color:#fff}
+.p-primo{border:0;padding:6px 0;background:none;color:#5c6965;font-size:13px;text-decoration:underline}
+.p-primo:hover{background:none;color:var(--ink)}
+.p-oficial{border:0;padding:6px 0;background:none;color:#2b6cb0;font-size:14px;text-decoration:underline}
+.p-oficial:hover{background:none;color:#1a4c80}
+.p-banner{position:relative;padding:22px 14px;border:0;border-radius:10px;background:linear-gradient(135deg,#1fae4b,#14843a);color:#fff;
+  text-align:center;font-size:24px;font-weight:800;letter-spacing:.02em;box-shadow:0 3px 0 #0f6a2e}
+.p-banner:hover{background:linear-gradient(135deg,#1a9f44,#117533);color:#fff}
+.p-banner small{display:block;font-size:13px;font-weight:600;letter-spacing:0}
+.p-banner .rekl{position:absolute;top:4px;right:8px;font-size:9px;font-weight:400;opacity:.7}
+.p-strach{margin-top:12px;padding:12px 14px;border:2px solid #d0342c;border-radius:10px;background:#fff1f0;color:#a3221b;font-weight:700}
+.p-strach small{display:block;font-weight:400;color:#7a2a24}
+.p-strach:hover{background:#ffe3e1;color:#a3221b}
+.odhal{display:none;margin:2px 0 12px;padding:6px 10px;border-radius:8px;font-size:13px;line-height:1.45;color:var(--ink)}
+.odhaleno .odhal{display:block}
+.odhal.past{background:var(--rust-l);border-left:4px solid var(--rust)}
+.odhal.skoro{background:var(--amber-l);border-left:4px solid var(--amber)}
+.odhal.dobre{background:var(--ok-l);border-left:4px solid var(--ok)}
+.p-el.vybrano{box-shadow:0 0 0 3px var(--ink)}
+.pravidlo{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--teal-l);border-left:5px solid var(--teal);font-size:15px}
+
+/* Creative Commons */
+.cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));grid-gap:8px;margin:0 0 18px}
+.cc div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;background:#fff}
+.cc b{display:inline-block;font:700 13px Consolas,Menlo,monospace;background:var(--ink);color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px}
+
+/* Smíš, nebo nesmíš */
+.situace{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));grid-gap:10px}
+@media (max-width:400px){.situace{grid-template-columns:1fr}}
+.scen{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.scen p{margin:0 0 4px;font-size:15px}
+.scen .lic-st{display:inline-block;font:700 12px Consolas,Menlo,monospace;background:var(--ink);color:#fff;border-radius:5px;padding:1px 7px;margin-right:4px}
+.scen button{margin:6px 8px 0 0}
+.scen button.on[disabled]{opacity:1;background:var(--teal);color:#fff}
+.scen.ok{border-color:#9fd3b7;background:#f6fbf8}
+.scen.ne{border-color:#efbcae;background:#fdf8f6}
+.skore{margin-top:12px;font-weight:700;font-size:15px}
+
+/* Citace */
+.foto{display:grid;grid-template-columns:200px 1fr;grid-gap:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+@media (max-width:560px){.foto{grid-template-columns:1fr}}
+.foto svg{width:100%;height:auto;border-radius:8px;display:block}
+.cipy{display:flex;flex-wrap:wrap;margin-top:4px}
+.cipy button{margin:0 8px 8px 0;color:var(--ink);border-color:#c9d3d0;font-size:14px}
+.cipy button:hover{background:#f2f8f7;color:var(--ink)}
+.cipy button[disabled]{opacity:.35}
+.citace{min-height:46px;margin:10px 0 0;padding:10px 14px;border:2px dashed var(--line);border-radius:10px;font:15px Consolas,Menlo,monospace;
+  background:#fcfcfa;word-break:break-word}
+.citace.hotova{border-style:solid;border-color:var(--ok);background:var(--ok-l)}
+.citace .prazdna{font-family:"Segoe UI",system-ui,sans-serif;color:var(--grey);font-size:14px}
+
+footer{max-width:1100px;margin:0 auto;padding:0 22px 40px;color:var(--grey);font-size:13px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}.cesta a:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <div class="lbl">Informatika · střední škola</div>
+  <h1>Laboratoř – software a licence</h1>
+  <p>Jaké programy existují, co s nimi smíš dělat, jak je bezpečně získat a kdy smíš použít cizí obrázek.</p>
+  <div class="meta"><span>5 modulů</span><span>asi 25 minut</span><span>běží bez internetu</span></div>
+</header>
+<main>
+
+<ol class="cesta">
+  <li><a href="#m1"><b>MODUL 01</b>Systémový × aplikační</a></li>
+  <li><a href="#m2"><b>MODUL 02</b>Licence: co smíš</a></li>
+  <li><a href="#m3"><b>MODUL 03</b>Bezpečné stažení</a></li>
+  <li><a href="#m4"><b>MODUL 04</b>Obrázky a autorské právo</a></li>
+  <li class="navic"><a href="#m5"><b>MODUL 05</b>Navíc: legálně a zdarma</a></li>
+</ol>
+<p class="jakpouzit"><b>Jak laboratoř použít:</b> po úvodním třídění programů moduly 01–02 · před hledáním obrázku modul 04 · navíc 03 a 05, nebo na opakování.</p>
+
+<!-- ============ MODUL 01 ============ -->
+<section class="mod" id="m1">
+  <h2><span>MODUL 01</span>Systémový, nebo aplikační?</h2>
+  <div class="body">
+    <p class="uvod">Na počítači běží dva druhy programů. Jedny se starají o počítač, druhé o tebe.</p>
+    <div class="pojmy">
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Software</h3>
+        <p>Všechny programy v počítači nebo telefonu. Hardware je to, na co si sáhneš; software v něm běží.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Systémový software</h3>
+        <p>Řídí počítač a propojuje ho se zařízeními: operační systém a ovladače.</p><span class="jako">Jako základy, rozvody a elektřina v domě.</span></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Aplikační software</h3>
+        <p>Programy pro tvoji práci a zábavu: psaní, hry, prohlížeč, hudba.</p><span class="jako">Jako nábytek a věci, které si do domu přineseš.</span></div>
+    </div>
+    <div class="tip" id="tip1"><b>Tipni si nejdřív —</b> webový prohlížeč (třeba Chrome). Je to systémový, nebo aplikační software?<br>
+      <button class="tipvol" data-ok="1" type="button">Aplikační</button>
+      <button class="tipvol" data-ok="0" type="button">Systémový</button>
+      <button class="tipvol" data-ok="0" type="button">Ani jeden</button>
+      <div class="res" aria-live="polite"></div>
+    </div>
+    <div id="z1"><span class="zamek-pozn">Nejdřív si nahoře tipni, pak můžeš třídit.</span><div id="trid1"></div></div>
+    <div class="chk">
+      <b>Rychlá kontrola —</b> <span>bez kterého programu se počítač vůbec nespustí?</span><br>
+      <button class="a1" data-ok="1" type="button">Bez operačního systému</button>
+      <button class="a1" data-ok="0" type="button">Bez prohlížeče</button>
+      <button class="a1" data-ok="0" type="button">Bez Wordu</button>
+      <div class="res" id="r1" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODUL 02 ============ -->
+<section class="mod" id="m2">
+  <h2><span>MODUL 02</span>Licence: co s programem smíš</h2>
+  <div class="body">
+    <p class="uvod">Každý program má licenci, i ten zdarma. Licence říká, jestli platíš, kolikrát, a co s programem smíš dělat.</p>
+    <div class="pojmy">
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Licence</h3>
+        <p>Pravidla, za jakých smíš program používat. Souhlasíš s nimi při instalaci.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Zdrojový kód</h3>
+        <p>Text programu, jak ho napsali programátoři. Z něj vznikne program, který spustíš.</p><span class="jako">Jako recept, podle kterého se upeče koláč.</span></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Komerční software</h3>
+        <p>Zaplatíš jednou a smíš ho používat.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Předplatné</h3>
+        <p>Platíš opakovaně, každý měsíc nebo rok. Když přestaneš platit, přestaneš ho moci plně používat.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Freeware</h3>
+        <p>Zdarma, ale zdrojový kód je tajný.</p><span class="jako">Dostaneš hotový koláč zdarma, recept ne.</span></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Open source</h3>
+        <p>Zdrojový kód je veřejný a smíš ho upravovat podle pravidel licence. Většinou je i zdarma.</p><span class="jako">Dostaneš koláč i recept a smíš si ho upéct po svém.</span></div>
+    </div>
+    <div class="tip" id="tip2"><b>Tipni si nejdřív —</b> freeware i open source dostaneš zdarma. V čem se liší?<br>
+      <button class="tipvol" data-ok="1" type="button">U open source smíš vidět a upravovat zdrojový kód</button>
+      <button class="tipvol" data-ok="0" type="button">Open source je vždycky horší</button>
+      <button class="tipvol" data-ok="0" type="button">Freeware je nelegální</button>
+      <div class="res" aria-live="polite"></div>
+    </div>
+    <div id="z2"><span class="zamek-pozn">Nejdřív si nahoře tipni, pak můžeš třídit.</span><div id="trid2"></div></div>
+    <div class="tab skryto" id="tab2">
+      <table>
+        <thead><tr><th>Licence</th><th>Platíš?</th><th>Zdrojový kód</th><th>Příklad</th></tr></thead>
+        <tbody>
+          <tr><td><span class="lic" style="background:var(--kom)"></span>Komerční</td><td>jednou</td><td>tajný</td><td>Windows, Minecraft</td></tr>
+          <tr><td><span class="lic" style="background:var(--pred)"></span>Předplatné</td><td>opakovaně</td><td>tajný</td><td>Microsoft 365, Spotify Premium</td></tr>
+          <tr><td><span class="lic" style="background:var(--free)"></span>Freeware</td><td>ne</td><td>tajný</td><td>Chrome, Adobe Acrobat Reader</td></tr>
+          <tr><td><span class="lic" style="background:var(--open)"></span>Open source</td><td>většinou ne</td><td>veřejný, smíš upravovat</td><td>GIMP, VLC, Linux</td></tr>
+        </tbody>
+      </table>
+      <p class="zjedn"><b>Zjednodušeno.</b> Přesná pravidla říká vždy licence konkrétního programu. Některý freeware je zdarma jen pro domácí použití, ne pro firmy. Open source smí kdokoli i prodávat, většinou ho ale dostaneš zdarma.</p>
+    </div>
+    <div class="chk">
+      <b>Rychlá kontrola —</b> <span>hra Fortnite je zdarma a vydělává na věcech, které si koupíš ve hře. Je to open source?</span><br>
+      <button class="a2" data-ok="1" type="button">Ne – je zdarma, ale zdrojový kód veřejný není</button>
+      <button class="a2" data-ok="0" type="button">Ano, protože je zdarma</button>
+      <button class="a2" data-ok="0" type="button">Ano, protože ji hraje hodně lidí</button>
+      <div class="res" id="r2" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODUL 03 ============ -->
+<section class="mod" id="m3">
+  <h2><span>MODUL 03</span>Bezpečné stažení</h2>
+  <div class="body">
+    <p class="uvod">Chceš si stáhnout přehrávač VLC. Najdeš ho na stahovacím portálu, a tam je tlačítek „Stáhnout“ hned několik.</p>
+    <div class="pojmy">
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Klamavá reklama</h3>
+        <p>Reklama, která se tváří jako tlačítko nebo varování. Vede jinam, než čekáš.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Oficiální zdroj</h3>
+        <p>Web výrobce programu nebo obchod s aplikacemi (třeba Microsoft Store). Program dostaneš přímo od autorů.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Crack</h3>
+        <p>Nelegálně upravený placený program, aby šel používat bez zaplacení. Často v sobě nese škodlivý program.</p></div>
+    </div>
+    <div class="tip"><b>Tipni si nejdřív —</b> na stránce níž klikni na to, co je podle tebe <b>nejbezpečnější</b> cesta k VLC. Pak se ukáže, co je co.</div>
+    <div class="prohlizec" id="portal">
+      <div class="lista"><span class="tecky"><i></i><i></i><i></i></span><span class="adresa">stahuj-zdarma.example/programy/vlc</span></div>
+      <div class="portal">
+        <div>
+          <h3>VLC media player</h3>
+          <p class="podt"><span class="hvezdy">★★★★★</span> · přehrávač videa a hudby · zdarma · Windows</p>
+          <button class="p-el p-rychle" data-d="rychle" type="button">⬇ Rychlé stažení <small>doporučeno · stahovací pomocník</small></button>
+          <div class="odhal past"><b>Past.</b> Stáhne pomocníka portálu, ne VLC. Takoví pomocníci často nabízejí nainstalovat další programy navíc.</div>
+          <button class="p-el p-primo" data-d="primo" type="button">nebo přímý odkaz: vlc-win64.exe</button>
+          <div class="odhal skoro"><b>Skoro.</b> Opravdový instalační soubor, ale z cizího portálu. Nevíš jistě, jestli ho cestou někdo neupravil.</div>
+          <button class="p-el p-oficial" data-d="oficial" type="button">Oficiální stránka programu: videolan.org</button>
+          <div class="odhal dobre"><b>Nejlepší volba.</b> Oficiální web autorů VLC. Program dostaneš přímo od nich, bez přidaných programů.</div>
+        </div>
+        <div>
+          <button class="p-el p-banner" data-d="banner" type="button"><span class="rekl">Reklama</span>STÁHNOUT ▶<small>Spustit stahování zdarma</small></button>
+          <div class="odhal past"><b>Past.</b> Reklama převlečená za tlačítko. Malý nápis „Reklama“ v rohu to prozrazuje. Vede na úplně jiný program.</div>
+          <button class="p-el p-strach" data-d="strach" type="button">⚠ Tvůj počítač je zpomalený! <small>Klikni a oprav ho teď zdarma</small></button>
+          <div class="odhal past"><b>Past.</b> Falešné varování. Webová stránka nevidí, jak rychlý je tvůj počítač ani jestli v něm jsou viry. Je to reklama, která straší.</div>
+        </div>
+      </div>
+    </div>
+    <div class="res" id="d3" aria-live="polite"></div>
+    <div class="pravidlo"><b>Pravidlo:</b> program stahuj z oficiálního webu výrobce nebo z obchodu s aplikacemi. Při instalaci čti, co odklikáváš – políčka s programy navíc odškrtni.</div>
+    <div class="chk">
+      <b>Rychlá kontrola —</b> <span>kamarád ti pošle „crack“, Photoshop zdarma. Co hrozí?</span><br>
+      <button class="a3" data-ok="1" type="button">Je to nelegální a crack často obsahuje škodlivý program</button>
+      <button class="a3" data-ok="0" type="button">Nic, když ho nikomu dalšímu nedám</button>
+      <button class="a3" data-ok="0" type="button">Jen to, že nebude česky</button>
+      <div class="res" id="r3" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODUL 04 ============ -->
+<section class="mod" id="m4">
+  <h2><span>MODUL 04</span>Obrázky a autorské právo</h2>
+  <div class="body">
+    <p class="uvod">Do prezentace nebo na web potřebuješ obrázek. Které smíš použít a jak uvést, odkud je?</p>
+    <div class="pojmy">
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Autorské právo</h3>
+        <p>Chrání každé dílo – fotku, hudbu, text, program – automaticky od chvíle, kdy vznikne. Autor nemusí nic registrovat ani psát ©.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Creative Commons (CC)</h3>
+        <p>Licence, kterými autor předem říká: „tohle smíš použít, když splníš podmínky“. Podmínky jsou ve zkratkách.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Citace</h3>
+        <p>Údaj, odkud dílo je: autor, web, licence a odkaz. U obrázku ji píšeš pod něj.</p></div>
+    </div>
+    <div class="cc">
+      <div><b>BY</b>uveď autora</div>
+      <div><b>NC</b>ne pro výdělek</div>
+      <div><b>ND</b>neupravuj</div>
+      <div><b>SA</b>úpravu sdílej pod stejnou licencí</div>
+      <div><b>CC0</b>autor se práv vzdal, smíš cokoli</div>
+    </div>
+    <div class="tip" id="tip4"><b>Tipni si nejdřív —</b> ve vyhledávači obrázků najdeš hezkou fotku. Nikde u ní není nic o licenci. Smíš ji dát na web třídy?<br>
+      <button class="tipvol" data-ok="1" type="button">Ne</button>
+      <button class="tipvol" data-ok="0" type="button">Ano, je na internetu veřejně</button>
+      <button class="tipvol" data-ok="0" type="button">Ano, když ji zmenším</button>
+      <div class="res" aria-live="polite"></div>
+    </div>
+    <div id="z4">
+      <span class="zamek-pozn">Nejdřív si nahoře tipni.</span>
+      <h3 style="margin:6px 0 10px;font-size:18px">Smíš, nebo nesmíš?</h3>
+      <div class="situace" id="situace"></div>
+      <div class="skore" id="skore4" aria-live="polite"></div>
+      <p class="zjedn"><b>Zjednodušeno.</b> Zákon má výjimky – smíš třeba citovat nebo dílo ukázat při výuce, vždy s uvedením autora. Na web, sociální sítě a do soutěží ale používej obrázky, které smíš použít výslovně.</p>
+
+      <h3 style="margin:24px 0 10px;font-size:18px">Slož citaci obrázku</h3>
+      <p style="margin:0 0 12px;font-size:15px">Klikej na údaje ve správném pořadí: <b>autor – web – licence – odkaz</b>. Co do citace nepatří, vynech.</p>
+      <div class="foto">
+        <svg viewBox="0 0 200 140" role="img" aria-label="Ukázková fotka soustruhu">
+          <rect width="200" height="140" fill="#dfe8e6"/>
+          <rect x="0" y="104" width="200" height="36" fill="#b9c6c2"/>
+          <rect x="22" y="58" width="42" height="46" rx="4" fill="#5c6965"/>
+          <rect x="64" y="72" width="96" height="14" fill="#8a9894"/>
+          <rect x="140" y="60" width="30" height="44" rx="4" fill="#5c6965"/>
+          <circle cx="43" cy="81" r="12" fill="#0c8a83"/>
+          <rect x="28" y="104" width="140" height="8" fill="#3e4946"/>
+        </svg>
+        <div>
+          <div class="cipy" id="cipy">
+            <button type="button" data-c="lic" data-t="CC BY 4.0">Licence: CC BY 4.0</button>
+            <button type="button" data-c="x" data-v="Rozměr obrázku nic o jeho původu neříká.">1920 × 1280 px</button>
+            <button type="button" data-c="odkaz" data-t="obrazky.example/soustruh-48213">Odkaz: obrazky.example/soustruh-48213</button>
+            <button type="button" data-c="autor" data-t="Petr Malý">Autor: Petr Malý</button>
+            <button type="button" data-c="x" data-v="Vyhledávač obrázek jen našel. Autorem ani zdrojem není.">Nalezeno přes Google</button>
+            <button type="button" data-c="web" data-t="Fotobanka">Web: Fotobanka</button>
+            <button type="button" data-c="x" data-v="Počet lajků do citace nepatří.">Líbí se: 2 431</button>
+          </div>
+          <div class="citace" id="citace"><span class="prazdna">Tady se skládá tvoje citace…</span></div>
+          <div class="ovl"><button class="hl" id="citKontrola" type="button" disabled>Zkontrolovat</button><button id="citZnovu" type="button">Smazat</button></div>
+          <div class="res" id="citRes" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="chk">
+      <b>Rychlá kontrola —</b> <span>proč nestačí napsat pod obrázek jen „zdroj: Google“?</span><br>
+      <button class="a4" data-ok="1" type="button">Google obrázek jen našel – autorem ani zdrojem není</button>
+      <button class="a4" data-ok="0" type="button">Stačí, Google je zdroj</button>
+      <button class="a4" data-ok="0" type="button">Protože se musí psát velkými písmeny</button>
+      <div class="res" id="r4" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODUL 05 ============ -->
+<section class="mod navic" id="m5">
+  <h2><span>MODUL 05</span>Navíc: legálně a zdarma</h2>
+  <div class="body">
+    <p class="uvod">Profesionální programy stojí tisíce korun ročně. Krást je nemusíš: existují volné náhrady a studentské licence.</p>
+    <div class="pojmy">
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Studentská licence</h3>
+        <p>Placený program zdarma pro žáky a učitele. Musíš doložit, že studuješ, platí na omezenou dobu a smíš ho používat jen ke studiu, ne na placené zakázky. Nabízí ji třeba Autodesk (AutoCAD, Revit, Fusion).</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Školní účet</h3>
+        <p>Přes školu často dostaneš i Office 365: Word, Excel, PowerPoint a Teams.</p></div>
+    </div>
+    <p style="margin:0 0 10px;font-size:15px"><b>Najdi náhradu:</b> ke každému placenému programu přiřaď open source program, který umí podobnou práci. Neznáš je? Tipuj podle názvů, vysvětlení se ukáže po kontrole.</p>
+    <div id="trid5"></div>
+    <div class="otazka"><b>Na zamyšlení:</b> proč firmy dávají studentům drahé programy zdarma?</div>
+    <div class="chk">
+      <b>Rychlá kontrola —</b> <span>máš studentskou licenci AutoCADu zdarma. Smíš v ní kreslit placenou zakázku pro firmu?</span><br>
+      <button class="a5" data-ok="1" type="button">Ne, studentská licence je jen ke studiu</button>
+      <button class="a5" data-ok="0" type="button">Ano, licenci mám legálně</button>
+      <button class="a5" data-ok="0" type="button">Ano, když to firmě neřeknu</button>
+      <div class="res" id="r5" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLOVNÍČEK ============ -->
+<section class="mod">
+  <h2>Slovníček – všechny pojmy na jednom místě</h2>
+  <div class="body"><div class="pojmy" id="slovnicek"></div></div>
+</section>
+
+<footer>
+  <p><b>Poznámka.</b> Stahovací portál, fotobanka, autor fotky i adresy končící na .example jsou vymyšlené. Skutečný je jen oficiální web VLC videolan.org.</p>
+  <p><b>Pro učitele.</b> Laboratoř patří k hodině o softwaru a licencích (téma Úvod do informatiky a digitální gramotnost). Moduly 01–02 doplňují výklad, modul 04 připraví žáky na hledání obrázku s licencí a citaci, modul 03 navazuje na kyberbezpečnost a modul 05 je navíc. Běží offline a nic neodesílá. Pracovní list a plán hodiny najdete v bance materiálů na karelhlas.vercel.app.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  function $(i){return document.getElementById(i)}
+  function prvek(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+
+  /* ================= Zámek: akce se odemkne až po tipu ================= */
+  function zamkni(id){
+    var w=$(id),b=w.querySelectorAll('button');w.classList.add('zamceno');
+    for(var n=0;n<b.length;n++)b[n].disabled=true;
+  }
+  function odemkni(id){
+    var w=$(id),b=w.querySelectorAll('button');w.classList.remove('zamceno');
+    for(var n=0;n<b.length;n++){if(!b[n].hasAttribute('data-trvale'))b[n].disabled=false;}
+  }
+
+  /* ================= Tipni si nejdřív ================= */
+  function tip(id,ok,bad,hotovo){
+    var box=$(id),b=box.querySelectorAll('.tipvol'),res=box.querySelector('.res');
+    for(var n=0;n<b.length;n++){
+      b[n].addEventListener('click',function(){
+        for(var m=0;m<b.length;m++)b[m].disabled=true;
+        this.classList.add('on');
+        var dobre=this.getAttribute('data-ok')==='1';
+        res.className='res '+(dobre?'dobre':'spatne');
+        res.textContent=(dobre?'Správně. '+ok:'Ne tak docela. '+bad);
+        if(hotovo)hotovo();
+      });
+    }
+  }
+
+  /* ================= Třídění karet do skupin ================= */
+  function tridicka(el,polozky,kose,konec){
+    var tl=[],stav=[],vyb=-1,hlavy=[],obsah={};
+    el.innerHTML='';
+    var obal=prvek('div','trid');
+    obal.appendChild(prvek('p','pokyn','Klikni na kartu a pak na skupinu, kam patří. Kartu ze skupiny vrátíš zpátky kliknutím.'));
+    var hrom=prvek('div','hromadka');obal.appendChild(hrom);
+    var kosEl=prvek('div','kose');obal.appendChild(kosEl);
+    var ovl=prvek('div','ovl');
+    var kontrola=prvek('button','hl','Zkontrolovat');kontrola.type='button';kontrola.disabled=true;kontrola.setAttribute('data-trvale','1');
+    var znovu=prvek('button','','Začít znovu');znovu.type='button';
+    ovl.appendChild(kontrola);ovl.appendChild(znovu);obal.appendChild(ovl);
+    var res=prvek('div','res');res.setAttribute('aria-live','polite');obal.appendChild(res);
+    var seznam=prvek('ul','vysvetleni');obal.appendChild(seznam);
+    el.appendChild(obal);
+
+    function oznac(i){
+      vyb=i;
+      for(var n=0;n<tl.length;n++)tl[n].setAttribute('aria-pressed',n===i?'true':'false');
+      if(i>=0)kosEl.classList.add('vybira');else kosEl.classList.remove('vybira');
+    }
+    function vse(){for(var n=0;n<stav.length;n++){if(!stav[n])return false;}return true;}
+    function zrusHodnoceni(){
+      res.textContent='';res.className='res';seznam.innerHTML='';
+      for(var n=0;n<tl.length;n++)tl[n].classList.remove('ok','spatne');
+      kontrola.disabled=!vse();
+      if(kontrola.disabled)kontrola.setAttribute('data-trvale','1');else kontrola.removeAttribute('data-trvale');
+    }
+    function umisti(i,k){
+      stav[i]=k;obsah[k].appendChild(tl[i]);oznac(-1);zrusHodnoceni();
+      var dalsi=hrom.querySelector('button');
+      if(dalsi)dalsi.focus();else kontrola.focus();
+    }
+
+    for(var k=0;k<kose.length;k++){
+      (function(kos){
+        var d=prvek('div','kos k-'+kos.k);
+        var h=prvek('button','kos-h');h.type='button';
+        var b=prvek('b','',kos.t);h.appendChild(b);h.appendChild(prvek('small','',kos.p));
+        h.addEventListener('click',function(){
+          if(vyb<0){res.className='res skoro';res.textContent='Nejdřív klikni na kartu, kterou chceš do skupiny dát.';return;}
+          umisti(vyb,kos.k);
+        });
+        var o=prvek('div','kos-obsah');
+        d.appendChild(h);d.appendChild(o);kosEl.appendChild(d);
+        hlavy.push(h);obsah[kos.k]=o;
+      })(kose[k]);
+    }
+    for(var i=0;i<polozky.length;i++){
+      (function(i){
+        var b=prvek('button','karta',polozky[i].t);b.type='button';b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){
+          if(stav[i]){stav[i]=null;hrom.appendChild(b);zrusHodnoceni();oznac(i);b.focus();return;}
+          oznac(vyb===i?-1:i);
+        });
+        tl.push(b);stav.push(null);hrom.appendChild(b);
+      })(i);
+    }
+    kontrola.addEventListener('click',function(){
+      var dobre=0;seznam.innerHTML='';
+      for(var n=0;n<polozky.length;n++){
+        var ok=stav[n]===polozky[n].k;
+        tl[n].classList.remove('ok','spatne');tl[n].classList.add(ok?'ok':'spatne');
+        if(ok)dobre++;
+        if(!ok||polozky[n].vzdy){
+          var li=prvek('li');var bb=prvek('b','',polozky[n].t+': ');li.appendChild(bb);
+          li.appendChild(document.createTextNode(polozky[n].v));seznam.appendChild(li);
+        }
+      }
+      if(dobre===polozky.length){res.className='res dobre';res.textContent='Výborně, všech '+dobre+' karet sedí.';if(konec)konec();}
+      else{res.className='res spatne';res.textContent='Správně '+dobre+' z '+polozky.length+'. Karty s křížkem přesuň a zkontroluj znovu.';}
+    });
+    znovu.addEventListener('click',function(){
+      for(var n=0;n<tl.length;n++){stav[n]=null;hrom.appendChild(tl[n]);}
+      oznac(-1);zrusHodnoceni();
+    });
+  }
+
+  /* ================= MODUL 01 ================= */
+  tridicka($('trid1'),[
+    {t:'Windows 11',k:'s',v:'Operační systém řídí celý počítač – systémový.'},
+    {t:'Word',k:'a',v:'Program na psaní dokumentů, tedy pro tebe – aplikační.'},
+    {t:'Ovladač tiskárny',k:'s',v:'Učí operační systém pracovat s tiskárnou – systémový.'},
+    {t:'Minecraft',k:'a',v:'Hra je program pro tebe – aplikační.'},
+    {t:'Kalkulačka',k:'a',v:'Přišla spolu s Windows, ale je to program pro tebe – aplikační.',vzdy:true},
+    {t:'Android',k:'s',v:'Operační systém telefonu – systémový.'},
+    {t:'Chrome',k:'a',v:'Prohlížeč je program pro tebe, počítač bez něj běží dál – aplikační.'},
+    {t:'macOS',k:'s',v:'Operační systém počítačů Mac – systémový.'},
+    {t:'Spotify',k:'a',v:'Program na hudbu – aplikační.'},
+    {t:'VLC',k:'a',v:'Přehrávač videa a hudby – aplikační.'}
+  ],[
+    {k:'s',t:'Systémový',p:'řídí počítač a zařízení'},
+    {k:'a',t:'Aplikační',p:'pro tvoji práci a zábavu'}
+  ]);
+  zamkni('z1');
+  tip('tip1','Prohlížeč je program pro tebe – otvíráš v něm stránky. Počítač bez něj běží dál. Teď roztřiď další programy.',
+      'Prohlížeč je program pro tebe – otvíráš v něm stránky. Počítač bez něj běží dál, proto je aplikační. Teď roztřiď další programy.',
+      function(){odemkni('z1');});
+
+  /* ================= MODUL 02 ================= */
+  tridicka($('trid2'),[
+    {t:'Windows 11',k:'kom',v:'Licenci zaplatíš jednou, často už v ceně nového počítače – komerční.'},
+    {t:'GIMP',k:'open',v:'Zdarma a s veřejným zdrojovým kódem – open source.'},
+    {t:'Microsoft 365',k:'pred',v:'Platí se měsíčně nebo ročně – předplatné. Ve škole ho máš přes školní účet.'},
+    {t:'Chrome',k:'free',v:'Zdarma, ale kód Chromu veřejný není – freeware. Stojí na otevřeném projektu Chromium.',vzdy:true},
+    {t:'Minecraft',k:'kom',v:'Hru koupíš jednou – komerční.'},
+    {t:'VLC',k:'open',v:'Zdarma i se zdrojovým kódem – open source.'},
+    {t:'Spotify Premium',k:'pred',v:'Platíš každý měsíc – předplatné. Spotify jde i zdarma s reklamou.'},
+    {t:'Adobe Acrobat Reader',k:'free',v:'Prohlížeč PDF zdarma, kód ale veřejný není – freeware.'},
+    {t:'Photoshop',k:'pred',v:'Dnes se prodává jako předplatné Adobe Creative Cloud.'},
+    {t:'Linux',k:'open',v:'Zdarma i se zdrojovým kódem – open source.'}
+  ],[
+    {k:'kom',t:'Komerční',p:'platíš jednou'},
+    {k:'pred',t:'Předplatné',p:'platíš opakovaně'},
+    {k:'free',t:'Freeware',p:'zdarma, kód tajný'},
+    {k:'open',t:'Open source',p:'kód veřejný'}
+  ],function(){$('tab2').classList.remove('skryto');});
+  zamkni('z2');
+  tip('tip2','Freeware je hotový koláč zdarma. Open source je koláč i s receptem – zdrojový kód smíš vidět i upravit. Teď roztřiď programy podle licence.',
+      'Kvalita ani legálnost s tím nesouvisí. Rozdíl je ve zdrojovém kódu: u open source je veřejný a smíš ho upravovat, u freewaru ne. Teď roztřiď programy podle licence.',
+      function(){odemkni('z2');});
+
+  /* ================= MODUL 03: stahovací portál ================= */
+  (function(){
+    var portal=$('portal'),d=$('d3'),b=portal.querySelectorAll('.p-el'),tipnuto=false;
+    var VYSL={
+      oficial:['dobre','Správně, to je nejbezpečnější cesta: oficiální web autorů. Podívej se, co jsou ostatní tlačítka.'],
+      primo:['skoro','Skoro. Soubor je opravdový, ale z cizího portálu. Ještě bezpečnější je oficiální web. Podívej se, co jsou ostatní tlačítka.'],
+      rychle:['spatne','Tohle je past – stahovací pomocník portálu. Podívej se, co jsou ostatní tlačítka.'],
+      banner:['spatne','Tohle je past – reklama převlečená za tlačítko. Podívej se, co jsou ostatní tlačítka.'],
+      strach:['spatne','Tohle je past – falešné varování. Podívej se, co jsou ostatní tlačítka.']
+    };
+    for(var n=0;n<b.length;n++){
+      b[n].addEventListener('click',function(){
+        for(var m=0;m<b.length;m++)b[m].classList.remove('vybrano');
+        this.classList.add('vybrano');
+        if(tipnuto)return;
+        tipnuto=true;
+        var v=VYSL[this.getAttribute('data-d')];
+        d.className='res '+v[0];d.textContent=v[1];
+        portal.classList.add('odhaleno');
+      });
+    }
+  })();
+
+  /* ================= MODUL 04: Smíš, nebo nesmíš? ================= */
+  (function(){
+    var SIT=[
+      {l:'CC BY',t:'Fotku použiješ na plakát školní akce a pod ni napíšeš autora.',ok:1,
+       v:'BY chce jen uvést autora. To děláš.'},
+      {l:'CC BY-NC',t:'Fotku vytiskneš na trička, která budeš prodávat.',ok:0,
+       v:'NC znamená „ne pro výdělek“. Prodej je výdělek.'},
+      {l:'CC BY-ND',t:'Do fotky dokreslíš vtipné bubliny a dáš ji na Instagram.',ok:0,
+       v:'ND znamená „neupravuj“. Dokreslení je úprava.'},
+      {l:'Pixabay',t:'Obrázek z Pixabay dáš do prezentace na soutěž, autora neuvedeš.',ok:1,
+       v:'Pixabay má vlastní licenci a uvedení autora nevyžaduje. Ve škole ho ale uveď stejně – je to slušnost a často i podmínka hodnocení.'},
+      {l:'bez licence',t:'Fotku zpěvačky z jejího Instagramu dáš na svůj fanouškovský web.',ok:0,
+       v:'Fotka je chráněná autorským právem a licenci k ní nemáš. Sdílet přes tlačítko Instagramu je něco jiného než ji stáhnout a zveřejnit.'},
+      {l:'tvoje',t:'Vlastní fotku ze svého mobilu dáš na web třídy.',ok:1,
+       v:'Autorem jsi ty, takže smíš. Pozor jen na lidi na fotce – bez jejich souhlasu je nezveřejňuj.'}
+    ];
+    var box=$('situace'),hotovo=0,dobre=0;
+    for(var i=0;i<SIT.length;i++){
+      (function(s){
+        var d=prvek('div','scen');
+        var p=prvek('p');p.appendChild(prvek('span','lic-st',s.l));p.appendChild(document.createTextNode(' '+s.t));d.appendChild(p);
+        var ano=prvek('button','','Smíš');ano.type='button';
+        var ne=prvek('button','','Nesmíš');ne.type='button';
+        var r=prvek('div','res');r.setAttribute('aria-live','polite');
+        function odpoved(a){
+          ano.disabled=ne.disabled=true;ano.setAttribute('data-trvale','1');ne.setAttribute('data-trvale','1');
+          (a?ano:ne).classList.add('on');
+          var ok=(a===s.ok);
+          d.classList.add(ok?'ok':'ne');
+          r.className='res '+(ok?'dobre':'spatne');
+          r.textContent=(ok?'Správně. ':'Ne. ')+(s.ok?'Smíš. ':'Nesmíš. ')+s.v;
+          hotovo++;if(ok)dobre++;
+          if(hotovo===SIT.length)$('skore4').textContent='Máš '+dobre+' z '+SIT.length+' správně.';
+        }
+        ano.addEventListener('click',function(){odpoved(1);});
+        ne.addEventListener('click',function(){odpoved(0);});
+        d.appendChild(ano);d.appendChild(ne);d.appendChild(r);box.appendChild(d);
+      })(SIT[i]);
+    }
+  })();
+
+  /* ================= MODUL 04: Slož citaci ================= */
+  (function(){
+    var cipy=$('cipy').querySelectorAll('button'),cit=$('citace'),res=$('citRes'),kontrola=$('citKontrola'),poradi=[];
+    var SPRAVNE=['autor','web','lic','odkaz'],NAZEV={autor:'autor',web:'web',lic:'licence',odkaz:'odkaz'};
+    function vykresli(){
+      cit.innerHTML='';cit.classList.remove('hotova');
+      if(!poradi.length){cit.appendChild(prvek('span','prazdna','Tady se skládá tvoje citace…'));}
+      else{var t=[];for(var n=0;n<poradi.length;n++)t.push(poradi[n].getAttribute('data-t'));cit.textContent=t.join(' – ');}
+      kontrola.disabled=poradi.length!==4;
+      if(kontrola.disabled)kontrola.setAttribute('data-trvale','1');else kontrola.removeAttribute('data-trvale');
+    }
+    for(var n=0;n<cipy.length;n++){
+      cipy[n].addEventListener('click',function(){
+        if(this.getAttribute('data-c')==='x'){res.className='res spatne';res.textContent='Tohle do citace nepatří. '+this.getAttribute('data-v');return;}
+        if(poradi.length>=4)return;
+        poradi.push(this);this.disabled=true;this.setAttribute('data-trvale','1');res.textContent='';vykresli();
+        if(poradi.length===4)kontrola.focus();
+      });
+    }
+    kontrola.addEventListener('click',function(){
+      var chyba=-1;
+      for(var n=0;n<4;n++){if(poradi[n].getAttribute('data-c')!==SPRAVNE[n]){chyba=n;break;}}
+      if(chyba<0){cit.classList.add('hotova');res.className='res dobre';res.textContent='Správně. Takhle citaci napíšeš pod obrázek v dokumentu.';}
+      else{res.className='res spatne';res.textContent='Údaje máš správné, ale pořadí ne: na '+(chyba+1)+'. místě má být '+NAZEV[SPRAVNE[chyba]]+'. Smaž a zkus to znovu.';}
+    });
+    $('citZnovu').addEventListener('click',function(){
+      for(var n=0;n<cipy.length;n++){cipy[n].disabled=false;cipy[n].removeAttribute('data-trvale');}
+      poradi=[];res.textContent='';vykresli();
+    });
+    vykresli();
+  })();
+  zamkni('z4');
+  tip('tip4','Co je na internetu, není volné. Fotka bez licence je chráněná autorským právem. Teď zkus šest situací.',
+      'Co je na internetu, není volné. Každá fotka je chráněná autorským právem, i když u ní nic nepíše. Zmenšení na tom nic nemění. Teď zkus šest situací.',
+      function(){odemkni('z4');});
+
+  /* ================= MODUL 05 ================= */
+  tridicka($('trid5'),[
+    {t:'Blender',k:'max',v:'Blender – 3D modely a animace, jako 3ds Max.'},
+    {t:'GIMP',k:'ps',v:'GIMP – úprava fotek a obrázků, jako Photoshop.'},
+    {t:'Kdenlive',k:'pr',v:'Kdenlive – střih videa, jako Premiere Pro.'},
+    {t:'FreeCAD',k:'cad',v:'FreeCAD – technické kreslení a modely, jako AutoCAD.'},
+    {t:'Inkscape',k:'ai',v:'Inkscape – vektorová grafika (loga, ikony), jako Illustrator.'}
+  ],[
+    {k:'ps',t:'Photoshop',p:'úprava fotek'},
+    {k:'ai',t:'Illustrator',p:'vektorová grafika'},
+    {k:'cad',t:'AutoCAD',p:'technické kreslení'},
+    {k:'pr',t:'Premiere Pro',p:'střih videa'},
+    {k:'max',t:'3ds Max',p:'3D modely a animace'}
+  ]);
+
+  /* ================= Rychlé kontroly ================= */
+  function check(sel,out,ok,bad){
+    var b=document.querySelectorAll(sel);
+    for(var n=0;n<b.length;n++){
+      b[n].addEventListener('click',function(){
+        for(var m=0;m<b.length;m++)b[m].classList.remove('on');
+        this.classList.add('on');
+        var r=$(out);
+        if(this.getAttribute('data-ok')==='1'){r.className='res dobre';r.textContent='Správně. '+ok;}
+        else{r.className='res spatne';r.textContent='Ne. '+bad;}
+      });
+    }
+  }
+  check('.a1','r1','Operační systém spouští všechno ostatní. Prohlížeč i Word jsou aplikace, které na něm běží.',
+        'Prohlížeč i Word jsou aplikace. Počítač bez nich naběhne, bez operačního systému ne.');
+  check('.a2','r2','Fortnite je zdarma, ale zdrojový kód hry veřejný není. Zdarma neznamená open source.',
+        'Zdarma neznamená open source. Open source je jen program s veřejným zdrojovým kódem.');
+  check('.a3','r3','Používat crack je porušení licence a autorského práva. A kdo crack upravil, mohl do něj schovat cokoli.',
+        'Crack je nelegální, i když ho nikomu nedáš. A kdo ho upravil, mohl do něj schovat škodlivý program.');
+  check('.a4','r4','Vyhledávač obrázek jen našel. Do citace patří autor, web, licence a odkaz na stránku s obrázkem.',
+        'Google je vyhledávač, obrázek jen našel. Do citace patří autor, web, licence a odkaz.');
+  check('.a5','r5','Studentská licence platí jen ke studiu. Na placenou práci je potřeba koupit běžnou licenci.',
+        'Studentská licence je legální, ale jen ke studiu. Placená zakázka studium není.');
+
+  /* ================= Slovníček: posbírá vysvětlivky ze všech modulů ================= */
+  var karty=document.querySelectorAll('.mod .pojem'),sl=$('slovnicek');
+  for(var n=0;n<karty.length;n++){
+    var kopie=karty[n].cloneNode(true),st=kopie.querySelector('.stitek');
+    var modul=karty[n].parentNode.parentNode.parentNode.querySelector('h2 span');
+    if(st)st.textContent=modul?modul.textContent:'';
+    sl.appendChild(kopie);
+  }
+})();
+</script>
+</body>
+</html>
