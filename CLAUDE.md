@@ -121,9 +121,15 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - `public/materialy/1L/2/Podklady k aktivitám/5. Licence.html`, v bance „Licence“ (NAME_EN „Licences (lab)“), v plánu hodiny 5
   pomůcka a metodická poznámka. Karel název vybral sám po deseti návrzích.
 - **Výjimka ze stylu laboratoří:** Karel chtěl vzhled jako web (mlhovina, matné sklo, světle zelené pozadí #e2f3ea,
-  akcent #0a745d, velký nadpis), méně textu a příklady z žákova světa. Tři moduly: 01 Co je to za program (tip
+  akcent #0a745d, velký nadpis), méně textu a příklady z žákova světa. Čtyři moduly: 01 Co je to za program (tip
   systém/aplikace, třídění 6 programů do 4 licencí), 02 Stáhni bezpečně (falešný portál s OBS Studio, první klik je tip),
-  03 Smíš to použít (6 situací TikTok/YouTube/Instagram/CC/Pixabay, skládání citace, „Nemusíš krást“). Pojmy jsou sbalené.
+  03 Smíš to použít (6 situací TikTok/YouTube/Instagram/CC/Pixabay, skládání citace, „Legálně a zdarma“), 04 Obrázek od AI
+  (Karel 11. 12.: kdo vlastní, co AI vygeneruje – autorem je podle českého zákona jen člověk, použití určují podmínky
+  nástroje, cizí postavy a loga patří majitelům; situace prezentace/Pikachu/fotka spolužáka). Pojmy jsou sbalené.
+  Rada 11. 12. našla nepravdy (CC BY „jen autora“, Komerční = „zaplatíš jednou“, FreeCAD × AutoCAD, „vše
+  nainstalované je aplikační“) – opravené. Neudělané nálezy rady: programy v třídění se kryjí s pracovním listem
+  (Spotify, VLC, Minecraft) a plánem (Fortnite), „Oficiální stránka“ v modulu 02 napovídá, citace hodnotí pořadí,
+  chybí SA. Sklo zůstává (Karel: „vypadá to suprově“), nepushovat hned.
   Pravidla ES5, offline, omezit pohyb a 375 px platí dál. Mlhovina je `position:fixed; z-index:-1` – body proto nesmí
   mít vlastní pozadí (barva je na html), jinak ji překryje.
 
