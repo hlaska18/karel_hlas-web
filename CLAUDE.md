@@ -131,6 +131,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   (Spotify, VLC, Minecraft) a plánem (Fortnite), „Oficiální stránka“ v modulu 02 napovídá, citace hodnotí pořadí,
   chybí SA. Sklo zůstává (Karel: „vypadá to suprově“), nepushovat hned.
   Má i tmavý režim podle systému (`prefers-color-scheme`); stránka portálu v okně Edge (Windows 11) zůstává světlá.
+- Nadpis úvodu webu má od 11. 12. stejný zelený přechod jako nadpis laboratoře (Karel): třída `.nadpis-prechod`
+  v globals.css (mimo @layer kvůli `inline-grid`), předaná do `Typewriter` v Hero.tsx; v tmavém motivu světlejší.
   Pravidla ES5, offline, omezit pohyb a 375 px platí dál. Mlhovina je `position:fixed; z-index:-1` – body proto nesmí
   mít vlastní pozadí (barva je na html), jinak ji překryje.
 

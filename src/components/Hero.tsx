@@ -57,7 +57,7 @@ export function Hero({
               aria-label={tr.hero.headline}
               className="font-display text-5xl font-bold leading-[1.05] tracking-hero sm:text-7xl"
             >
-              <Typewriter text={tr.hero.headline} />
+              <Typewriter text={tr.hero.headline} className="nadpis-prechod" />
             </h1>
 
             {/* Hlavní věta úvodu snese víc než popisková šeď: v tmavém tématu
