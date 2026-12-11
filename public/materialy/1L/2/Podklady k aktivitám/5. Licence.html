@@ -172,11 +172,12 @@ button.hl[disabled],button.hl[disabled]:hover{background:var(--a700);color:#fff}
 .p-strach{margin-top:12px;padding:12px 14px;border:2px solid #d0342c;border-radius:8px;background:#fff1f0;color:#a3221b;font-weight:700}
 .p-strach small{display:block;font-weight:400;color:#7a2a24}
 .p-strach:hover{background:#ffe3e1;color:#a3221b}
-.odhal{display:none;margin:3px 0 12px;padding:6px 10px;border-radius:8px;font:13px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--fg)}
+.odhal{display:none;position:relative;margin:10px 0 16px;padding:7px 12px;border:1.5px solid;border-radius:10px;font:13px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--fg)}
+.odhal:before{content:"";position:absolute;top:-7px;left:22px;width:11px;height:11px;background:inherit;border:1.5px solid;border-color:inherit;border-right:0;border-bottom:0;transform:rotate(45deg)}
 .odhaleno .odhal{display:block}
-.odhal.past{background:var(--rust-l);border-left:4px solid var(--rust)}
-.odhal.skoro{background:var(--amber-l);border-left:4px solid var(--amber)}
-.odhal.dobre{background:var(--ok-l);border-left:4px solid var(--ok)}
+.odhal.past{background:var(--rust-l);border-color:var(--rust)}
+.odhal.skoro{background:var(--amber-l);border-color:var(--amber)}
+.odhal.dobre{background:var(--ok-l);border-color:var(--ok)}
 
 /* Smíš, nebo nesmíš */
 .situace{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));grid-gap:10px}
