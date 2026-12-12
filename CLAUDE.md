@@ -123,13 +123,21 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - **Výjimka ze stylu laboratoří:** Karel chtěl vzhled jako web (mlhovina, matné sklo, světle zelené pozadí #e2f3ea,
   akcent #0a745d, velký nadpis), méně textu a příklady z žákova světa. Čtyři moduly: 01 Co je to za program (tip
   systém/aplikace, třídění 6 programů do 4 licencí), 02 Stáhni bezpečně (falešný portál s OBS Studio, první klik je tip),
-  03 Smíš to použít (6 situací TikTok/YouTube/Instagram/CC/Pixabay, skládání citace, „Legálně a zdarma“), 04 Obrázek od AI
+  03 Smíš to použít (6 situací TikTok/YouTube/Instagram/CC BY/CC BY-NC/Printables a Thingiverse s CC BY-SA, skládání
+  citace, „Legálně a zdarma“), 04 Obrázek od AI
   (Karel 11. 12.: kdo vlastní, co AI vygeneruje – autorem je podle českého zákona jen člověk, použití určují podmínky
   nástroje, cizí postavy a loga patří majitelům; situace prezentace/Pikachu/fotka spolužáka). Pojmy jsou sbalené.
   Rada 11. 12. našla nepravdy (CC BY „jen autora“, Komerční = „zaplatíš jednou“, FreeCAD × AutoCAD, „vše
-  nainstalované je aplikační“) – opravené. Neudělané nálezy rady: programy v třídění se kryjí s pracovním listem
-  (Spotify, VLC, Minecraft) a plánem (Fortnite), „Oficiální stránka“ v modulu 02 napovídá, citace hodnotí pořadí,
-  chybí SA. Sklo zůstává (Karel: „vypadá to suprově“), nepushovat hned.
+  nainstalované je aplikační“) – opravené. 12. 12. i zbylé nálezy: v třídění WhatsApp, Steam, Minecraft, Photoshop,
+  OBS Studio, Audacity (nekryjí se s listem ani plánem; Minecraft a Steam mají vysvětlení i při správné odpovědi),
+  „Web programu“ a pravidlo v modulu 02 až po kliknutí, citace hodnotí úplnost (jiné pořadí = „skoro“), web citace
+  „Fotobanka“ sedí k adrese fotobanka.example, CC SA, TikTok jen v aplikaci, Printables a Thingiverse (Karel: licence
+  je u každého modelu napsaná). Sklo zůstává (Karel: „vypadá to suprově“).
+- **Hodina 5 stojí na laboratoři** (Karel 12. 12.): úkol 1 listu = moduly 01 a 03 se zápisem (skóre, co překvapilo),
+  harmonogram 5–17 laboratoř, 17–21 pojmenování principu (nahlas jen tři situace a citace). Úkol 2 ve Wordu jsou
+  4 **vlastní** programy, ne z laboratoře (nedá se opsat). Úkol 3 (CC obrázek s citací) beze změny, s varováním
+  před placenými sponzorovanými fotkami. V listu i plánu komerční = koupě jednou nebo předplatné, Inventor → FreeCAD,
+  v bonusu bez MS Office (vedlo by na LibreOffice). Při změně laboratoře hlídat, aby se její programy nekryly s úkolem 2.
   Má i tmavý režim podle systému (`prefers-color-scheme`); stránka portálu v okně Edge (Windows 11) zůstává světlá.
 - Nadpis úvodu webu má od 11. 12. stejný zelený přechod jako nadpis laboratoře (Karel): třída `.nadpis-prechod`
   v globals.css (mimo @layer kvůli `inline-grid`), předaná do `Typewriter` v Hero.tsx; v tmavém motivu světlejší.
