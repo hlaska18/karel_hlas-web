@@ -377,8 +377,8 @@ footer p{margin:6px 0}
         <button class="p-el p-rychle" data-d="rychle" type="button">⬇ Rychlé stažení <small>doporučeno · stahovací pomocník</small></button>
         <div class="odhal past"><b>Past.</b> Stáhne pomocníka portálu, ne OBS. Ten často přibalí další programy.</div>
         <button class="p-el p-primo" data-d="primo" type="button">nebo přímý odkaz: obs-studio-installer.exe</button>
-        <div class="odhal skoro"><b>Skoro.</b> Opravdový soubor, ale z cizího portálu. Nevíš, jestli ho někdo neupravil.</div>
-        <button class="p-el p-oficial" data-d="oficial" type="button">Oficiální stránka programu: obsproject.com</button>
+        <div class="odhal skoro"><b>Skoro.</b> Soubor může být pravý, ale je z cizího portálu. Nevíš, jestli ho někdo neupravil.</div>
+        <button class="p-el p-oficial" data-d="oficial" type="button">Web programu: obsproject.com</button>
         <div class="odhal dobre"><b>Nejlepší.</b> Web autorů OBS – program přímo od nich.</div>
       </div>
       <div>
@@ -390,7 +390,7 @@ footer p{margin:6px 0}
     </div>
   </div>
   <div class="res" id="d3" aria-live="polite"></div>
-  <div class="fakt" style="margin-top:16px"><b>Pravidlo:</b> stahuj z webu výrobce nebo z obchodu s aplikacemi. Při instalaci odškrtni programy navíc.</div>
+  <div class="fakt" id="pravidlo2" hidden style="margin-top:16px"><b>Pravidlo:</b> stahuj z webu výrobce nebo z obchodu s aplikacemi. Při instalaci odškrtni programy navíc.</div>
   <div class="chk">
     <span class="chk-ot"><b>Rychlá kontrola:</b> kamarád ti pošle „crack“ – placenou hru zdarma. Co hrozí?</span>
     <button class="a2" data-ok="1" type="button">Je to nelegální a často v tom je virus</button>
@@ -406,7 +406,7 @@ footer p{margin:6px 0}
   <details class="pojmy-box"><summary>Nové pojmy</summary>
     <div class="pojmy">
       <div class="pojem"><div class="stitek">Nový pojem</div><h3>Autorské právo</h3><p>Chrání fotku, hudbu, text i program automaticky od vzniku. Autor nemusí psát ©.</p></div>
-      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Creative Commons (CC)</h3><p>Autor předem dovolí použití. BY = uveď autora (s licencí a odkazem), NC = ne pro výdělek, ND = neupravuj.</p></div>
+      <div class="pojem"><div class="stitek">Nový pojem</div><h3>Creative Commons (CC)</h3><p>Autor předem dovolí použití. BY = uveď autora (s licencí a odkazem), SA = úpravy sdílej pod stejnou licencí, NC = ne pro výdělek, ND = neupravuj.</p></div>
       <div class="pojem"><div class="stitek">Nový pojem</div><h3>Citace</h3><p>Pod obrázek napíšeš autora, web, licenci a odkaz.</p></div>
     </div>
   </details>
@@ -430,11 +430,11 @@ footer p{margin:6px 0}
         <rect x="28" y="104" width="140" height="8" fill="#26372f"/>
       </svg>
       <div>
-        <p style="margin:0 0 10px;font-size:15px">Klikej v pořadí <b>autor – web – licence – odkaz</b>. Co do citace nepatří, vynech.</p>
+        <p style="margin:0 0 10px;font-size:15px">Poskládej citaci z toho, co do ní patří. Obvyklé pořadí je <b>autor – web – licence – odkaz</b>.</p>
         <div class="cipy" id="cipy">
           <button type="button" data-c="lic" data-t="CC BY 4.0">CC BY 4.0</button>
           <button type="button" data-c="x" data-v="Rozměr o původu obrázku nic neříká.">1920 × 1280 px</button>
-          <button type="button" data-c="odkaz" data-t="obrazky.example/soustruh-48213">obrazky.example/soustruh-48213</button>
+          <button type="button" data-c="odkaz" data-t="fotobanka.example/soustruh-48213">fotobanka.example/soustruh-48213</button>
           <button type="button" data-c="autor" data-t="Petr Malý">Petr Malý</button>
           <button type="button" data-c="x" data-v="Vyhledávač obrázek jen našel, autorem není.">Google</button>
           <button type="button" data-c="web" data-t="Fotobanka">Fotobanka</button>
@@ -609,12 +609,12 @@ footer p{margin:6px 0}
 
   /* ================= MODUL 01 ================= */
   tridicka($('trid1'),[
-    {t:'Fortnite',k:'free',v:'Zdarma, kód tajný – freeware. Vydělává na nákupech ve hře.',vzdy:true},
-    {t:'Minecraft',k:'kom',v:'Koupíš jednou – komerční software.'},
+    {t:'WhatsApp',k:'free',v:'Zdarma, kód tajný – freeware.'},
+    {t:'Minecraft',k:'kom',v:'Hru koupíš jednou – komerční software. Servery Realms jsou předplatné navíc, hra sama ne.',vzdy:true},
     {t:'OBS Studio',k:'open',v:'Zdarma a kód je veřejný – open source.'},
-    {t:'Spotify Premium',k:'pred',v:'Platíš každý měsíc – předplatné. I to je komerční software.'},
-    {t:'Discord',k:'free',v:'Zdarma, kód tajný – freeware. Platí se jen za Nitro navíc.',vzdy:true},
-    {t:'VLC',k:'open',v:'Zdarma a kód je veřejný – open source.'}
+    {t:'Photoshop',k:'pred',v:'Platíš každý měsíc nebo rok – předplatné. I to je komerční software.'},
+    {t:'Steam',k:'free',v:'Aplikace Steam je zdarma, kód tajný – freeware. Hry v ní si kupuješ zvlášť.',vzdy:true},
+    {t:'Audacity',k:'open',v:'Zdarma a kód je veřejný – open source.'}
   ],[
     {k:'kom',t:'Koupíš jednou',p:'komerční, zaplatíš jednou'},
     {k:'pred',t:'Předplatné',p:'komerční, platíš pořád'},
@@ -631,7 +631,7 @@ footer p{margin:6px 0}
     var portal=$('portal'),d=$('d3'),b=portal.querySelectorAll('.p-el'),tipnuto=false;
     var VYSL={
       oficial:['dobre','Správně, oficiální web je nejbezpečnější. Podívej se, co jsou ostatní tlačítka.'],
-      primo:['skoro','Skoro. Soubor je pravý, ale z cizího portálu. Lepší je oficiální web.'],
+      primo:['skoro','Skoro. Soubor může být pravý, ale je z cizího portálu. Lepší je oficiální web.'],
       rychle:['spatne','Past – stahovací pomocník portálu. Podívej se, co jsou ostatní tlačítka.'],
       banner:['spatne','Past – reklama převlečená za tlačítko. Podívej se, co jsou ostatní tlačítka.'],
       strach:['spatne','Past – falešné varování. Podívej se, co jsou ostatní tlačítka.']
@@ -643,6 +643,7 @@ footer p{margin:6px 0}
         var v=VYSL[this.getAttribute('data-d')];
         d.className='res '+v[0];d.textContent=v[1];
         portal.classList.add('odhaleno');
+        $('pravidlo2').hidden=false;
       });
     }
   })();
@@ -650,7 +651,7 @@ footer p{margin:6px 0}
   /* ================= MODUL 03: Smíš, nebo nesmíš? ================= */
   situace('situace','skore3',[
       {i:'🎵',t:'Do TikTok videa dáš písničku z knihovny zvuků TikToku.',ok:1,
-       v:'TikTok má hudbu z knihovny licencovanou pro videa v aplikaci.'},
+       v:'Hudba z knihovny TikToku je licencovaná pro videa v aplikaci. Když video stáhneš a dáš na YouTube, tahle licence už neplatí.'},
       {i:'▶️',t:'Do videa na YouTube dáš celou stáhnutou písničku jako podkres.',ok:0,
        v:'Písnička patří autorovi. YouTube takové video často ztlumí nebo výdělek pošle autorovi.'},
       {i:'📸',t:'Fotku spolužáka z výletu dáš na Instagram a nezeptáš se ho.',ok:0,
@@ -659,8 +660,8 @@ footer p{margin:6px 0}
        v:'BY chce uvést autora, licenci a odkaz. Přesně to citace obsahuje.'},
       {i:'👕',t:'Fotku s licencí CC BY-NC vytiskneš na trička na prodej.',ok:0,
        v:'NC = ne pro výdělek. Prodej je výdělek.'},
-      {i:'📊',t:'Obrázek z Pixabay dáš do prezentace na soutěž.',ok:1,
-       v:'Licence Pixabay to dovoluje. Autora uveď stejně – je to slušnost.'}
+      {i:'🧩',t:'Model z Thingiverse s licencí CC BY-SA upravíš a svou verzi tam nahraješ pod stejnou licencí. Původního autora uvedeš.',ok:1,
+       v:'SA dovoluje úpravy, když je sdílíš pod stejnou licencí. A BY chce uvést autora – to máš.'}
   ]);
 
   /* ================= MODUL 04: Obrázek od AI ================= */
@@ -711,7 +712,7 @@ footer p{margin:6px 0}
       cit.innerHTML='';cit.classList.remove('hotova');
       if(!poradi.length){cit.appendChild(prvek('span','prazdna','Tady se skládá tvoje citace…'));}
       else{var t=[];for(var n=0;n<poradi.length;n++)t.push(poradi[n].getAttribute('data-t'));cit.textContent=t.join(' – ');}
-      var pripravena=poradi.length===4;
+      var pripravena=poradi.length>0;
       kontrola.disabled=!pripravena;
       if(pripravena)kontrola.removeAttribute('data-trvale');else kontrola.setAttribute('data-trvale','1');
     }
@@ -724,10 +725,16 @@ footer p{margin:6px 0}
       });
     }
     kontrola.addEventListener('click',function(){
-      var chyba=-1;
-      for(var n=0;n<4;n++){if(poradi[n].getAttribute('data-c')!==SPRAVNE[n]){chyba=n;break;}}
-      if(chyba<0){cit.classList.add('hotova');res.className='res dobre';res.textContent='Správně. Takhle ji napíšeš pod obrázek.';}
-      else{res.className='res spatne';res.textContent='Pořadí nesedí: na '+(chyba+1)+'. místě má být '+NAZEV[SPRAVNE[chyba]]+'. Smaž a zkus to znovu.';}
+      var chybi=[],poradiOk=true;
+      for(var n=0;n<4;n++){
+        var je=false;
+        for(var m=0;m<poradi.length;m++){if(poradi[m].getAttribute('data-c')===SPRAVNE[n])je=true;}
+        if(!je)chybi.push(NAZEV[SPRAVNE[n]]);
+        if(!poradi[n]||poradi[n].getAttribute('data-c')!==SPRAVNE[n])poradiOk=false;
+      }
+      if(chybi.length){res.className='res spatne';res.textContent='Ještě chybí: '+chybi.join(', ')+'. Bez toho podle citace nikdo obrázek nenajde.';}
+      else if(poradiOk){cit.classList.add('hotova');res.className='res dobre';res.textContent='Správně. Takhle ji napíšeš pod obrázek.';}
+      else{cit.classList.add('hotova');res.className='res skoro';res.textContent='Všechno potřebné tam máš. Jen se obvykle píše v pořadí autor – web – licence – odkaz.';}
     });
     $('citZnovu').addEventListener('click',function(){
       for(var n=0;n<cipy.length;n++){cipy[n].disabled=false;cipy[n].removeAttribute('data-trvale');}
