@@ -2,6 +2,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { BankSection } from "@/components/BankSection";
+import { spocitejDlazdice } from "@/lib/lekceBanky";
 import { CrossSubject } from "@/components/CrossSubject";
 import { AiHub } from "@/components/AiHub";
 import { Poradenstvi } from "@/components/Poradenstvi";
@@ -44,7 +45,8 @@ export function Site({
           ulohy={{ windows: UKOLY.length, macos: UKOLY_MAC.length, dilna: UKOLY_SIT.length, dblab: VSECHNY_LEKCE.length, algolab: HODINY.length }}
           stats={getBankStats(items)}
         />
-        <BankSection items={items} />
+        {/* Jen dlaždice; položky si banka stáhne sama (`/banka/cs`). */}
+        <BankSection dlazdice={spocitejDlazdice(items)} />
         <CrossSubject items={items.filter((i) => crossTools.has(i.tool))} />
         <AiHub vystupy={vystupy} />
         <Poradenstvi />

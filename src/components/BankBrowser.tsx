@@ -1,7 +1,7 @@
 "use client";
 
 import { Mlhovina } from "@/components/Mlhovina";
-import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { animovatPanel, konecRadku } from "@/lib/otevirani";
 import { RozbalenyRadek } from "@/components/RozbalenyRadek";
 import { useZabalit } from "@/lib/zabalit";
@@ -39,10 +39,8 @@ import { NAHLED_STR, canPreview } from "@/lib/nahled";
 import type { BankItem } from "@/lib/materials";
 import { zaznamenejStazeni } from "@/lib/mereni";
 import {
-  TOOL_ORDER,
   SLOZKY_NA_KONEC,
   countBreakdown,
-  countByKind,
   countLinks,
   countMaterials,
   fmtSize,
@@ -50,6 +48,14 @@ import {
   toolLabel,
 } from "@/lib/bankLabels";
 import { ToolGlassIcon, hasToolGlassIcon } from "@/components/ToolGlassIcon";
+import {
+  LESSON_CONFIG,
+  isStudentSlot,
+  isTeacherSlot,
+  norm,
+  type Dlazdice,
+  type LessonConfig,
+} from "@/lib/lekceBanky";
 import { PreviewModal } from "@/components/bank/Nahled";
 
 /** Rozhraní UI textů banky (CZ/EN). */
@@ -60,6 +66,9 @@ const STR: Record<
     zavrit: string;
     searchResults: string;
     empty: string;
+    nacitam: string;
+    chybaNacteni: string;
+    znovu: string;
     teacherBadge: string;
     studentBadge: string;
     lesson: string;
@@ -85,6 +94,9 @@ const STR: Record<
     zavrit: "Zavřít téma",
     searchResults: "Výsledky hledání: ",
     empty: "Nic neodpovídá. Zkus jiné slovo nebo se vrať na témata.",
+    nacitam: "Načítám materiály…",
+    chybaNacteni: "Materiály se nepodařilo načíst. Zkontroluj připojení k internetu.",
+    znovu: "Zkusit znovu",
     teacherBadge: "učitelé",
     studentBadge: "žáci",
     lesson: "Lekce",
@@ -110,6 +122,9 @@ const STR: Record<
     zavrit: "Close topic",
     searchResults: "Search results: ",
     empty: "Nothing matches. Try another word or go back to topics.",
+    nacitam: "Loading materials…",
+    chybaNacteni: "The materials could not be loaded. Check your internet connection.",
+    znovu: "Try again",
     teacherBadge: "teachers",
     studentBadge: "students",
     lesson: "Lesson",
@@ -376,13 +391,53 @@ const stripDia = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export function BankBrowser({
-  items,
+  dlazdice,
   lang,
 }: {
-  items: BankItem[];
+  /** Dlaždice témat spočítané na serveru (`spocitejDlazdice`). */
+  dlazdice: Dlazdice[];
   lang: Lang;
 }) {
   const s = STR[lang];
+
+  // Položky banky (~360) nejdou v HTML úvodní stránky – byly z něj největší
+  // kus (~300 KB). Prohlížeč si je stáhne zvlášť (`/banka/cs`), jakmile má
+  // volnou chvilku, nebo hned, když člověk otevře téma či začne hledat
+  // (12. 12. 2026). Jeden soubor na jazyk, stahuje se jednou.
+  const [items, setItems] = useState<BankItem[] | null>(null);
+  const [chybaNacteni, setChybaNacteni] = useState(false);
+  const nacitani = useRef(false);
+  const nactiPolozky = useCallback(() => {
+    if (nacitani.current) return;
+    nacitani.current = true;
+    setChybaNacteni(false);
+    fetch(`/banka/${lang}`)
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<BankItem[]>;
+      })
+      .then((data) => setItems(data))
+      .catch(() => {
+        nacitani.current = false;
+        setChybaNacteni(true);
+      });
+  }, [lang]);
+  useEffect(() => {
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(nactiPolozky, { timeout: 3000 });
+      return () => {
+        w.cancelIdleCallback?.(id);
+      };
+    }
+    const casovac = window.setTimeout(nactiPolozky, 1500);
+    return () => {
+      window.clearTimeout(casovac);
+    };
+  }, [nactiPolozky]);
   const [q, setQ] = useState("");
   const [tool, setTool] = useState<string | null>(null);
   const [openLesson, setOpenLesson] = useState<number | null>(null);
@@ -422,6 +477,7 @@ export function BankBrowser({
       return;
     }
     setZaviraSe(false);
+    nactiPolozky();
     fokusPoZmene.current = { kam: "tema" };
     setTool(name);
     zapisTemaDoAdresy(name);
@@ -473,67 +529,19 @@ export function BankBrowser({
     try {
       const params = new URLSearchParams(window.location.search);
       const t = params.get("tema");
-      if (t && items.some((it) => it.tool === t)) setTool(t);
+      if (t && dlazdice.some((d) => d.name === t)) {
+        setTool(t);
+        nactiPolozky();
+      }
       const l = params.get("lekce");
       if (l != null && /^\d+$/.test(l)) setOpenLesson(parseInt(l, 10));
     } catch {
       /* ignore */
     }
-  }, [items]);
+  }, [dlazdice, nactiPolozky]);
 
-  // Dlaždice nástrojů + počty. Položky chodí ze serveru seřazené dle TOOL_ORDER,
-  // takže pořadí prvního výskytu v Map = správné pořadí dlaždic.
-  // Vlastní soubory a externí odkazy se počítají zvlášť. Hero hlásí jen vlastní
-  // soubory, takže dokud dlaždice počítaly obojí dohromady, součet dlaždic
-  // nesouhlasil s číslem nad nimi (161 proti 152).
-  const tiles = useMemo(() => {
-    // Seskupení na CELÉ položky, ne rovnou na čísla: podtitulek potřebuje
-    // rozlišit soubory, nástroje a odkazy, a navíc spočítat lekce.
-    const podle = new Map<string, BankItem[]>();
-    for (const it of items) {
-      const list = podle.get(it.tool);
-      if (list) list.push(it);
-      else podle.set(it.tool, [it]);
-    }
-
-    /**
-     * Kolik karet lekcí téma po otevření vykreslí. Počítá se ze stejné
-     * konfigurace, podle které se karty skládají – kdyby se to počítalo
-     * jinak, dlaždice by slibovala jiné číslo, než co učitel uvidí.
-     */
-    const pocetLekci = (tool: string, its: BankItem[]) => {
-      const cfg = LESSON_CONFIG[tool];
-      if (!cfg) return 0;
-      const nos = new Set<number>();
-      for (const it of its) {
-        if (
-          (isStudentSlot(it, cfg) || isTeacherSlot(it, cfg)) &&
-          it.lessonNo != null
-        ) {
-          nos.add(it.lessonNo);
-        }
-      }
-      return nos.size;
-    };
-    // Řazení podle OSNOVY, ne podle objemu. Dřív šlo první to, čeho je
-    // nejvíc – jenže tím mřížka říkala „tady je toho hodně" místo „takhle to
-    // jde za sebou", a nové téma s jedním materiálem spadlo na konec bez
-    // ohledu na to, kdy se učí. Pořadí drží TOOL_ORDER, které se řídí
-    // obsahovými okruhy informatiky v RVP 78-42-M/01 (Technické lyceum).
-    //
-    // `items` chodí ze serveru už seřazené dle TOOL_ORDER, ale spoléhat se na
-    // pořadí vložení do Mapy je křehké – radši se seřadí znovu a explicitně.
-    const poradi = (t: string) => {
-      const i = TOOL_ORDER.indexOf(t);
-      return i < 0 ? TOOL_ORDER.length : i;
-    };
-    return [...podle.entries()]
-      .map(([name, its]) => ({
-        name,
-        pocty: { ...countByKind(its), lekce: pocetLekci(name, its) },
-      }))
-      .sort((a, b) => poradi(a.name) - poradi(b.name));
-  }, [items]);
+  // Dlaždice a jejich počty se počítají na serveru (`spocitejDlazdice`).
+  const tiles = dlazdice;
 
   // Výsledky podle režimu: hledání > vybraná dlaždice > nic.
   // Pozn.: žádný filtr publika (žák/učitel) – u balíčků lekcí by odfiltroval
@@ -541,7 +549,7 @@ export function BankBrowser({
   // odznak u řádku (MaterialRow), učitel chce vidět obojí najednou.
   const needle = stripDia(q.trim());
   const results = useMemo(() => {
-    let base = items;
+    let base = items ?? [];
     if (needle) {
       base = base.filter((it) =>
         stripDia(
@@ -595,13 +603,25 @@ export function BankBrowser({
               role="status"
               className="text-sm text-zinc-600 dark:text-zinc-400"
             >
-              {needle
-                ? s.searchResults
-                : tool
-                  ? `${toolLabel(tool, lang)}: `
-                  : ""}
-              {countBreakdown(results, lang)}
+              {!items
+                ? chybaNacteni
+                  ? s.chybaNacteni
+                  : s.nacitam
+                : (needle
+                    ? s.searchResults
+                    : tool
+                      ? `${toolLabel(tool, lang)}: `
+                      : "") + countBreakdown(results, lang)}
             </p>
+            {!items && chybaNacteni && (
+              <button
+                type="button"
+                onClick={nactiPolozky}
+                className="rounded-full px-3 py-1.5 text-sm font-medium text-accent-700 transition hover:bg-accent-500/10 dark:text-accent-300"
+              >
+                {s.znovu}
+              </button>
+            )}
           </div>
 
           {/* Poznámka ke stavu tématu – hned pod počtem, ať ji člověk přečte
@@ -640,7 +660,7 @@ export function BankBrowser({
             </a>
           ))}
 
-          {tool && LESSON_CONFIG[tool] && !needle ? (
+          {!items ? null : tool && LESSON_CONFIG[tool] && !needle ? (
             <ToolLessons
               tool={tool}
               items={results}
@@ -663,7 +683,7 @@ export function BankBrowser({
             </ul>
           )}
 
-          {results.length === 0 && pruhy.length === 0 && (
+          {items && results.length === 0 && pruhy.length === 0 && (
             <p className="mt-10 text-center text-zinc-600 dark:text-zinc-400">
               {s.empty}
             </p>
@@ -679,7 +699,11 @@ export function BankBrowser({
         <input
           type="search"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            nactiPolozky();
+            setQ(e.target.value);
+          }}
+          onFocus={nactiPolozky}
           aria-label={s.searchPlaceholder}
           placeholder={s.searchPlaceholder}
           className="glass-soft w-full rounded-karta py-3.5 pl-12 pr-4 text-base text-zinc-800 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-500/50 dark:text-zinc-100"
@@ -1046,123 +1070,6 @@ function MaterialRow({
       </span>
     </li>
   );
-}
-
-// macOS ukládá názvy v NFD (rozložená diakritika); porovnáváme přes NFC.
-const norm = (s?: string) => (s ?? "").normalize("NFC");
-
-/** Konfigurace „balíčků lekcí" po oboru: které skupiny tvoří žákovský/učitelský slot. */
-type LessonConfig = {
-  studentGroups: string[];
-  teacherGroups?: string[];
-  /**
-   * Odstín druhého štítku. „teacher" (výchozí) = jantarový, tedy „metodika,
-   * nedávej žákům". U balíčků, kde je druhý slot prezentace do hodiny, se
-   * hodí neutrální zelená – prezentace není tajná.
-   */
-  teacherTone?: "teacher" | "neutral";
-  /** Učitelské soubory bez podsložky (leží přímo v _ucitel), např. volné plány hodin. */
-  teacherNoGroup?: boolean;
-  studentLabel: { cs: string; en: string };
-  teacherLabel: { cs: string; en: string };
-  /**
-   * Celý stávající kurz (rozcestník, lekce, složky) schovaný do jedné
-   * rozbalovací nabídky. Venku zůstanou jen složky z `mimo`, které se
-   * k lekcím nevážou (Online nástroje).
-   */
-  obal?: {
-    nazev: { cs: string; en: string };
-    /** Krátce, o co v kurzu jde – vidět i u zavřené nabídky. */
-    popis: { cs: string; en: string };
-    mimo: string[];
-    /**
-     * Další kurzy tématu, každý ve vlastní složce na disku (např. „Canva na
-     * 6 hodin/“ se stejnými podsložkami jako hlavní kurz). Dostanou vlastní
-     * nabídku a vlastní karty lekcí.
-     */
-    dalsi?: {
-      slozka: string;
-      nazev: { cs: string; en: string };
-      popis: { cs: string; en: string };
-    }[];
-  };
-};
-
-const LESSON_CONFIG: Record<string, LessonConfig> = {
-  "Digitální gramotnost": {
-    // Podklady (laboratoř sítí, CHAOS) patří do karty své hodiny – bez nich
-    // padaly pod všechny lekce a u hodiny, kam patří, nebyly vidět.
-    studentGroups: ["Pracovní listy", "Podklady k aktivitám"],
-    teacherNoGroup: true,
-    studentLabel: { cs: "Pracovní list", en: "Worksheet" },
-    teacherLabel: { cs: "Plán hodiny", en: "Lesson plan" },
-  },
-  "Internet a bezpečnost": {
-    studentGroups: ["Podklady k aktivitám"],
-    teacherGroups: ["Prezentace k hodinám"],
-    teacherTone: "neutral",
-    studentLabel: { cs: "Podklad", en: "Activity file" },
-    teacherLabel: { cs: "Prezentace", en: "Slides" },
-  },
-  "Umělá inteligence": {
-    studentGroups: ["Podklady k aktivitám"],
-    teacherGroups: ["Prezentace k hodinám"],
-    teacherTone: "neutral",
-    studentLabel: { cs: "Podklad", en: "Activity file" },
-    teacherLabel: { cs: "Prezentace", en: "Slides" },
-  },
-  "Grafika a multimédia": {
-    studentGroups: ["Podklady k aktivitám"],
-    teacherGroups: ["Prezentace k hodinám"],
-    teacherTone: "neutral",
-    studentLabel: { cs: "Podklad", en: "Activity file" },
-    teacherLabel: { cs: "Prezentace", en: "Slides" },
-    // Karel 30. 11. 2026: téma se bude předělávat, stávajících osm hodin
-    // jde celé do jedné nabídky. Soubory na disku zůstaly, kde byly – odkazy
-    // na ně mají učitelé v zadáních a jsou i v Googlu.
-    obal: {
-      nazev: { cs: "Kurz na 8 hodin", en: "8-lesson course" },
-      // Podle „Začni zde.txt“ (mapa hodin, software). Při změně kurzu upravit.
-      popis: {
-        cs: "Ucelený blok 8 × 45 minut pro střední školu: rastr a vektor, barvy a rozlišení, formáty a komprese, úprava fotky v GIMPu, vektorová značka v Inkscapu, zvuk a video, infografika v Excelu a PowerPointu a závěrečný výstup s obhajobou. Ke každé hodině prezentace s poznámkami a podklady, k tomu metodika, pracovní sešit a hodnocení. Čtyři laboratoře běží v prohlížeči bez instalace.",
-        en: "A complete block of 8 × 45 minutes for secondary school: raster and vector, colour and resolution, formats and compression, photo editing in GIMP, a vector logo in Inkscape, sound and video, an infographic in Excel and PowerPoint, and a final project with a short defence. Slides with speaker notes and activity files for every lesson, plus teaching notes, a student workbook and assessment. Four labs run in the browser with nothing to install. The materials are in Czech.",
-      },
-      mimo: ["Online nástroje"],
-      dalsi: [
-        {
-          slozka: "Canva na 6 hodin",
-          nazev: { cs: "Canva na 6 hodin", en: "Canva in 6 lessons" },
-          // Podle „Canva na 6 hodin/Začni zde.txt“ (scripts/canva-kurz/obsah.py).
-          popis: {
-            cs: "Blok 6 × 45 minut v Canvě pro vzdělávání: pozvánka, oprava přeplácaného plakátu, příspěvek s ověřenou čitelností a licencí obrázků, prezentace s grafem a exportem do PowerPointu, krátké video s titulky a závěrečný projekt ve dvojicích s obhajobou. Každá hodina končí testem pěti sekund u spolužáka. Prezentace s poznámkami, podklady, metodika, pracovní sešit a hodnocení.",
-            en: "A block of 6 × 45 minutes in Canva for Education: an invitation, fixing a cluttered poster, a social media post checked for readability and image licences, a presentation with a chart exported to PowerPoint, a short video with captions and a final project in pairs with a short defence. Every lesson ends with a five-second test with a classmate. Slides with speaker notes, activity files, teaching notes, a student workbook and assessment. The materials are in Czech.",
-          },
-        },
-      ],
-    },
-  },
-  // Power BI tu mělo skupiny „Úlohy" a „Řešení", které na disku neexistovaly,
-  // takže konfigurace nikdy nevytvořila jedinou kartu lekce a jen mátla.
-  // Karty lekcí párují žákovský list s metodikou; cvičebnice má místo toho
-  // u každé úlohy zadání, pracovní soubor a řešení pohromadě ve složce,
-  // což dělá totéž a nepotřebuje to zvláštní konfiguraci.
-  //
-  // Grafika a multimédia tu není schválně: balíček je rozdělený rovnou do
-  // složek hodin, takže si karty lekcí nemá z čeho stavět a nepotřebuje je –
-  // složka hodiny dělá totéž a nese i média, která hodina používá.
-};
-
-function matchesGroup(it: BankItem, names: string[]): boolean {
-  const g = norm(it.group?.cs);
-  return names.some((n) => g === norm(n));
-}
-function isStudentSlot(it: BankItem, cfg: LessonConfig): boolean {
-  return matchesGroup(it, cfg.studentGroups);
-}
-function isTeacherSlot(it: BankItem, cfg: LessonConfig): boolean {
-  if (cfg.teacherGroups && matchesGroup(it, cfg.teacherGroups)) return true;
-  if (cfg.teacherNoGroup && it.audience === "teacher" && !it.group) return true;
-  return false;
 }
 
 function SlotTag({

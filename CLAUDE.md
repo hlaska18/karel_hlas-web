@@ -480,8 +480,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Banka přes `polozkyProJazyk` (materials.ts). Na /en zůstává české `label` a `group`, skládají
   se podle nich lekce a složky. Důsledek: na české stránce nenajde hledání anglický název.
 - `LangToggle` bez předběžného načítání, psací stroj 25 ms na znak.
-- Největší zbytek: položky banky v HTML (~300 KB nekomprimovaně, 361 položek). Zásadní úspora
-  by bylo načítat je až po otevření tématu nebo hledání; zatím neudělané.
+- **Položky banky nejsou v HTML** (12. 12. 2026): statický JSON `/banka/cs` a `/banka/en`
+  (`app/banka/[lang]/route.ts`, `force-static`, noindex). BankBrowser ho stáhne, jakmile má prohlížeč volnou
+  chvilku, nebo hned po otevření tématu, hledání či odkazu `?tema=`; mezitím „Načítám materiály…“, při chybě
+  „Zkusit znovu“. Dlaždice a počty počítá server (`spocitejDlazdice` v `lib/lekceBanky.ts`, kam se přesunul
+  i `LESSON_CONFIG`). HTML úvodu 650 → 290 KB (gzip 77 → 54 KB), JSON ~22 KB gzip. Hero a CrossSubject
+  dostávají položky dál ze serveru (jen počty a pár položek).
 
 ### Síťová dílna: vlastní prostředí místo sítě ve Windows (3. 11. 2026)
 - Karel: „z windows síť vyřadíme“. **`/sitova-dilna`** (`src/components/dilna/`, `src/lib/dilna/`) má

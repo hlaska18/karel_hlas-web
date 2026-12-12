@@ -4,7 +4,7 @@ import { Info } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { sazba } from "@/lib/sazba";
 import type { Lang } from "@/lib/content";
-import type { BankItem } from "@/lib/materials";
+import type { Dlazdice } from "@/lib/lekceBanky";
 import { BankBrowser } from "@/components/BankBrowser";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SectionJump } from "@/components/SectionJump";
@@ -43,7 +43,7 @@ const STR: Record<Lang, { license: string }> = {
  * Plná banka materiálů přímo na homepage (one-page design) – dřív žila na
  * samostatné stránce /pro-ucitele, ta teď jen přesměrovává sem (#banka).
  */
-export function BankSection({ items }: { items: BankItem[] }) {
+export function BankSection({ dlazdice }: { dlazdice: Dlazdice[] }) {
   const { lang, tr } = useLang();
   const m = tr.materials;
 
@@ -53,7 +53,7 @@ export function BankSection({ items }: { items: BankItem[] }) {
         <SectionHeader no="01" kicker={m.kicker} heading={m.heading} intro={sazba(m.sub, lang)} />
 
         <div className="mt-8">
-          <BankBrowser items={items} lang={lang} />
+          <BankBrowser dlazdice={dlazdice} lang={lang} />
         </div>
 
         <p className="mt-10 flex items-start gap-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
