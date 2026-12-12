@@ -139,6 +139,10 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   před placenými sponzorovanými fotkami. V listu i plánu komerční = koupě jednou nebo předplatné, Inventor → FreeCAD,
   v bonusu bez MS Office (vedlo by na LibreOffice). Při změně laboratoře hlídat, aby se její programy nekryly s úkolem 2.
   Má i tmavý režim podle systému (`prefers-color-scheme`); stránka portálu v okně Edge (Windows 11) zůstává světlá.
+- **Firefox 111 ověřen 12. 12. 2026 na ostrém webu** (playwright-core 1.32.3, Karel povolil stažení; světlý i tmavý
+  motiv, 1366 × 768): laboratoř Licence (moduly 01–04, citace, pravidlo, slovníček), nadpis úvodu s přechodem,
+  banka se stahováním položek zvlášť (téma, lekce 5, zavření, hledání), předměty, Menu; Windows, macOS, NETLAB,
+  DBLAB, ALGOLAB i /en se spustí bez hlášky „jen na počítači“. Žádné chyby v konzoli. Skutečný školní Firefox neověřen.
 - Nadpis úvodu webu má od 11. 12. stejný zelený přechod jako nadpis laboratoře (Karel): třída `.nadpis-prechod`
   v globals.css (mimo @layer kvůli `inline-grid`), předaná do `Typewriter` v Hero.tsx; v tmavém motivu světlejší.
   Pravidla ES5, offline, omezit pohyb a 375 px platí dál. Mlhovina je `position:fixed; z-index:-1` – body proto nesmí
