@@ -114,9 +114,12 @@ function jeTextovy(jmeno: string): boolean {
 /** Je to složka, kterou Finder ukazuje jako složku? Balíček se počítá jinak. */
 const jeProstaSlozka = (u: Uzel) => jeSlozka(u) && !jeBalicek(u.jmeno);
 
+/** Událost z horní nabídky Soubor → Nová složka; `detail` = id okna Finderu vpředu. */
+export const NOVA_SLOZKA = "mac:nova-slozka";
+
 export function Finder() {
   const { stav, poslat, spust, stopa } = useMac();
-  const { arg, nastavTitul, slotZahlavi, aktivni } = useOknoMac();
+  const { id: idOkna, arg, nastavTitul, slotZahlavi, aktivni } = useOknoMac();
 
   /** Historie chození tam a zpět. Index ukazuje, kde v ní právě stojíme. */
   const [historie, nastavHistorii] = useState<string[][]>([
@@ -277,6 +280,19 @@ export function Finder() {
     nastavNovyNazev(jmeno);
     nastavPrejmenovavany(jmeno);
   };
+
+  // Soubor → Nová složka v horní nabídce (dřív byla vždy zašedlá).
+  const zalozSlozkuRef = useRef(zalozSlozku);
+  zalozSlozkuRef.current = zalozSlozku;
+  useEffect(() => {
+    const nova = (e: Event) => {
+      if ((e as CustomEvent<number>).detail === idOkna) zalozSlozkuRef.current();
+    };
+    window.addEventListener(NOVA_SLOZKA, nova);
+    return () => {
+      window.removeEventListener(NOVA_SLOZKA, nova);
+    };
+  }, [idOkna]);
 
   /**
    * Plochu, Dokumenty, koš, FLASH ani systémové položky nejde přejmenovat

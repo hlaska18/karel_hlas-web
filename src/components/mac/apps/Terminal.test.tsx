@@ -73,4 +73,27 @@ describe("Terminal", () => {
     expect(container.textContent).toContain("Soubor už existuje");
     sdilene.disk = {};
   });
+
+  it("ls -a vypíše . a .., ls -A ne; /Volumes obsahuje Macintosh HD", () => {
+    sdilene.disk = vytvorDiskMac();
+    const { container } = render(<Terminal />);
+    const pole = container.querySelector("input")!;
+    const spust = (prikaz: string) => {
+      fireEvent.change(pole, { target: { value: prikaz } });
+      fireEvent.keyDown(pole, { key: "Enter" });
+      return container.textContent ?? "";
+    };
+    spust("ls -a");
+    expect(container.textContent).toContain("./");
+    expect(container.textContent).toContain("../");
+    fireEvent.change(pole, { target: { value: "clear" } });
+    fireEvent.keyDown(pole, { key: "Enter" });
+    spust("ls -A");
+    expect(container.textContent).not.toContain("../");
+    expect(container.textContent).toContain(".Trash");
+    spust("ls /Volumes");
+    expect(container.textContent).toContain("Macintosh HD");
+    expect(container.textContent).toContain("FLASH/");
+    sdilene.disk = {};
+  });
 });

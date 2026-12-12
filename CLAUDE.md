@@ -743,9 +743,11 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Příkazový řádek Windows bere `cd..` a `cd\` bez mezery (cmd i PowerShell, `spust` v win/shell.ts).
 - Místní nabídka Windows: kliknutí podnabídku („Nový“, „Zobrazit“) jen otevře. Dřív ji po najetí myší kliknutí
   zavřelo (`KontextovaNabidka` v win/ui.tsx, test `KontextovaNabidka.test.tsx`).
-- Neopravené drobnosti z testu (Karel nerozhodl): cmd u `cd Neexistuje` píše navíc název cesty; na Macu je v nabídce
-  Soubor „Nová složka“ vždy zašedlá, po přepnutí na Terminál v Docku nejde psaní do okna, `ls -a` bez `.` a `..`,
-  `ls /Volumes` bez Macintosh HD. Ověřit na Karlově Macu: nová složka „bez názvu“ a české názvy složek ve Finderu.
+- Neopravené drobnosti z testu (Karel nerozhodl): cmd u `cd Neexistuje` píše navíc název cesty (je v seznamu
+  navrhy/overit-na-windows.md). Na Macu opraveno 12. 12. (Karel): Soubor → Nová složka založí složku v okně Finderu
+  vpředu (událost `NOVA_SLOZKA` z Finder.tsx, bez okna zašedlá), `ls -a` vypíše `./` a `../`, `ls -A` jen skryté,
+  `ls /Volumes` obsahuje Macintosh HD (cd do něj nejde, Terminál neumí mezery v cestě). Psaní po přepnutí z Docku
+  opravené už 15. 11. Ověřit na Karlově Macu: nová složka „bez názvu“ a české názvy složek ve Finderu.
 - Úvod: karta **DBLAB** (od 10. 12. bez „(kurz SQL)“, Karel) pod NETLABem (`HeroSimulatory.tsx`, 22 lekcí z `VSECHNY_LEKCE`, anglicky „in English“
   a `/sql?z=en`), vlastní zadání `zadatTextDblab`. Rubrika článků má strop **3** (`KOLIK_CLANKU`), ranní rutina
   `rano-clanky-karel-hlas` má v zadání pořád čtyři (její úprava mi neprošla).

@@ -29,7 +29,7 @@ import { DzinProvider } from "./Dzin";
 import { APLIKACE_BALICKU, VelkaIkona } from "./ikony";
 import { PanelUkoluMac } from "./PanelUkolu";
 import { PrihlaseniMac } from "./Prihlaseni";
-import { Finder } from "./apps/Finder";
+import { Finder, NOVA_SLOZKA } from "./apps/Finder";
 import { Poznamky, UDALOST_ULOZIT } from "./apps/Poznamky";
 import { Terminal } from "./apps/Terminal";
 import { Nastaveni } from "./apps/Nastaveni";
@@ -378,12 +378,24 @@ function Obrazovka() {
               zkratka: "⌘N",
               akce: () => spust("finder", slozMac(PLOCHA)),
             },
-            {
-              text: "Nová složka",
-              zkratka: "⇧⌘N",
-              zesedle: true,
-              oddelovac: true,
-            },
+            // Založí složku v okně Finderu vpředu (stejně jako místní nabídka).
+            // Bez otevřeného okna zůstane zašedlá jako na skutečném Macu.
+            finderVpredu
+              ? {
+                  text: "Nová složka",
+                  zkratka: "⇧⌘N",
+                  akce: () =>
+                    window.dispatchEvent(
+                      new CustomEvent(NOVA_SLOZKA, { detail: finderVpredu.id }),
+                    ),
+                  oddelovac: true,
+                }
+              : {
+                  text: "Nová složka",
+                  zkratka: "⇧⌘N",
+                  zesedle: true,
+                  oddelovac: true,
+                },
             {
               text: "Informace",
               zkratka: "⌘I",

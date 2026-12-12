@@ -143,16 +143,21 @@ export function Terminal() {
           pridej(`ls: ${cile[0] ?? slozMac(kam)}: Adresář neexistuje`);
           return;
         }
-        const vse = prepinace.some((p) => p.includes("a"))
-          ? slozka.deti
-          : slozka.deti.filter((d) => !jeSkryte(d.jmeno));
-        if (prepinace.some((p) => p.includes("a"))) stopa("terminal:ls-a");
-        pridej(
-          [...vse]
-            .sort((a, b) => a.jmeno.localeCompare(b.jmeno, "cs"))
-            .map((d) => (jeSlozka(d) ? `${d.jmeno}/` : d.jmeno))
-            .join("\n"),
-        );
+        // -a ukáže skryté položky i odkazy „.“ (tahle složka) a „..“ (nadřazená),
+        // -A jen skryté položky. Tak to dělá skutečné ls.
+        const sTeckami = prepinace.some((p) => p.includes("a"));
+        const skryte = sTeckami || prepinace.some((p) => p.includes("A"));
+        const vse = skryte ? slozka.deti : slozka.deti.filter((d) => !jeSkryte(d.jmeno));
+        if (sTeckami) stopa("terminal:ls-a");
+        const radky = [...vse]
+          .sort((a, b) => a.jmeno.localeCompare(b.jmeno, "cs"))
+          .map((d) => (jeSlozka(d) ? `${d.jmeno}/` : d.jmeno));
+        // Systémový disk je ve /Volumes taky – jako odkaz na kořen „/“.
+        if (slozMac(kam) === "/Volumes") {
+          radky.push("Macintosh HD");
+          radky.sort((a, b) => a.localeCompare(b, "cs"));
+        }
+        pridej([...(sTeckami ? ["./", "../"] : []), ...radky].join("\n"));
         return;
       }
 
