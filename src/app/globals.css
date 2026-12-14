@@ -1938,3 +1938,12 @@
 .dark .pozadi-stuhy {
   opacity: 0.85;
 }
+
+/* Ikony nabídky Menu naskočí jedna po druhé (Header.tsx, zpoždění v style). */
+@keyframes nabidka-ikona {
+  from { opacity: 0; transform: translateY(-6px) scale(0.85); }
+}
+.nabidka-ikona { animation: nabidka-ikona 220ms ease-out backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .nabidka-ikona { animation: none; }
+}
