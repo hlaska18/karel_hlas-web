@@ -127,7 +127,7 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
         {karty.map((s, i) => {
           const poznamka = s.poznamka.replace("{tasks}", s.pocet);
           return (
-            <li key={s.href} className="relative transition-[margin] duration-300 ease-out hover:z-10 focus-within:z-10 motion-reduce:transition-none">
+            <li key={s.href} className="relative transition-[margin] duration-300 ease-out hover:z-10 focus-within:z-10">
               {/* Stejná dvě gesta jako u stohu článků: najetí kamkoli do
                   sekce srovná obě karty, karta pod kurzorem se navíc rozsvítí
                   smaragdovým okrajem a září. `dark:hover:` je nutné, jinak

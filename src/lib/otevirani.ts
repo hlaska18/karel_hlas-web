@@ -5,6 +5,8 @@
  * dlaždice „přelitá“ do hlavičky obsahu přes View Transitions.
  */
 
+import { omezitPohyb } from "@/lib/pohyb";
+
 /**
  * Index poslední dlaždice v řádku, ve kterém leží dlaždice `el`. Za ni se
  * vloží rozbalený obsah. Počítá se z polohy v DOM, protože sloupců je podle
@@ -30,5 +32,5 @@ export function konecRadku(seznam: HTMLElement | null | undefined, el: HTMLEleme
 export function animovatPanel(): boolean {
   // Bez matchMedia (testy v jsdom) se zavírá hned.
   if (typeof window === "undefined" || !window.matchMedia) return false;
-  return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return !omezitPohyb();
 }

@@ -110,7 +110,7 @@ function Rada({ polozky }: { polozky: Polozka[] }) {
       {polozky.map((p, i) => (
         <div key={i} className="flex flex-col items-center gap-1">
           <div
-            className={`flex h-12 w-12 items-center justify-center rounded-lg border-2 text-[19px] font-semibold tabular-nums transition-colors motion-reduce:transition-none ${TRIDA_POLOZKY[p.s]}`}
+            className={`flex h-12 w-12 items-center justify-center rounded-lg border-2 text-[19px] font-semibold tabular-nums transition-colors ${TRIDA_POLOZKY[p.s]}`}
           >
             {p.h}
           </div>

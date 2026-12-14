@@ -130,7 +130,7 @@ function JedouciObalka({ obalka }: { obalka: Obalka }) {
     const t = telo.current;
     const sirka = d?.parentElement?.clientWidth;
     if (!d || !t || !sirka || typeof d.animate !== "function") return;
-    const omezit = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const omezit = false; // obálka jede plynule vždy (Karel 14. 12. 2026, src/lib/pohyb.ts)
     const { body, cervenaOd } = pohybObalky(obalka.zastavky, obalka.selhala);
     const krok = (sirka - 2 * OKRAJ) / USEKU_NA_SIRKU;
     const moznosti = { duration: obalka.trvani, fill: "forwards" as const };

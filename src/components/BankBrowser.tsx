@@ -57,6 +57,7 @@ import {
   type LessonConfig,
 } from "@/lib/lekceBanky";
 import { PreviewModal } from "@/components/bank/Nahled";
+import { omezitPohyb } from "@/lib/pohyb";
 
 /** Rozhraní UI textů banky (CZ/EN). */
 const STR: Record<
@@ -1902,7 +1903,7 @@ function LessonCard({
     if (autoOpen)
       ref.current?.scrollIntoView({
         // S „omezit pohyb“ bez animace (Codex 27. 9. 2026).
-        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+        behavior: omezitPohyb()
           ? "auto"
           : "smooth",
         block: "center",

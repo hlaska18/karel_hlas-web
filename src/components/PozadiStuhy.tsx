@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { Stuhy } from "@/components/Stuhy";
+import { usePohybVypnuty } from "@/lib/pohyb";
 
 /**
  * Pozadí celé úvodní stránky: zářící zelené stuhy (`Stuhy.tsx`, vlastní kód).
@@ -11,7 +12,8 @@ import { Stuhy } from "@/components/Stuhy";
  *    tmavém motivu ztlumené (globals.css, `.pozadi-stuhy`),
  *  - když se myš 1,5 s nehýbe, rychlost plynule klesne z 50 na 15
  *    (`RYCHLOST`), při pohybu se zase rozjede,
- *  - při „omezit pohyb“ stojí a nereaguje na myš (nakreslí se jen jednou).
+ *  - když je pohyb vypnutý (mimo úvod podle systému, src/lib/pohyb.ts), stojí
+ *    a nereaguje na myš (nakreslí se jen jednou).
  */
 const BARVY = {
   svetly: { pozadi: "#e2f3ea", barva1: "#0c8a83", barva2: "#14b28b" },
@@ -55,24 +57,19 @@ export function PozadiStuhy() {
   const { resolvedTheme } = useTheme();
   const obal = useRef<HTMLDivElement>(null);
   const [videt, setVidet] = useState(false);
-  const [omezit, setOmezit] = useState(false);
+  // Pohyb řídí src/lib/pohyb.ts (na úvodu běží vždy, i se systémovým
+  // „omezit pohyb“).
+  const omezit = usePohybVypnuty();
 
   useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const nastav = () => setOmezit(!!mq?.matches);
-    nastav();
-    mq?.addEventListener?.("change", nastav);
     const el = obal.current;
     if (!el || !("IntersectionObserver" in window)) {
       setVidet(true);
-      return () => mq?.removeEventListener?.("change", nastav);
+      return;
     }
     const io = new IntersectionObserver(([z]) => setVidet(z.isIntersecting));
     io.observe(el);
-    return () => {
-      io.disconnect();
-      mq?.removeEventListener?.("change", nastav);
-    };
+    return () => io.disconnect();
   }, []);
 
   const rychlost = useRychlost(omezit);

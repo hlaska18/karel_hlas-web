@@ -153,7 +153,6 @@ th{background:#f4f7f6;font-size:12px;text-transform:uppercase;letter-spacing:.05
 td.adr{font-family:Consolas,Menlo,monospace}
 tr.nalezeno td{background:#e2f2ea;font-weight:700}
 
-@media (prefers-reduced-motion: reduce){.halo{transition:none}}
 </style>
 </head>
 <body>
@@ -476,8 +475,9 @@ tr.nalezeno td{background:#e2f2ea;font-weight:700}
 <script>
 (function(){
   function $(i){return document.getElementById(i)}
-  var mm=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
-  function klidne(){return !!(mm&&mm.matches);}
+  // Animace běží vždy, i se systémovým „omezit pohyb“ (Karel 14. 12. 2026:
+  // školní Windows ho mají zapnuté a obálka pak jen skákala po uzlech).
+  function klidne(){return false;}
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
   var VNITRNI='192.168.1.15', VEREJNA='203.0.113.25', DNS_IP='198.51.100.53';

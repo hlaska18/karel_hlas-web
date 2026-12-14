@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
+import { usePohybVypnuty } from "@/lib/pohyb";
 
 /**
  * Fotka v „O mně“ jako dvoubarevná socha z částic (Karel 14. 12. 2026,
@@ -151,9 +152,10 @@ export function FotkaCastice({
   const { resolvedTheme } = useTheme();
   const barvy = useRef(BARVY.svetly);
   barvy.current = resolvedTheme === "dark" ? BARVY.tmavy : BARVY.svetly;
+  const bezPohybu = usePohybVypnuty();
 
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (bezPohybu) return;
     const c = platno.current;
     if (!c) return;
     const gl = c.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: false });
@@ -269,8 +271,9 @@ export function FotkaCastice({
       cancelAnimationFrame(raf);
       uklid();
       gl.deleteProgram(prog);
+      setBezi(false); // po zastavení pohybu zase obyčejná fotka
     };
-  }, [src, sirka, vyska]);
+  }, [src, sirka, vyska, bezPohybu]);
 
   return (
     <div className="relative">

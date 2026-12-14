@@ -276,10 +276,8 @@
       opacity: 0;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .tw-caret {
-      animation: none;
-    }
+  html.bez-pohybu .tw-caret {
+    animation: none;
   }
 
   /* Mlhovina (Mlhovina.tsx): každý mrak pomalu „dýchá“ – mění tvar
@@ -316,11 +314,9 @@
     50% { transform: scale(1.1, 0.94) rotate(3deg); }
     100% { transform: scale(0.94, 1.05) rotate(-2deg); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .mlhovina-mrak {
-      animation: none;
-      will-change: auto;
-    }
+  html.bez-pohybu .mlhovina-mrak {
+    animation: none;
+    will-change: auto;
   }
 
   /* Psací stroj (Typewriter): plný nadpis je vidět, dokud neběží JS;
@@ -443,28 +439,29 @@
 /* ───────────── Omezený pohyb (nastavení v OS) ─────────────
    Posun a poskakování pryč, prolnutí zůstává – obsah se pořád „objeví",
    jen se nikam neposouvá. Důležité: nikdy nesmí zůstat opacity: 0. */
-@media (prefers-reduced-motion: reduce) {
-  .js-reveal .reveal-anim {
-    transform: none;
-    transition: opacity 0.2s ease;
-  }
-  .js-reveal .reveal-stagger > * {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  .js-reveal .reveal-stagger.is-in > * {
-    animation: none;
-  }
-  .timeline-in > li {
-    animation: none;
-  }
-  .animate-bounce {
-    animation: none;
-  }
-  html {
-    scroll-behavior: auto;
-  }
+/* „Bez pohybu“ řídí třída html.bez-pohybu (src/lib/pohyb.ts), ne
+   prefers-reduced-motion: animace běží natvrdo všude (Karel 14. 12. 2026),
+   třídu teď nic nenastavuje. Pravidla zůstávají pro případ návratu. */
+html.bez-pohybu.js-reveal .reveal-anim {
+  transform: none;
+  transition: opacity 0.2s ease;
+}
+html.bez-pohybu.js-reveal .reveal-stagger > * {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+html.bez-pohybu.js-reveal .reveal-stagger.is-in > * {
+  animation: none;
+}
+html.bez-pohybu .timeline-in > li {
+  animation: none;
+}
+html.bez-pohybu .animate-bounce {
+  animation: none;
+}
+html.bez-pohybu {
+  scroll-behavior: auto;
 }
 
 /* ═══════════════════ Virtuální Windows 11 (/windows) ═══════════════════
@@ -669,13 +666,6 @@
   -webkit-user-select: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .win-vjezd,
-  .win-vyjezd {
-    animation: none;
-  }
-}
-
 /* Posuvník (hlasitost, jas). Vyplněná část nese zvýrazňovací barvu, zbytek
    je neutrální – přesně jako ve Windows. Podíl přichází inline jako --podil. */
 .win-posuvnik {
@@ -790,20 +780,19 @@
 /* Probliknutí. Pět rytmů, aby dvě sousední hvězdy nezhasínaly zároveň;
    `opacity` a `transform` prohlížeč skládá na GPU, takže to nenutí
    stránku k přepočtu rozvržení. */
-@media (prefers-reduced-motion: no-preference) {
-  /* Animuje se JEN průhlednost, schválně. `transform-box: fill-box`, který by
-     byl potřeba pro otáčení nebo zvětšování kolem středu, umí až Safari 14 –
-     a cíl webu sahá na Safari 12. Navíc by CSS `transform` přebil ten
-     v atributu `transform`, kterým jsou hvězdy rozmístěné, a souhvězdí by se
-     seskupilo do jednoho bodu. */
-  .souhvezdi__hvezda {
-    animation: souhvezdi-problikni 7s ease-in-out infinite;
-  }
-  .souhvezdi__hvezda--2 { animation-delay: -1.4s; }
-  .souhvezdi__hvezda--3 { animation-delay: -2.8s; }
-  .souhvezdi__hvezda--4 { animation-delay: -4.2s; }
-  .souhvezdi__hvezda--5 { animation-delay: -5.6s; }
+/* Jen když pohyb není vypnutý (html.bez-pohybu, src/lib/pohyb.ts). Animuje se JEN průhlednost, schválně. `transform-box: fill-box`, který by
+   byl potřeba pro otáčení nebo zvětšování kolem středu, umí až Safari 14 –
+   a cíl webu sahá na Safari 12. Navíc by CSS `transform` přebil ten
+   v atributu `transform`, kterým jsou hvězdy rozmístěné, a souhvězdí by se
+   seskupilo do jednoho bodu. */
+html:not(.bez-pohybu) .souhvezdi__hvezda {
+  animation: souhvezdi-problikni 7s ease-in-out infinite;
 }
+html:not(.bez-pohybu) .souhvezdi__hvezda--2 { animation-delay: -1.4s; }
+html:not(.bez-pohybu) .souhvezdi__hvezda--3 { animation-delay: -2.8s; }
+html:not(.bez-pohybu) .souhvezdi__hvezda--4 { animation-delay: -4.2s; }
+html:not(.bez-pohybu) .souhvezdi__hvezda--5 { animation-delay: -5.6s; }
+
 
 @keyframes souhvezdi-problikni {
   0%, 100% { opacity: 0.45; }
@@ -939,22 +928,22 @@
     visibility 0s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .js-reveal .osa__panel {
-    transform: translateY(0.4rem);
-    transition:
-      opacity 0.55s ease,
-      transform 0.55s ease,
-      visibility 0s 0.55s;
-  }
-  .js-reveal .osa__panel--aktivni {
-    transform: none;
-    transition:
-      opacity 0.55s ease,
-      transform 0.55s ease,
-      visibility 0s;
-  }
+/* Jen když pohyb není vypnutý (html.bez-pohybu). */
+html:not(.bez-pohybu).js-reveal .osa__panel {
+  transform: translateY(0.4rem);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease,
+    visibility 0s 0.55s;
 }
+html:not(.bez-pohybu).js-reveal .osa__panel--aktivni {
+  transform: none;
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease,
+    visibility 0s;
+}
+
 
 .osa__prepinac {
   display: inline-flex;
@@ -1120,11 +1109,10 @@
   color: rgb(161 161 170);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .osa__svetlo {
-    animation: osa-svetlo 9s linear infinite;
-  }
+html:not(.bez-pohybu) .osa__svetlo {
+  animation: osa-svetlo 9s linear infinite;
 }
+
 
 /* Dráha je v procentech VLASTNÍ výšky světla, ne kolejnice – a světlo je
    vysoké 20 % kolejnice. Proto `0 %` = horní hrana světla na jejím začátku
@@ -1362,28 +1350,9 @@
   animation: mac-nabidka-vjezd 0.12s ease-out;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mac-vjezd,
-  .mac-nabidka {
-    animation: none;
-  }
-}
-
 /* Simulace Macu se řídí VLASTNÍM přepínačem pohybu (Nastavení → Omezit pohyb
    a průhlednost, tedy `data-efekty`), ne systémem pod ní – stejně jako džin
-   (viz Dzin.tsx). Školní Windows mají efekty animace vypnuté kvůli výkonu
-   (změřeno 23. 9. 2026 oknem O tomto Macu: 60 snímků/s, animace vypnuté)
-   a okna ani nabídky se tam kvůli pravidlu výš nerozjížděly. Tady je uvnitř
-   `.mac` vyšší váha vrací; vypne je až přepínač v simulaci.
-   Hodnoty animací musí sedět s `.mac-vjezd` a `.mac-nabidka` výš. */
-@media (prefers-reduced-motion: reduce) {
-  .mac:not([data-efekty="omezene"]) .mac-vjezd {
-    animation: mac-okno-vjezd 0.14s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .mac:not([data-efekty="omezene"]) .mac-nabidka {
-    animation: mac-nabidka-vjezd 0.12s ease-out;
-  }
-}
+   (viz Dzin.tsx). Systémové „omezit pohyb“ web nebere v úvahu (src/lib/pohyb.ts). */
 
 /* Pruh při startu Macu (po restartu a po „Zapnout znovu“). Jako ostatní
    animace simulace se řídí jejím přepínačem Omezit pohyb, ne systémem –
@@ -1949,6 +1918,4 @@
   from { opacity: 0; transform: translateX(14px) scale(0.85); }
 }
 .nabidka-ikona { animation: nabidka-ikona 220ms ease-out backwards; }
-@media (prefers-reduced-motion: reduce) {
-  .nabidka-ikona { animation: none; }
-}
+html.bez-pohybu .nabidka-ikona { animation: none; }

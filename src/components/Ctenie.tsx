@@ -81,7 +81,7 @@ export function Ctenie() {
           const podtitulek = [c.source, c.pozor?.[lang]].filter(Boolean).join(" · ");
 
           return (
-            <li key={c.url} className="relative transition-[margin] duration-300 ease-out hover:z-10 focus-within:z-10 motion-reduce:transition-none">
+            <li key={c.url} className="relative transition-[margin] duration-300 ease-out hover:z-10 focus-within:z-10">
               <a
                 href={c.url}
                 target="_blank"

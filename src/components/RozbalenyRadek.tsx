@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { animovatPanel } from "@/lib/otevirani";
+import { omezitPohyb } from "@/lib/pohyb";
 
 /**
  * Obsah tématu (banka) nebo předmětu (Nejen do informatiky) rozbalený v mřížce
@@ -29,7 +30,7 @@ export function RozbalenyRadek({
   const [dojelo, nastavDojelo] = useState(false);
   const kartaRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    const omezit = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const omezit = omezitPohyb();
     if (omezit) {
       nastavOtevreno(true);
       nastavDojelo(true);
@@ -82,7 +83,7 @@ export function RozbalenyRadek({
         onTransitionEnd={(e) => {
           if (e.target === e.currentTarget) nastavDojelo(true);
         }}
-        className={`grid transition-[grid-template-rows,opacity] motion-reduce:transition-none ${
+        className={`grid transition-[grid-template-rows,opacity] ${
           zavira ? "duration-300 ease-in" : "duration-500 ease-out"
         } ${
           otevreno ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"

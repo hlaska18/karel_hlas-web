@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { omezitPohyb } from "@/lib/pohyb";
 
 /**
  * Efekt psacího stroje pro nadpis. Text se vypisuje po znacích a za ním
@@ -33,9 +34,7 @@ export function Typewriter({
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const reduce =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const reduce = omezitPohyb();
 
     if (reduce) {
       setShown(text);

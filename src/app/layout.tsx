@@ -132,7 +132,8 @@ export default function RootLayout({
             sekce (jen když je IntersectionObserver), aby se neblikalo.
             Pojistka: když se do 2,5 s nepřihlásí `Reveal` (třída reveal-ok) –
             JS se na školní síti nenačetl nebo spadl –, skrývání se zruší
-            a obsah je vidět bez animace (Codex 27. 9. 2026). */}
+            a obsah je vidět bez animace (Codex 27. 9. 2026).
+            Animace běží natvrdo i se systémovým „omezit pohyb“ (src/lib/pohyb.ts). */}
         <script
           dangerouslySetInnerHTML={{
             __html:

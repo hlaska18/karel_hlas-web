@@ -107,10 +107,10 @@ export function Header() {
                     href={l.href}
                     onClick={() => setNabidka(false)}
                     style={{ animationDelay: `${(links.length - 1 - i) * 40}ms` }}
-                    className="nabidka-ikona group/polozka relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/80 text-accent-600 shadow-sm backdrop-blur-md transition duration-200 hover:scale-110 hover:border-transparent hover:bg-accent-700 hover:text-white hover:shadow-md focus-visible:scale-110 focus-visible:bg-accent-700 focus-visible:text-white motion-reduce:hover:scale-100 dark:border-white/15 dark:bg-zinc-900/80 dark:text-accent-400 dark:hover:bg-accent-400 dark:hover:text-zinc-950 dark:focus-visible:bg-accent-400 dark:focus-visible:text-zinc-950"
+                    className="nabidka-ikona group/polozka relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/80 text-accent-600 shadow-sm backdrop-blur-md transition duration-200 hover:scale-110 hover:border-transparent hover:bg-accent-700 hover:text-white hover:shadow-md focus-visible:scale-110 focus-visible:bg-accent-700 focus-visible:text-white dark:border-white/15 dark:bg-zinc-900/80 dark:text-accent-400 dark:hover:bg-accent-400 dark:hover:text-zinc-950 dark:focus-visible:bg-accent-400 dark:focus-visible:text-zinc-950"
                   >
                     <span className="shrink-0">{l.icon}</span>
-                    <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded-full bg-accent-700 px-3 py-1 text-xs font-semibold text-white opacity-0 shadow-md transition duration-200 group-hover/polozka:translate-y-0 group-hover/polozka:opacity-100 group-focus-visible/polozka:translate-y-0 group-focus-visible/polozka:opacity-100 motion-reduce:transition-none dark:bg-accent-400 dark:text-zinc-950">
+                    <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded-full bg-accent-700 px-3 py-1 text-xs font-semibold text-white opacity-0 shadow-md transition duration-200 group-hover/polozka:translate-y-0 group-hover/polozka:opacity-100 group-focus-visible/polozka:translate-y-0 group-focus-visible/polozka:opacity-100 dark:bg-accent-400 dark:text-zinc-950">
                       {l.label}
                     </span>
                   </a>

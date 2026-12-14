@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { omezitPohyb } from "@/lib/pohyb";
 
 /**
  * Plynulé scrollování na kotvy (#sekce) – ale RYCHLE a bez prodlevy.
@@ -20,8 +21,6 @@ export function SmoothScroll() {
     const OFFSET = 80; // odsazení pod lepivou hlavičkou
     const DURATION = 480; // ms
     const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-    const omezitPohyb = () =>
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
     // Fokus na cíl, ale bez dalšího posunu – stránka už stojí, kde má.
     function zamer(el: HTMLElement) {

@@ -189,7 +189,7 @@ export function Kapacita({ pouzito, kapacita }: { pouzito: number; kapacita: num
         aria-valuenow={pouzito}
         className="h-3 overflow-hidden rounded-full bg-[#18332b]"
       >
-        <div className="h-full rounded-full bg-[#6fe3c2] transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${podil}%` }} />
+        <div className="h-full rounded-full bg-[#6fe3c2] transition-[width] duration-200" style={{ width: `${podil}%` }} />
       </div>
     </div>
   );

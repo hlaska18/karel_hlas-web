@@ -38,8 +38,9 @@ konci práce ho aktualizuj, ať ví i další relace.
 - Čisté HTML bez internetu. JavaScript jen **ES5**: žádné `?.` `??` `=>`
   `let` `const` ani šablonové řetězce (starší prohlížeče). Ověř:
   vytáhni `<script>` a `npx -y acorn --ecma5 --silent soubor.js`.
-- Respektovat prefers-reduced-motion (ve škole zapnuté – obálka pak skáče
-  po uzlech).
+- Animace běží natvrdo, systémové prefers-reduced-motion se NErespektuje
+  (Karel 14. 12. 2026: školní Windows ho mají zapnuté kvůli výkonu a nic se
+  nehýbalo). Platí pro celý web, viz „Animace natvrdo“ níž.
 - Styl jako laboratoře v public/materialy/1L/6/Podklady k aktivitám/:
   tyrkysová #0c8a83, Segoe UI, moduly „MODUL 0X“, karty „Nový pojem“,
   rychlá kontrola. Žákům tykat.
@@ -995,3 +996,14 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   Odkazy jsou **odkazy na šablonu** (Sdílet → Zobrazit vše → Odkaz na šablonu): kdo ho otevře, dostane „Upravit
   šablonu“ = vlastní kopii, Karlův návrh se nemění. Ve všech třech složkách prezentací (G 1–8, IaB 1–10, Canva
   kurz 1–6). Soubor .pptx zůstává. Nový návrh: odkaz na šablonu vytvořit stejně a doplnit do `_canva.json`.
+
+### Animace natvrdo (14. 12. 2026)
+- Karel: animace se mají spustit pokaždé na všech počítačích. Windows s vypnutými „efekty animací“
+  (ve škole skoro vždy, kvůli výkonu) hlásí `prefers-reduced-motion: reduce` a web pak stál: pozadí se
+  stuhami, fotka z částic, psací stroj, rozestupování karet, rozbalování dlaždic, obálka v NETLABu i v
+  laboratoři sítí. Teď to web nebere v úvahu nikde (úvod, simulátory, laby, HTML laboratoře 4 a 5).
+- Komponenty se ptají `omezitPohyb()` / `usePohybVypnuty()` ze `src/lib/pohyb.ts` (vrací false), CSS
+  pravidla „bez pohybu“ visí na třídě `html.bez-pohybu`, kterou nic nenastavuje. Tailwind `motion-reduce:`
+  a `motion-safe:` nepoužívat (řídí se systémem a Tailwind 3 je přes plugin nepřepíše).
+- Vlastní přepínač „Omezit pohyb a průhlednost“ uvnitř simulace Macu (`data-efekty`) platí dál.
+  Tlačítko „Zastavit animace“ Karel nechtěl.
