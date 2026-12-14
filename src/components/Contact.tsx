@@ -84,7 +84,7 @@ export function Contact() {
           />
           {/* Škola + adresa (celá dlaždice odkazuje na mapu) */}
           <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="group">
-            <div className="povrch flex h-full items-center gap-4 rounded-karta p-5 transition group-hover:-translate-y-0.5">
+            <div className="glass dlazdice flex h-full items-center gap-4 rounded-karta p-5 transition group-hover:-translate-y-0.5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-ovladac bg-accent-50 text-accent-700 dark:bg-accent-400/10 dark:text-accent-400">
                 <Building2 className="h-5 w-5" />
               </span>
@@ -153,7 +153,7 @@ function ContactRow({
   external?: boolean;
 }) {
   const inner = (
-    <div className="povrch flex h-full items-center gap-4 rounded-karta p-5 transition group-hover:-translate-y-0.5">
+    <div className="glass dlazdice flex h-full items-center gap-4 rounded-karta p-5 transition group-hover:-translate-y-0.5">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-ovladac bg-accent-50 text-accent-700 dark:bg-accent-400/10 dark:text-accent-400">
         {icon}
       </span>
