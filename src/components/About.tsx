@@ -6,7 +6,6 @@ import { sazba } from "@/lib/sazba";
 import { BADGES, SITE } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
 import { CasovaOsa } from "@/components/CasovaOsa";
-import { FotkaCastice } from "@/components/FotkaCastice";
 import { SectionJump } from "@/components/SectionJump";
 import { SectionHeader } from "@/components/SectionHeader";
 
@@ -36,14 +35,13 @@ export function About() {
             {/* Fotka + bio vedle sebe (na mobilu pod sebou). */}
             <div className="mt-12 flex flex-col gap-7 sm:flex-row sm:items-center sm:gap-10">
               <Reveal delay={0.05} className="shrink-0">
-                {/* Dvoubarevná socha z částic (FotkaCastice); bez WebGL nebo
-                    s „omezit pohyb“ obyčejná fotka. Zobrazuje se na 224 px,
-                    od sm na 320 px – `sizes` podle toho (Codex 27. 9. 2026). */}
-                <FotkaCastice
+                <Image
                   src={SITE.photo}
                   alt={SITE.fullName}
-                  sirka={733}
-                  vyska={1100}
+                  width={733}
+                  height={1100}
+                  // Zobrazuje se na 224 px, od sm na 320 px. Bez `sizes` si
+                  // prohlížeč bral variantu 750 nebo 1920 px (Codex 27. 9. 2026).
                   sizes="(min-width: 640px) 320px, 224px"
                   className="foto-o-mne w-56 rounded-karta object-cover shadow-md ring-1 ring-black/5 dark:ring-white/10 sm:w-80"
                 />
