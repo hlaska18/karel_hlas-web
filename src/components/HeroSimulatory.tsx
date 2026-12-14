@@ -121,11 +121,12 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
         {tr.hero.simulators}
       </p>
 
-      <ul className="space-y-4">
+      {/* Karty se lehce překrývají jako balíček (Karel 14. 12. 2026), karta pod kurzorem jde navrch. */}
+      <ul className="-space-y-2">
         {karty.map((s, i) => {
           const poznamka = s.poznamka.replace("{tasks}", s.pocet);
           return (
-            <li key={s.href}>
+            <li key={s.href} className="relative hover:z-10 focus-within:z-10">
               {/* Stejná dvě gesta jako u stohu článků: najetí kamkoli do
                   sekce srovná obě karty, karta pod kurzorem se navíc rozsvítí
                   smaragdovým okrajem a září. `dark:hover:` je nutné, jinak
