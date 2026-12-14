@@ -786,10 +786,10 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   stejné pilulky, segmentová lišta, dlaždice, jen text, 3 + Více, Menu). Šest pilulek včetně Poradenství se
   s plnými názvy nevešlo a s krátkými měly různou šířku. Nabídka (`Header.tsx`, `#hlavni-nabidka`) má plné
   názvy sekcí s ikonami, zavře se klikem jinam, výběrem i Esc (fokus zpět na tlačítko). Mobilní menu beze změny.
-  Od 14. 12. 2026 (Karel) je nabídka bez panelu: jen ikony pod sebou v kruzích ze skla (ať jsou čitelné nad obsahem),
-  vycentrované pod tlačítkem, naskočí jedna po druhé (`.nabidka-ikona` v globals.css). Po najetí myší nebo fokusu
-  klávesnicí se ikona zvětší, rozbalí název a barvy se otočí (zelená pilulka, bílý text; v tmavém motivu světle
-  zelená s tmavým).
+  Od 14. 12. 2026 (Karel) je nabídka bez panelu: jen ikony v kruzích ze skla v řadě vlevo od tlačítka, vyjedou od
+  tlačítka doleva jedna po druhé (`.nabidka-ikona` v globals.css). Po najetí myší nebo fokusu klávesnicí se ikona
+  zvětší, barvy se otočí (zelená, bílá ikona; v tmavém motivu světle zelená s tmavou) a pod ní se ukáže název.
+  Řada (~314 px) se vejde vedle loga i při 1024 px.
 - Certifikáty v `public/certs` (odkazy v O mně) mají hlavičku `X-Robots-Tag: noindex` (next.config.mjs) –
   Seznam je 1. 12. ukazoval ve výsledcích s názvem „68a9396ef063“. Seznam web jinak indexuje (úvod, simulátory,
   NETLAB, DBLAB, /soukromi); Seznam Webmaster zatím nezaložený, k zobrazení ve výsledcích není potřeba.
