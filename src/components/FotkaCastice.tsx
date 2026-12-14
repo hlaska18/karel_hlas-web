@@ -192,14 +192,18 @@ export function FotkaCastice({
       const uBod = u("uBod"), uMys = u("uMys"), uMysSila = u("uMysSila"), uStin = u("uStin"), uSvetlo = u("uSvetlo");
 
       let videt = false, slozeni = 0, cas = 0, minule = -1;
-      let mx = 0, my = 0, cilX = 0, cilY = 0, sila = 0, nad = false;
+      // Kurzor se ukládá v souřadnicích okna a k plátnu se přepočítá v každém
+      // snímku – po rolování by jinak foukal tam, kde plátno bylo předtím.
+      let mx = 0, my = 0, sila = 0, kx = -1e4, ky = -1e4;
       const pohyb = (e: PointerEvent) => {
-        const r = c.getBoundingClientRect();
-        cilX = ((e.clientX - r.left) / r.width * 2 - 1) * (r.width / r.height);
-        cilY = -((e.clientY - r.top) / r.height * 2 - 1);
-        nad = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        kx = e.clientX;
+        ky = e.clientY;
+      };
+      const pryc = () => {
+        kx = ky = -1e4;
       };
       window.addEventListener("pointermove", pohyb, { passive: true });
+      document.documentElement.addEventListener("pointerleave", pryc);
 
       const snimek = (ted: number) => {
         if (!videt) {
@@ -211,6 +215,10 @@ export function FotkaCastice({
         minule = ted;
         cas += dt;
         slozeni = Math.min(1, slozeni + dt / 2.6);
+        const r = c.getBoundingClientRect();
+        const nad = kx >= r.left && kx <= r.right && ky >= r.top && ky <= r.bottom;
+        const cilX = nad ? ((kx - r.left) / r.width * 2 - 1) * (r.width / r.height) : mx;
+        const cilY = nad ? -((ky - r.top) / r.height * 2 - 1) : my;
         sila += ((nad ? 1 : 0) - sila) * (1 - Math.exp(-dt * 4));
         mx += (cilX - mx) * (1 - Math.exp(-dt * 10));
         my += (cilY - my) * (1 - Math.exp(-dt * 10));
@@ -251,6 +259,7 @@ export function FotkaCastice({
       uklid = () => {
         io.disconnect();
         window.removeEventListener("pointermove", pohyb);
+        document.documentElement.removeEventListener("pointerleave", pryc);
         bufery.forEach((x) => gl.deleteBuffer(x));
       };
     };
