@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Mlhovina } from "@/components/Mlhovina";
 import { ZARE_TMAVY } from "@/components/Podpora";
 import { ArrowDown, Library } from "lucide-react";
 import { useLang } from "@/lib/i18n";
@@ -45,12 +44,6 @@ export function Hero({
             obsah. Na mobilu je pravý sloupec skrytý, tam se nic nemění. */}
         <div className="flex items-center justify-between gap-14">
           <div className="relative max-w-3xl">
-            {/* Malachitová mlhovina za nadpisem. Bez ní byla první obrazovka
-                plochá – v tmavém tématu skoro černá – a barva webu se objevila
-                až u tlačítka. Dřív visely dvě kruhové záře u okrajů OKNA a na
-                širokém monitoru působila levá jako flek (Karel 27. 9. 2026).
-                Teď je ve sloupci s textem a jde s ním; tvar viz `Mlhovina`. */}
-            <Mlhovina className="-left-[320px] -top-[320px] h-[900px] w-[1640px]" />
             {/* Nadpis se vypisuje jako na psacím stroji; `aria-label` nese
                 celou větu, takže čtečka ji přečte naráz (animace je aria-hidden). */}
             <h1

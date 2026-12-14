@@ -78,6 +78,7 @@ const VIEW = { x: -120, y: -70, w: 1640, h: 900 };
 const ANIMACE = ["mlhovina-mrak--1", "mlhovina-mrak--2", "mlhovina-mrak--3"];
 /** Délky „nádechu“ jednotlivých mraků – různé, ať se nikdy nesejdou. */
 const DELKY = [19, 24, 29];
+const VYPNUTO = true;
 
 export function Mlhovina({
   varianta = 0,
@@ -87,7 +88,11 @@ export function Mlhovina({
   varianta?: number;
   className?: string;
 }) {
-  const zaklad = `mlhovina-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const id0 = useId();
+  // Od 14. 12. 2026 je pozadí celé stránky Stuhy (PozadiStuhy), mlhoviny
+  // by se s ním praly. Návrat k mlhovinám: VYPNUTO = false a PozadiStuhy ze Site.tsx.
+  if (VYPNUTO) return null;
+  const zaklad = `mlhovina-${id0.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const mraky = VARIANTY[((varianta % VARIANTY.length) + VARIANTY.length) % VARIANTY.length];
   return (
     <div aria-hidden className={`pointer-events-none absolute -z-10 ${className}`}>

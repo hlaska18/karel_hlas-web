@@ -1926,3 +1926,15 @@
   visibility: hidden;
   transition: visibility 0s linear 0.3s;
 }
+
+/* Pozadí stránky (PozadiStuhy, Stuhy): rozmazané; o kus větší než okno,
+   aby rozmazání nevtáhlo do okrajů barvu zpoza plátna. */
+.pozadi-stuhy {
+  inset: -48px;
+  filter: blur(28px);
+}
+/* Pozadí stránky (PozadiStuhy, Stuhy). V tmavém motivu ztlumené – plná
+   stuha je tak jasná, že přes ni nejde číst text, který po ní při posouvání jede. */
+.dark .pozadi-stuhy {
+  opacity: 0.85;
+}

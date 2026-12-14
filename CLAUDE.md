@@ -236,6 +236,17 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   zkratky Windows jsou v závorce u úlohy a v bublině Startu (Karel 29. 9.).
 - Na iPhonu ověřeno 30. 9.: simulátory ukazují „jen na počítači“.
 
+### Pozadí: zelené stuhy (14. 12. 2026)
+- Karel chtěl pozadí jako komponenta Ribbon Glow z Originkitu. Její kód ale do webu dát nejde: FAQ Originkitu
+  (originkit.dev/pricing) dovoluje použití ve vlastních projektech, ne další šíření – a repozitář je veřejný.
+  Karel: „předělej a přejmenuj“ → **vlastní kód od nuly**, `src/components/Stuhy.tsx` (WebGL 1, šest stuh ze
+  sinusovek s Gaussovou září, kurzor je odtlačí). Kód Originkitu do repa nevracet ani „upravený“.
+- Nastavení v obalu `PozadiStuhy.tsx` (v `Site.tsx`): barvy `#0c8a83`/`#14b28b`, pozadí = `--bg` (světlé = barva
+  na papíře, tmavé = světlo), `fixed` přes celé okno, rozmazání 28 px a ve tmavém motivu průhlednost 0,85
+  (globals.css, `.pozadi-stuhy`), v klidu myši (1,5 s) rychlost plynule 50 → 15, „omezit pohyb“ = jeden snímek.
+  Kreslí v poloviční velikosti a nejvýš ~30 snímků/s. Mlhoviny jsou vypnuté (`VYPNUTO` v Mlhovina.tsx).
+  Na školních PC neověřeno. Bez WebGL zůstane barva pozadí.
+
 ### Grafika a multimédia podle D. Tyla (1. 10. 2026)
 - Podnět Dominika Tyla (učitel grafiky) prošel dvěma radami a Codexem.
   Hodiny 7 a 8 (1L/6) stojí na smyčce pro koho → udělej → test pěti sekund

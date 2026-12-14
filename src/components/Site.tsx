@@ -1,3 +1,4 @@
+import { PozadiStuhy } from "@/components/PozadiStuhy";
 import { LanguageProvider } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -37,6 +38,7 @@ export function Site({
 
   return (
     <LanguageProvider lang={lang} tr={t[lang]}>
+      <PozadiStuhy />
       <Header />
       <main id="main">
         {/* Počty úloh se berou ze skutečných seznamů úloh tady na serveru,
