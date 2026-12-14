@@ -685,6 +685,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Přímka osy (`CasovaOsa.tsx`) končí v posledním bodu, ne pod textem poslední položky – hotové
   studium vypadalo, že pokračuje (Karel). Konec se měří v JS (ResizeObserver), bez JS vede přes celý panel.
 
+- **Fotka v O mně je dvoubarevná socha z částic** (Karel 14. 12. 2026, inspirace „Cymatic Particle Hero“ z 21st.dev –
+  ta je jen obal placené služby Slider Revolution, proto vlastní kód `FotkaCastice.tsx`). Každý 3. pixel fotky je bod
+  (~90 000, WebGL), barva podle jasu mezi tmavou a světlou zelenou (`BARVY`, světlý i tmavý motiv), světlá místa mírně
+  vystupují. Při prvním zobrazení se složí z rozptýlených částic, pak se pomalu natáčí a vlní, kurzor částice
+  rozfoukne. Kreslí se jen na obrazovce. „Omezit pohyb“ nebo bez WebGL = původní barevná fotka. Motýl P3tule zůstal
+  obrázkem (Karel: „peťuli ne“).
 ### Graphify (11. 11. 2026)
 - Karel připojil konektor Graphify (graf kódu z GitHubu, tarif Free, workspace „Karel's workspace“, repozitář
   `hlaska18/karel_hlas-web`). Graf odpovídá poslednímu **pushnutému** commitu a po pushi se přeindexuje sám;
