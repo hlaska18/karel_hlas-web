@@ -696,7 +696,12 @@ export function BankBrowser({
     <div>
       {/* Vyhledávání */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-600" />
+        {/* Průhledné pole: prohlížeč dává polím vlastní plnou barvu (v tmavém
+            motivu tmavě šedou), `bg-transparent` ji vypne a zůstane sklo
+            `glass-soft` (Karel 14. 12. 2026). */}
+        {/* Lupa nad polem: sklo (backdrop-filter) dělá z pole vlastní vrstvu,
+            která by ji jinak překryla. */}
+        <Search className="pointer-events-none absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-zinc-600 dark:text-zinc-400" />
         <input
           type="search"
           value={q}
@@ -707,7 +712,7 @@ export function BankBrowser({
           onFocus={nactiPolozky}
           aria-label={s.searchPlaceholder}
           placeholder={s.searchPlaceholder}
-          className="glass-soft w-full rounded-karta py-3.5 pl-12 pr-4 text-base text-zinc-800 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-500/50 dark:text-zinc-100"
+          className="glass-soft w-full rounded-karta bg-transparent backdrop-blur-md backdrop-saturate-150 py-3.5 pl-12 pr-4 text-base text-zinc-800 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-500/50 dark:text-zinc-100 dark:placeholder:text-zinc-400"
         />
       </div>
 
