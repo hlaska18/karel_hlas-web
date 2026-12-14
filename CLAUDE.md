@@ -993,6 +993,18 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   šablonu“ = vlastní kopii, Karlův návrh se nemění. Ve všech třech složkách prezentací (G 1–8, IaB 1–10, Canva
   kurz 1–6). Soubor .pptx zůstává. Nový návrh: odkaz na šablonu vytvořit stejně a doplnit do `_canva.json`.
 
+### Telefon a tablet, sklo v Chromu (14. 12. 2026)
+- Prošlo na 375, 768 a 1024 px (Playwright s Chromem, dotyk): nic nepřetéká, bez chyb v konzoli.
+- **Dotykový tablet od 1024 px** (`@media (hover:none)`): menu jako na telefonu (seznam s názvy, ne ikony
+  s popiskem po najetí) a karty simulátorů a článků s mezerami, ne přes sebe (najetí myší tam není).
+  Počítač s myší beze změny.
+- **Sklo se v Chromu, Edgi a Firefoxu nerozmazávalo** (i na ostrém webu): při pořadí `backdrop-filter`
+  a pak `-webkit-backdrop-filter` nechá sestavení (Lightning CSS) jen verzi s -webkit-, kterou Chrome
+  nezná. U `.glass`, `.glass-soft`, `.glass-accent`, `.glass-bar` je teď -webkit- první. Mobilní menu
+  tím přestalo být průhledné až k nečitelnosti. **Stejná chyba zůstává ve `.win-sklo` (hlavní panel
+  a Start Windows) a `.mac-sklo`** – simulátory bez Karlova pokynu neměnit.
+- Štítek „Nová sekce“ u 04 vypadá stejně jako u 02 a AI Hubu (za nadpisem).
+
 ### Animace natvrdo (14. 12. 2026)
 - Karel: animace se mají spustit pokaždé na všech počítačích. Windows s vypnutými „efekty animací“
   (ve škole skoro vždy, kvůli výkonu) hlásí `prefers-reduced-motion: reduce` a web pak stál: pozadí se

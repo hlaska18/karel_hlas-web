@@ -79,10 +79,12 @@ export function Header() {
         </a>
 
         <div className="flex items-center gap-2">
-          {/* Na počítači jedno tlačítko Menu s rozbalovací nabídkou všech sekcí
+          {/* Na dotykovém tabletu (bez myši, `hover:none`) se názvy po najetí
+              neukážou, proto tam i od 1024 px menu jako na telefonu – seznam s názvy.
+              Na počítači jedno tlačítko Menu s rozbalovací nabídkou všech sekcí
               (Karel 1. 12. 2026 vybral ze šesti variant; šest pilulek se s plnými
               názvy nevešlo a s krátkými měly různou šířku). */}
-          <div ref={nabidkaRef} className="relative hidden lg:block">
+          <div ref={nabidkaRef} className="relative hidden lg:block [@media(hover:none)]:!hidden">
             <button
               ref={nabidkaTlacitko}
               type="button"
@@ -125,7 +127,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
             aria-expanded={open}
-            className={`${ICON_BUTTON} lg:hidden`}
+            className={`${ICON_BUTTON} lg:hidden [@media(hover:none)]:!inline-flex`}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -134,7 +136,7 @@ export function Header() {
 
       {/* Mobile menu – plovoucí prosklená karta (stejné „liquid glass" jako dlaždice) */}
       {open && (
-        <div className="container-page pointer-events-none absolute inset-x-0 top-full lg:hidden">
+        <div className="container-page pointer-events-none absolute inset-x-0 top-full lg:hidden [@media(hover:none)]:!block">
           <div className="glass pointer-events-auto mt-2 flex flex-col gap-0.5 rounded-karta p-2">
             {links.map((l) => (
               <a

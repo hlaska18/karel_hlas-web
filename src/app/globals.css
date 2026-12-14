@@ -112,6 +112,9 @@
   }
 
   /* ───── Liquid glass (se smaragdovým nádechem) ───── */
+  /* Pořadí `-webkit-backdrop-filter` PŘED `backdrop-filter` je nutné:
+     při opačném pořadí sestavení (Lightning CSS) nechá jen verzi s -webkit-
+     a Chrome, Edge i Firefox sklo nerozmažou (zjištěno 14. 12. 2026). */
   .glass {
     /* Mátový tón posílen: dřív měla první zarážka 0,4 % sytosti, takže
        skoro celá karta byla bílá plocha a nádech byl vidět jen v rohu.
@@ -126,8 +129,8 @@
       rgba(255, 255, 255, 0.7),
       rgba(214, 244, 233, 0.66)
     );
-    backdrop-filter: blur(18px) saturate(180%);
     -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
     border: 1px solid rgba(2, 44, 34, 0.09);
     box-shadow:
       0 12px 32px -14px rgba(2, 44, 34, 0.18),
@@ -143,8 +146,8 @@
       rgba(255, 255, 255, 0.55),
       rgba(226, 246, 238, 0.42)
     );
-    backdrop-filter: blur(12px) saturate(160%);
     -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
     border: 1px solid rgba(2, 44, 34, 0.07);
   }
 
@@ -154,8 +157,8 @@
       rgba(20, 178, 139, 0.24),
       rgba(20, 178, 139, 0.08)
     );
-    backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(20, 178, 139, 0.45);
     box-shadow:
       0 16px 40px -16px rgba(11, 146, 115, 0.45),
@@ -169,8 +172,8 @@
       rgba(255, 255, 255, 0.72),
       rgba(236, 253, 245, 0.5)
     );
-    backdrop-filter: blur(18px) saturate(190%);
     -webkit-backdrop-filter: blur(18px) saturate(190%);
+    backdrop-filter: blur(18px) saturate(190%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.55);
     box-shadow:
       0 10px 30px -16px rgba(2, 44, 34, 0.18),

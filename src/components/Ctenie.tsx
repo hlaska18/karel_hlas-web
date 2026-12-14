@@ -74,7 +74,7 @@ export function Ctenie() {
 
       {/* Jako u simulátorů: v klidu karty přes sebe, po najetí do sekce (i fokusu
           klávesnicí) se rozestoupí s mezerami (Karel 14. 12. 2026). */}
-      <ul className="-space-y-4 group-focus-within:space-y-4 group-hover:space-y-4">
+      <ul className="-space-y-4 group-focus-within:space-y-4 group-hover:space-y-4 [@media(hover:none)]:space-y-3">
         {clanky.map((c, i) => {
           // Zdroj · co po kliknutí čeká. Jazyk sem nepatří: řádek se ořezává,
           // takže by u delších poznámek zmizel právě on.

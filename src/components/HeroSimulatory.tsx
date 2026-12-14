@@ -122,8 +122,9 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
       </p>
 
       {/* V klidu se karty překrývají jako balíček; po najetí do sekce (i fokusu
-          klávesnicí) se rozestoupí s mezerami (Karel 14. 12. 2026). */}
-      <ul className="-space-y-4 group-focus-within:space-y-4 group-hover:space-y-4">
+          klávesnicí) se rozestoupí s mezerami (Karel 14. 12. 2026). Na dotykovém
+          tabletu myš není, tam jsou rovnou s mezerami (`hover:none`). */}
+      <ul className="-space-y-4 group-focus-within:space-y-4 group-hover:space-y-4 [@media(hover:none)]:space-y-3">
         {karty.map((s, i) => {
           const poznamka = s.poznamka.replace("{tasks}", s.pocet);
           return (

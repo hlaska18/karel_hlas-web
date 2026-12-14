@@ -712,7 +712,7 @@ export function BankBrowser({
           onFocus={nactiPolozky}
           aria-label={s.searchPlaceholder}
           placeholder={s.searchPlaceholder}
-          className="glass-soft w-full rounded-karta bg-transparent backdrop-blur-md backdrop-saturate-150 py-3.5 pl-12 pr-4 text-base text-zinc-800 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-500/50 dark:text-zinc-100 dark:placeholder:text-zinc-400"
+          className="glass-soft w-full rounded-karta bg-transparent py-3.5 pl-12 pr-4 text-base text-zinc-800 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-500/50 dark:text-zinc-100 dark:placeholder:text-zinc-400"
         />
       </div>
 
