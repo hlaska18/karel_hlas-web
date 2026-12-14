@@ -72,14 +72,16 @@ export function Ctenie() {
         {tr.hero.reading}
       </p>
 
-      <ul className="space-y-2">
+      {/* Jako u simulátorů: v klidu karty přes sebe, po najetí do sekce (i fokusu
+          klávesnicí) se rozestoupí s mezerami (Karel 14. 12. 2026). */}
+      <ul className="-space-y-4 group-focus-within:space-y-4 group-hover:space-y-4">
         {clanky.map((c, i) => {
           // Zdroj · co po kliknutí čeká. Jazyk sem nepatří: řádek se ořezává,
           // takže by u delších poznámek zmizel právě on.
           const podtitulek = [c.source, c.pozor?.[lang]].filter(Boolean).join(" · ");
 
           return (
-            <li key={c.url}>
+            <li key={c.url} className="relative transition-[margin] duration-300 ease-out hover:z-10 focus-within:z-10 motion-reduce:transition-none">
               <a
                 href={c.url}
                 target="_blank"
