@@ -96,17 +96,21 @@ export function Header() {
             {nabidka && (
               <div
                 id="hlavni-nabidka"
-                className="glass absolute right-0 top-full mt-2 flex w-64 flex-col gap-0.5 rounded-karta !bg-white/95 p-2 dark:!bg-zinc-900/95"
+                className="glass absolute left-1/2 top-full mt-2 flex w-60 -translate-x-1/2 flex-col items-center gap-1.5 rounded-karta !bg-white/95 p-2.5 dark:!bg-zinc-900/95"
               >
+                {/* Jen ikony; po najetí (i fokusu klávesnicí) se rozbalí název a barvy
+                    se otočí (Karel 14. 12. 2026). Název je v DOM pořád, čtečka ho přečte. */}
                 {links.map((l) => (
                   <a
                     key={l.href}
                     href={l.href}
                     onClick={() => setNabidka(false)}
-                    className="flex items-center gap-3 rounded-ovladac px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-accent-500/10 hover:text-accent-700 dark:text-zinc-100 dark:hover:bg-white/10 dark:hover:text-accent-300"
+                    className="group/polozka inline-flex h-11 items-center justify-center rounded-full px-3 text-sm font-semibold text-accent-600 transition-colors duration-200 hover:bg-accent-700 hover:text-white focus-visible:bg-accent-700 focus-visible:text-white dark:text-accent-400 dark:hover:bg-accent-400 dark:hover:text-zinc-950 dark:focus-visible:bg-accent-400 dark:focus-visible:text-zinc-950"
                   >
-                    <span className="text-accent-600 dark:text-accent-400">{l.icon}</span>
-                    {l.label}
+                    <span className="shrink-0">{l.icon}</span>
+                    <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-out group-hover/polozka:ml-2.5 group-hover/polozka:max-w-[12rem] group-hover/polozka:opacity-100 group-focus-visible/polozka:ml-2.5 group-focus-visible/polozka:max-w-[12rem] group-focus-visible/polozka:opacity-100 motion-reduce:transition-none">
+                      {l.label}
+                    </span>
                   </a>
                 ))}
               </div>
