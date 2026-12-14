@@ -245,6 +245,11 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Přechod se kreslí jen v rámečku prvku; při řádkování 1,05 by z něj
+     vyčnívaly dotažnice (y, j, p) a byly by useknuté (Karel 14. 12. 2026).
+     Rámeček se dole prodlouží a záporný okraj vrátí rozvržení, jak bylo. */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
 }
 .dark .nadpis-prechod {
   background-image: linear-gradient(120deg, #6fe3c2, #35cba4 55%, #5fd0e0);
