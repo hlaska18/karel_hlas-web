@@ -50,7 +50,7 @@ export function Header() {
     { href: "#banka", label: tr.nav.bank, icon: <Library className={ik} /> },
     { href: "#jinam", label: tr.cross.kicker, icon: <Layers className={ik} /> },
     { href: "#ai-hub", label: tr.aihub.kicker, icon: <Sparkles className={ik} /> },
-    { href: "#poradenstvi", label: tr.poradenstvi.kicker, icon: <Compass className={ik} /> },
+    { href: "#poradenstvi", label: tr.nav.spp, icon: <Compass className={ik} /> },
     { href: "#about", label: tr.nav.about, icon: <User className={ik} /> },
     { href: "#contact", label: tr.nav.contact, icon: <Mail className={ik} /> },
   ];

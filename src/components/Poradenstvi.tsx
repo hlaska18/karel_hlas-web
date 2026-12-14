@@ -46,7 +46,20 @@ export function Poradenstvi() {
   return (
     <section id="poradenstvi" className="sekce">
       <div className="container-page">
-        <SectionHeader no="04" kicker={p.kicker} heading={p.heading} intro={sazba(p.intro, lang)} />
+        {/* Štítek „Nová sekce“ (Karel 14. 12. 2026) – až nebude nová, smazat. */}
+        <SectionHeader
+          no="04"
+          kicker={
+            <>
+              {p.kicker}
+              <span className="ml-2.5 inline-block rounded-full bg-accent-500/15 px-2 py-0.5 align-middle text-[0.65rem] font-bold tracking-wide text-accent-700 dark:bg-accent-400/15 dark:text-accent-300">
+                {lang === "en" ? "New section" : "Nová sekce"}
+              </span>
+            </>
+          }
+          heading={p.heading}
+          intro={sazba(p.intro, lang)}
+        />
 
         <div className="mt-10 space-y-10">
           {p.items.map((kat) => (

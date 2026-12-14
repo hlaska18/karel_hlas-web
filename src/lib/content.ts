@@ -1115,6 +1115,8 @@ type Dict = {
     lessons: string;
     contact: string;
     bank: string;
+    /** Sekce Poradenství v menu (Karel 14. 12. 2026: „ŠPP“ = školní poradenské pracoviště). */
+    spp: string;
     /** Logo v hlavičce: čím web JE (nahoře) a kdo za ním stojí (pod tím). */
     brand: string;
     brandSub: string;
@@ -1447,6 +1449,7 @@ export const t: Record<Lang, Dict> = {
       lessons: "Výuka",
       contact: "Kontakt",
       bank: "Materiály do informatiky",
+      spp: "ŠPP",
       brand: "Materiály do výuky",
       brandSub: "Karel Hlas · SPŠ Tábor",
     },
@@ -2326,6 +2329,7 @@ export const t: Record<Lang, Dict> = {
       lessons: "Lessons",
       contact: "Contact",
       bank: "Materials for CS",
+      spp: "Counselling",
       brand: "Teaching materials",
       brandSub: "Karel Hlas · SPŠ Tábor",
     },
