@@ -1002,7 +1002,7 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   a pak `-webkit-backdrop-filter` nechá sestavení (Lightning CSS) jen verzi s -webkit-, kterou Chrome
   nezná. U `.glass`, `.glass-soft`, `.glass-accent`, `.glass-bar` je teď -webkit- první. Mobilní menu
   tím přestalo být průhledné až k nečitelnosti. **Stejná chyba zůstává ve `.win-sklo` (hlavní panel
-  a Start Windows) a `.mac-sklo`** – simulátory bez Karlova pokynu neměnit.
+  a Start Windows) a `.mac-sklo`** – Karel 15. 12. 2026: v simulátorech neopravovat, znovu nenabízet.
 - Štítek „Nová sekce“ u 04 vypadá stejně jako u 02 a AI Hubu (za nadpisem).
 
 ### Animace natvrdo (14. 12. 2026)
