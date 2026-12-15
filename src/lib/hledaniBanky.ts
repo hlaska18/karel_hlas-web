@@ -131,7 +131,7 @@ export type Navrh = {
 };
 
 const OBECNE_NAZVY =
-  /^(zadani|reseni|pracovni soubor|podklad|podklad k tisku|zacni (zde|tady)|media|obrazky|zvuk a video|metodika|start here|assignments?|solutions?|working file|handout|images|audio and video|teaching notes|exercises)\b/;
+  /^(zadani|reseni|pracovni soubor|podklad|podklad k tisku|zacni (zde|tady)|media|obrazky|zvuk a video|metodika|start here|assignments?|solutions?|working file|handout|images|audio and video|teaching notes|exercises|the exercise)\b/;
 const OBECNE_SLOZKY =
   /^(ulohy|podklady k aktivitam|prezentace k hodinam|pracovni listy|online nastroje|sbirka ulohy?|pro zaky|pro ucitele|_ucitel|tasks|exercises|exercise collection|activity materials|lesson presentations|worksheets|online tools|for students|for teachers|\d{4}-\d{2})$/;
 
