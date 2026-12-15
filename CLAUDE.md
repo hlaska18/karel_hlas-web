@@ -993,6 +993,14 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   šablonu“ = vlastní kopii, Karlův návrh se nemění. Ve všech třech složkách prezentací (G 1–8, IaB 1–10, Canva
   kurz 1–6). Soubor .pptx zůstává. Nový návrh: odkaz na šablonu vytvořit stejně a doplnit do `_canva.json`.
 
+### Hledání v bance po slovech (15. 12. 2026)
+- Karel: „doladit vyhledávač“ (pole hledání v bance). Dřív se hledal celý dotaz jako jeden kus textu:
+  „excel graf“, „kontingenční tabulka“, „word styly“ i „heslo“ našly 0, „ai“ našlo „medaile“, „síť“ našla
+  „sešit“. Teď `src/lib/hledaniBanky.ts` (testy vedle): každé slovo zvlášť (musí sedět všechna), krátké od
+  začátku slova, od pěti písmen i uvnitř, poslední samohláska se u slov od 4 písmen ignoruje (síť/sítě,
+  tabulka/tabulky), jednopísmenná slova se přeskočí, shoda v názvu jde dopředu. Vzhled pole beze změny.
+  Pruhy NETLABu a stavebnice mají vlastní hledání (`pruhyProHledani`), to se neměnilo.
+
 ### Telefon a tablet, sklo v Chromu (14. 12. 2026)
 - Prošlo na 375, 768 a 1024 px (Playwright s Chromem, dotyk): nic nepřetéká, bez chyb v konzoli.
 - **Dotykový tablet od 1024 px** (`@media (hover:none)`): menu jako na telefonu (seznam s názvy, ne ikony

@@ -58,6 +58,7 @@ import {
 } from "@/lib/lekceBanky";
 import { PreviewModal } from "@/components/bank/Nahled";
 import { omezitPohyb } from "@/lib/pohyb";
+import { vyhledej } from "@/lib/hledaniBanky";
 
 /** Rozhraní UI textů banky (CZ/EN). */
 const STR: Record<
@@ -552,23 +553,29 @@ export function BankBrowser({
   const results = useMemo(() => {
     let base = items ?? [];
     if (needle) {
-      base = base.filter((it) =>
-        stripDia(
-          [
-            it.label.cs,
-            it.label.en,
-            it.topicLabel.cs,
-            it.topicLabel.en,
-            it.group?.cs ?? "",
-            it.group?.en ?? "",
-            it.tool,
-            toolLabel(it.tool, lang),
-            it.coursesLabel.cs,
-            it.coursesLabel.en,
-            it.ext,
-          ].join(" "),
-        ).includes(needle),
-      );
+      // Po slovech, s tolerancí koncovek a s řazením (src/lib/hledaniBanky.ts).
+      base = vyhledej(base, needle, (it) => {
+        const nazev = stripDia(`${it.label.cs} ${it.label.en}`);
+        return {
+          nazev,
+          text:
+            nazev +
+            " " +
+            stripDia(
+              [
+                it.topicLabel.cs,
+                it.topicLabel.en,
+                it.group?.cs ?? "",
+                it.group?.en ?? "",
+                it.tool,
+                toolLabel(it.tool, lang),
+                it.coursesLabel.cs,
+                it.coursesLabel.en,
+                it.ext,
+              ].join(" "),
+            ),
+        };
+      });
     } else if (tool) {
       base = base.filter((it) => it.tool === tool);
     }
