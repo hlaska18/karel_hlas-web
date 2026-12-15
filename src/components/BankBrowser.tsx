@@ -819,7 +819,8 @@ export function BankBrowser({
       )}
 
       {/* ── Seznam materiálů (hledání nebo vybraná dlaždice) ── */}
-      {seznamNaMiste && obsah}
+      {/* Výsledky hledání mají průhledné řádky jako rozbalené téma (globals.css). */}
+      {seznamNaMiste && <div className="obsah-pruhledny">{obsah}</div>}
 
       {preview && (
         <PreviewModal

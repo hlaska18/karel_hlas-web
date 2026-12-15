@@ -90,7 +90,7 @@ export function RozbalenyRadek({
         }`}
       >
         <div className={dojelo ? "" : "overflow-hidden"}>
-          <div ref={kartaRef} className="povrch relative rounded-karta border-2 border-accent-500/60 p-4 sm:p-6 dark:border-accent-500/60">
+          <div ref={kartaRef} className="povrch panel-sklo obsah-pruhledny relative rounded-karta border-2 border-accent-500/60 p-4 sm:p-6 dark:border-accent-500/60">
             <button
               type="button"
               onClick={onZavrit}

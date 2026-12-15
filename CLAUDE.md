@@ -1013,7 +1013,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   jinak „gimp“ našel celou grafiku (63 navíc). Krátké začátky nic nespouští („graf“ ≠ grafika). Návod je v hlavičce souboru.
 - **Nástroje v nabídce:** DBLAB, NETLAB a Síťová stavebnice (pruhy `TOOL_INTERACTIVE`, pole `nazev`) jsou od tří písmen
   nahoře v nabídce a výběr je rovnou otevře – pruh pod polem nabídka zakryla (Karel na školním PC 15. 12.: „datab“ DBLAB
-  neukázal). Ve škole jsou jen Chrome a Edge, Firefox Karel k dispozici nemá. Panel rozbaleného tématu je neprůhledný schválně.
+  neukázal). Ve škole jsou jen Chrome a Edge, Firefox Karel k dispozici nemá.
+- **Rozbalené téma už není bílé** (Karel na školním PC: „pořád je to bílé… i materiály by měly být trošku průhledné“,
+  vybral variantu C ze tří): panel `.panel-sklo` je tónované sklo jako dlaždice, řádky uvnitř `.obsah-pruhledny` jsou
+  poloprůhledná bílá bez vlastního rozostření (v tmavém motivu tmavá, bílá byla nečitelná). Platí pro témata v bance,
+  předměty v „Nejen do informatiky“ i výsledky hledání. Nabídka našeptávače zůstává neprůhledná. Na školním PC ověřit,
+  jestli se dlouhé seznamy (Word, Excel) nesekají.
 
 ### Telefon a tablet, sklo v Chromu (14. 12. 2026)
 - Prošlo na 375, 768 a 1024 px (Playwright s Chromem, dotyk): nic nepřetéká, bez chyb v konzoli.
