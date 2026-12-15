@@ -14,7 +14,12 @@
  * Všechno bez diakritiky a velkých písmen (text i dotaz už takhle chodí).
  */
 
+import { SOUVISEJICI_POJMY } from "./souvisejiciPojmy";
+
 const SAMOHLASKA = /[aeiouy]$/;
+
+const bezDiakritiky = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 /** Slova dotazu ve tvaru, ve kterém se hledají. Dotaz už je bez diakritiky. */
 export function slovaDotazu(needle: string): string[] {
@@ -30,16 +35,63 @@ function sedi(slovo: string, slovaTextu: string[]): boolean {
   );
 }
 
+/* ───────────── Související pojmy (src/lib/souvisejiciPojmy.ts) ───────────── */
+
+/** Řádky slovníku jako slova ve tvaru dotazu: řádek → pojmy → slova pojmu. */
+const OBLASTI: string[][][] = SOUVISEJICI_POJMY.map((radek) =>
+  radek.map((pojem) => slovaDotazu(bezDiakritiky(pojem))).filter((p) => p.length > 0),
+);
+
+/**
+ * Spouští slovo dotazu daný pojem? Stejné slovo, rozepsaný začátek delšího
+ * slova („datab“ → databaz) nebo delší tvar slova pojmu („databazi“, „excelu“).
+ * Krátké začátky (graf, prav) nespouští nic – „graf“ není grafika.
+ */
+function spousti(w: string, slovoPojmu: string): boolean {
+  return (
+    w === slovoPojmu ||
+    (w.length >= 5 && slovoPojmu.startsWith(w)) ||
+    (slovoPojmu.length >= 5 && w.startsWith(slovoPojmu))
+  );
+}
+
+/** Pojmy souvisejí se slovem dotazu (každý pojem = slova, která musí sedět všechna). */
+export function souvisejici(w: string): string[][] {
+  const vysledek: string[][] = [];
+  for (const oblast of OBLASTI) {
+    if (oblast.some((pojem) => pojem.some((sp) => spousti(w, sp)))) vysledek.push(...oblast);
+  }
+  return vysledek;
+}
+
+/** Slovo je začátkem některého slova textu („word“ nenajde „password“). */
+export const zacatekSlova = (w: string, slova: string[]) => slova.some((t) => t.startsWith(w));
+
+/** Sedí slovo přímo (2), přes související pojem (1), nebo vůbec (0)? */
+export function shodaSlova(w: string, slovaTextu: string[], porovnej = sedi): 0 | 1 | 2 {
+  if (porovnej(w, slovaTextu)) return 2;
+  return souvisejici(w).some((pojem) => pojem.every((x) => porovnej(x, slovaTextu))) ? 1 : 0;
+}
+
 /**
  * Kolik bodů má položka pro dotaz (0 = nevyhovuje). `nazev` a `text` jsou
- * bez diakritiky a malými písmeny; `text` obsahuje i název.
+ * bez diakritiky a malými písmeny; `text` obsahuje i název. Každé slovo musí
+ * sedět přímo, nebo přes související pojem; přímá shoda a shoda v názvu
+ * dávají víc bodů, takže „databáze“ ukáže nejdřív materiály o databázích
+ * a pod nimi SQL.
  */
 export function skoreShody(slova: string[], nazev: string, text: string): number {
   if (!slova.length) return 0;
   const slovaTextu = text.split(/[^a-z0-9]+/);
-  if (!slova.every((w) => sedi(w, slovaTextu))) return 0;
   const slovaNazvu = nazev.split(/[^a-z0-9]+/);
-  return 1 + slova.filter((w) => sedi(w, slovaNazvu)).length;
+  let body = 1;
+  for (const w of slova) {
+    const vText = shodaSlova(w, slovaTextu);
+    if (!vText) return 0;
+    body += vText === 2 ? 4 : 0;
+    body += shodaSlova(w, slovaNazvu);
+  }
+  return body;
 }
 
 /** Vyfiltruje a seřadí položky (stabilně: při stejném skóre původní pořadí). */
@@ -83,9 +135,6 @@ const OBECNE_NAZVY =
 const OBECNE_SLOZKY =
   /^(ulohy|podklady k aktivitam|prezentace k hodinam|pracovni listy|online nastroje|sbirka ulohy?|pro zaky|pro ucitele|_ucitel|tasks|exercises|exercise collection|activity materials|lesson presentations|worksheets|online tools|for students|for teachers|\d{4}-\d{2})$/;
 
-const bezDiakritiky = (s: string) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-
 /** Číselná předpona složky („27 – Kontingenční tabulky“ → „Kontingenční tabulky“). */
 const bezCisla = (s: string) => s.replace(/^\s*\d+\s*[.–-]\s*/, "").trim();
 
@@ -107,8 +156,13 @@ export function sediNavrh(dotaz: string, text: string, kde = ""): number {
   const kusy = d.split(/[^a-z0-9]+/);
   const rozepsane = kusy.pop() ?? "";
   const hotova = slovaDotazu(kusy.join(" "));
-  if (!hotova.every((w) => sedi(w, slovaTextu))) return 0;
-  if (rozepsane && !slovaNavrhu.some((w) => w.startsWith(rozepsane))) return 0;
+  const hotovaShoda = hotova.map((w) => shodaSlova(w, slovaTextu));
+  if (hotovaShoda.includes(0)) return 0;
+  // Rozepsané slovo přímo jako začátek slova návrhu, nebo přes související
+  // pojem („datab“ nabídne i Kurz SQL). Související jdou v nabídce níž.
+  const rozepsaneShoda = rozepsane ? shodaSlova(rozepsane, slovaNavrhu, zacatekSlova) : 2;
+  if (!rozepsaneShoda) return 0;
+  if (rozepsaneShoda === 1 || hotovaShoda.includes(1)) return 1;
   // Přednost má návrh, který dotazem začíná, a pak shoda i s diakritikou
   // („sí“ → nejdřív Síť…, až potom Šifrování).
   const sDiakritikou = dotaz.trim().toLocaleLowerCase("cs");
@@ -116,7 +170,7 @@ export function sediNavrh(dotaz: string, text: string, kde = ""): number {
     .toLocaleLowerCase("cs")
     .split(/[^\p{L}\p{N}]+/u)
     .some((w) => w.startsWith(sDiakritikou.split(/[^\p{L}\p{N}]+/u).pop() ?? ""));
-  return 1 + (presne ? 4 : 0) + (t.startsWith(d.trim()) ? 2 : 0);
+  return 2 + (presne ? 4 : 0) + (t.startsWith(d.trim()) ? 2 : 0);
 }
 
 type PolozkaProNavrhy = {

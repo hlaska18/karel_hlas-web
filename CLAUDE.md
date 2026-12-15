@@ -1006,6 +1006,11 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   Obecné názvy (Zadání, Řešení, Pracovní soubor…) a složky (Úlohy, Podklady k aktivitám…) se nenabízejí
   (`OBECNE_NAZVY`, `OBECNE_SLOZKY`). Dopsané slovo smí sedět i na téma („excel g“ → Grafy), rozepsané jen na návrh;
   přednost má shoda s diakritikou („sí“ → Síť…). Šipky, Enter, Esc (první zavře nabídku), klik myší.
+- **Související pojmy** (Karel: „hledá databáze → ať najde SQL, takhle u všeho“): slovník `src/lib/souvisejiciPojmy.ts`
+  (řádek = oblast: databáze ~ SQL ~ DBLAB, kyberbezpečnost ~ kybernetická bezpečnost, AI ~ umělá inteligence ~ ChatGPT,
+  Windows ~ operační systém…). Platí pro výsledky, našeptávač i pruhy (DBLAB, NETLAB). Přímé shody jsou vždy výš.
+  Do řádku jen jména oblasti, ne podtémata ani nástroje tvořící celé téma (GIMP, Canva, Minecraft) a ne přípony (HTML) –
+  jinak „gimp“ našel celou grafiku (63 navíc). Krátké začátky nic nespouští („graf“ ≠ grafika). Návod je v hlavičce souboru.
 
 ### Telefon a tablet, sklo v Chromu (14. 12. 2026)
 - Prošlo na 375, 768 a 1024 px (Playwright s Chromem, dotyk): nic nepřetéká, bez chyb v konzoli.

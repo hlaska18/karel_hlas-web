@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { navrhyProDotaz, sediNavrh, sestavNavrhy, skoreShody, slovaDotazu, vyhledej } from "./hledaniBanky";
+import { navrhyProDotaz, sediNavrh, sestavNavrhy, skoreShody, slovaDotazu, souvisejici, vyhledej } from "./hledaniBanky";
 
 const bez = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -47,7 +47,9 @@ describe("hledání v bance", () => {
     ];
     const v = vyhledej(polozky, "graf", (p) => p);
     expect(v[0].nazev).toBe("grafy v excelu");
-    expect(skoreShody(["graf"], "zadani", "zadani excel grafy")).toBe(1);
+    expect(skoreShody(["graf"], "zadani", "zadani excel grafy")).toBeLessThan(
+      skoreShody(["graf"], "grafy v excelu", "grafy v excelu excel"),
+    );
   });
 });
 
@@ -96,5 +98,42 @@ describe("našeptávač v angličtině", () => {
       "en",
     );
     expect(navrhy.filter((n) => n.druh !== "tema").map((n) => n.text)).toEqual(["Cybersecurity"]);
+  });
+});
+
+describe("související pojmy", () => {
+  it("databáze najde i SQL, přímá shoda je výš", () => {
+    expect(najdi("databáze", ["Kurz SQL v prohlížeči", "Vlastní databáze z Excelu", "Funkce XLOOKUP"])).toEqual([
+      "Vlastní databáze z Excelu",
+      "Kurz SQL v prohlížeči",
+    ]);
+    expect(najdi("databazi", ["Pracovní list – SQL"])).toEqual(["Pracovní list – SQL"]);
+    expect(najdi("datab", ["Pracovní list – SQL"])).toEqual(["Pracovní list – SQL"]);
+  });
+
+  it("kyberbezpečnost najde kybernetickou bezpečnost, AI umělou inteligenci", () => {
+    expect(najdi("kyberbezpečnost", ["Kybernetická bezpečnost – plán hodiny", "Bezpečnost práce"])).toEqual([
+      "Kybernetická bezpečnost – plán hodiny",
+    ]);
+    expect(najdi("umělá inteligence", ["AI ve výuce", "Inteligentní budovy"])).toEqual(["AI ve výuce"]);
+  });
+
+  it("krátké začátky nic nespouští (graf není grafika, síť není AI)", () => {
+    expect(souvisejici("graf")).toEqual([]);
+    expect(najdi("síť", ["Neuronová síť na hraní", "Canva – plakát"])).toEqual(["Neuronová síť na hraní"]);
+    expect(najdi("pravidla", ["Typografická pravidla", "Autorská práva a licence"])).toEqual(["Typografická pravidla"]);
+  });
+
+  it("našeptávač nabídne SQL na databázi, ale až za přímé shody", () => {
+    const navrhy = sestavNavrhy(
+      [
+        { label: { cs: "Kurz SQL v prohlížeči", en: "" }, tool: "Databáze" },
+        { label: { cs: "Vlastní databáze z Excelu", en: "" }, tool: "Databáze" },
+      ],
+      [],
+      (t) => t,
+      "cs",
+    );
+    expect(navrhyProDotaz(navrhy, "datab").map((n) => n.text)).toEqual(["Vlastní databáze z Excelu", "Kurz SQL v prohlížeči"]);
   });
 });

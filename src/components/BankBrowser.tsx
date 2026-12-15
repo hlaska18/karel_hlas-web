@@ -57,7 +57,7 @@ import {
 } from "@/lib/lekceBanky";
 import { PreviewModal } from "@/components/bank/Nahled";
 import { omezitPohyb } from "@/lib/pohyb";
-import { sestavNavrhy, vyhledej } from "@/lib/hledaniBanky";
+import { sestavNavrhy, shodaSlova, vyhledej, zacatekSlova } from "@/lib/hledaniBanky";
 import { PoleHledani } from "@/components/bank/PoleHledani";
 
 /** Rozhraní UI textů banky (CZ/EN). */
@@ -263,7 +263,8 @@ function pruhyProHledani(needle: string): Interaktivni[] {
   for (const n of Object.values(TOOL_INTERACTIVE).flat()) {
     const text = stripDia([n.popis.cs, n.popis.en, n.cta.cs, n.cta.en, n.hledej ?? ""].join(" "));
     const slovaPruhu = text.split(/[^a-z0-9]+/);
-    const sedi = slova.every((w) => slovaPruhu.some((t) => t.startsWith(w)));
+    // I přes související pojmy (src/lib/souvisejiciPojmy.ts): „databáze“ najde DBLAB.
+    const sedi = slova.every((w) => shodaSlova(w, slovaPruhu, zacatekSlova) > 0);
     if (sedi && !nalezene.some((x) => x.cesta === n.cesta)) nalezene.push(n);
   }
   return nalezene;
