@@ -57,7 +57,7 @@ import {
 } from "@/lib/lekceBanky";
 import { PreviewModal } from "@/components/bank/Nahled";
 import { omezitPohyb } from "@/lib/pohyb";
-import { sestavNavrhy, shodaSlova, vyhledej, zacatekSlova } from "@/lib/hledaniBanky";
+import { sestavNavrhy, shodaSlova, vyhledej, zacatekSlova, type Navrh } from "@/lib/hledaniBanky";
 import { PoleHledani } from "@/components/bank/PoleHledani";
 
 /** Rozhraní UI textů banky (CZ/EN). */
@@ -183,6 +183,8 @@ const TOOL_POZNAMKA: Record<string, Record<Lang, string>> = {
  */
 type Interaktivni = {
   cesta: string;
+  /** Krátký název do nabídky našeptávače (Karel 15. 12. 2026: pruh pod nabídkou nebyl vidět). */
+  nazev: Record<Lang, string>;
   popis: Record<Lang, string>;
   cta: Record<Lang, string>;
   /** Cizí web (celá adresa): otevře se v nové kartě a bez `?z=en`. */
@@ -200,6 +202,7 @@ const HLEDEJ_SIT =
 const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
   Databáze: {
     cesta: "/sql",
+    nazev: { cs: "DBLAB – kurz SQL", en: "DBLAB – SQL course" },
     popis: {
       cs: "DBLAB: interaktivní kurz SQL ve virtuálním programu DB Browser. Přímo v prohlížeči, nic se neinstaluje.",
       en: "DBLAB: an interactive SQL course inside a virtual DB Browser – right in your browser, nothing to install. The program and the lessons are in English; the practice data stay in Czech, with a glossary.",
@@ -217,6 +220,7 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
     // (Projekty). Popis podle stránky: 15 úloh, export do PDF k odevzdání v Teams.
     {
       cesta: "https://site.zdenekstasta.cz/",
+      nazev: { cs: "Síťová stavebnice", en: "Network building kit" },
       cizi: true,
       popis: {
         cs: "Postav síť: v Síťové stavebnici Zdeňka Šťasty propojíš počítače, switch a router kabely a sleduješ, kudy jdou pakety. 15 úloh se kontroluje samo, odevzdává se PDF (třeba do Teams).",
@@ -227,6 +231,7 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
     },
     {
       cesta: "/sitova-dilna",
+      nazev: { cs: "NETLAB – síťová dílna", en: "NETLAB – network workshop" },
       popis: {
         cs: "Oprav síť: v NETLABu, síťové dílně, zjistíš, proč doma nejde internet, zapojíš nový router a vyženeš cizí zařízení z Wi-Fi. Odevzdává se kód postupu, učitel ho vloží do Přehledu třídy. Přímo v prohlížeči, nic se neinstaluje.",
         en: "Fix a network: in NETLAB, a network workshop, you find out why the internet is down at home, plug in a new router and kick a stranger off the Wi-Fi. You hand in a progress code that the teacher pastes into the class overview. Right in your browser, nothing to install. The workshop is in Czech.",
@@ -237,6 +242,7 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
   ],
   "Internet a bezpečnost": {
     cesta: "/sitova-dilna",
+    nazev: { cs: "NETLAB – síťová dílna", en: "NETLAB – network workshop" },
     popis: {
       cs: "Zabezpeč domácí Wi-Fi v NETLABu: heslo, WPS, síť pro hosty a cizí zařízení. Odevzdává se kód postupu, učitel ho vloží do Přehledu třídy.",
       en: "Secure a home Wi-Fi in NETLAB: password, WPS, guest network and a stranger's device. You hand in a progress code that the teacher pastes into the class overview. The workshop is in Czech.",
@@ -546,6 +552,22 @@ export function BankBrowser({
   // Dlaždice a jejich počty se počítají na serveru (`spocitejDlazdice`).
   const tiles = dlazdice;
 
+  // Simulátory a laby z pruhů (DBLAB, NETLAB, stavebnice) jdou do nabídky
+  // nahoru: pruh stojí pod polem a nabídka ho zakryje (Karel 15. 12. 2026,
+  // „datab“ na školním PC). Od tří písmen, jinak by „d“ nabídlo hned všechno.
+  const nastrojeHledani = useMemo<Navrh[]>(() => {
+    const d = stripDia(q.trim());
+    if (d.length < 3) return [];
+    return pruhyProHledani(d).map((n) => ({
+      druh: "nastroj",
+      text: n.nazev[lang],
+      kde: "",
+      pocet: 0,
+      odkaz: n.cizi ? n.cesta : interaktivniOdkaz(n.cesta, lang),
+      cizi: n.cizi,
+    }));
+  }, [q, lang]);
+
   // Návrhy pro našeptávač: témata hned, úlohy, složky a materiály po načtení položek.
   const navrhyHledani = useMemo(
     () =>
@@ -727,6 +749,7 @@ export function BankBrowser({
         otevriTema={(name) => {
           if (tool !== name) otevriTema(name);
         }}
+        nastroje={nastrojeHledani}
         placeholder={s.searchPlaceholder}
         lang={lang}
       />

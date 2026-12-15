@@ -14,8 +14,8 @@ import type { Lang } from "@/lib/content";
 import { navrhyProDotaz, type Navrh } from "@/lib/hledaniBanky";
 
 const TEXTY = {
-  cs: { tema: "otevřít téma", navrhy: "Návrhy hledání" },
-  en: { tema: "open topic", navrhy: "Search suggestions" },
+  cs: { tema: "otevřít téma", nastroj: "otevřít", navrhy: "Návrhy hledání" },
+  en: { tema: "open topic", nastroj: "open", navrhy: "Search suggestions" },
 } as const;
 
 export function PoleHledani({
@@ -23,6 +23,7 @@ export function PoleHledani({
   setQ,
   nactiPolozky,
   navrhy,
+  nastroje = [],
   otevriTema,
   placeholder,
   lang,
@@ -32,6 +33,8 @@ export function PoleHledani({
   nactiPolozky: () => void;
   /** Všechny návrhy (`sestavNavrhy`), filtruje se tady podle rozepsaného textu. */
   navrhy: Navrh[];
+  /** Simulátory a laby odpovídající dotazu (už vyfiltrované) – jdou nahoru. */
+  nastroje?: Navrh[];
   otevriTema: (tool: string) => void;
   placeholder: string;
   lang: Lang;
@@ -41,15 +44,23 @@ export function PoleHledani({
   const [otevreno, setOtevreno] = useState(false);
   const [aktivni, setAktivni] = useState(-1);
 
-  const nabidka = useMemo(() => (q.trim() ? navrhyProDotaz(navrhy, q) : []), [navrhy, q]);
+  const nabidka = useMemo(
+    () => (q.trim() ? [...nastroje, ...navrhyProDotaz(navrhy, q, 8 - Math.min(nastroje.length, 3))] : []),
+    [navrhy, nastroje, q],
+  );
   // Když je v poli přesně jediný návrh, nabídka by jen opakovala napsané.
   const zbytecna =
-    nabidka.length === 1 && nabidka[0].druh !== "tema" && nabidka[0].text.toLowerCase() === q.trim().toLowerCase();
+    nabidka.length === 1 && nabidka[0].druh !== "tema" && nabidka[0].druh !== "nastroj" && nabidka[0].text.toLowerCase() === q.trim().toLowerCase();
   const ukaz = otevreno && nabidka.length > 0 && !zbytecna;
 
   const vyber = (n: Navrh) => {
     setOtevreno(false);
     setAktivni(-1);
+    if (n.druh === "nastroj" && n.odkaz) {
+      if (n.cizi) window.open(n.odkaz, "_blank", "noopener,noreferrer");
+      else window.location.assign(n.odkaz);
+      return;
+    }
     if (n.druh === "tema" && n.tool) {
       setQ("");
       otevriTema(n.tool);
@@ -138,7 +149,7 @@ export function PoleHledani({
                 <Zvyrazneni text={n.text} dotaz={q} />
               </span>
               <span className="shrink-0 text-xs text-zinc-500 dark:text-zinc-400">
-                {n.druh === "tema" ? t.tema : n.kde}
+                {n.druh === "tema" ? t.tema : n.druh === "nastroj" ? `${t.nastroj}${n.cizi ? " ↗" : ""}` : n.kde}
               </span>
             </li>
           ))}

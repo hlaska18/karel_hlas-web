@@ -1011,6 +1011,9 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   Windows ~ operační systém…). Platí pro výsledky, našeptávač i pruhy (DBLAB, NETLAB). Přímé shody jsou vždy výš.
   Do řádku jen jména oblasti, ne podtémata ani nástroje tvořící celé téma (GIMP, Canva, Minecraft) a ne přípony (HTML) –
   jinak „gimp“ našel celou grafiku (63 navíc). Krátké začátky nic nespouští („graf“ ≠ grafika). Návod je v hlavičce souboru.
+- **Nástroje v nabídce:** DBLAB, NETLAB a Síťová stavebnice (pruhy `TOOL_INTERACTIVE`, pole `nazev`) jsou od tří písmen
+  nahoře v nabídce a výběr je rovnou otevře – pruh pod polem nabídka zakryla (Karel na školním PC 15. 12.: „datab“ DBLAB
+  neukázal). Ve škole jsou jen Chrome a Edge, Firefox Karel k dispozici nemá. Panel rozbaleného tématu je neprůhledný schválně.
 
 ### Telefon a tablet, sklo v Chromu (14. 12. 2026)
 - Prošlo na 375, 768 a 1024 px (Playwright s Chromem, dotyk): nic nepřetéká, bez chyb v konzoli.

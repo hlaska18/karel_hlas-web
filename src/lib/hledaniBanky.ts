@@ -117,7 +117,7 @@ export function vyhledej<T>(
  * Obecné názvy (Zadání, Řešení, Pracovní soubor…) se nenabízejí – samy nic neřeknou.
  */
 
-export type DruhNavrhu = "tema" | "lekce" | "material";
+export type DruhNavrhu = "tema" | "lekce" | "material" | "nastroj";
 export type Navrh = {
   druh: DruhNavrhu;
   /** Co se ukáže a co se po výběru napíše do pole. */
@@ -128,6 +128,9 @@ export type Navrh = {
   kde: string;
   /** Kolik materiálů pod návrhem je. */
   pocet: number;
+  /** U nástroje (DBLAB, NETLAB…) kam vede; `cizi` = cizí web v nové kartě. */
+  odkaz?: string;
+  cizi?: boolean;
 };
 
 const OBECNE_NAZVY =
@@ -223,7 +226,7 @@ export function sestavNavrhy(
   return [...navrhy.values()];
 }
 
-const PORADI_DRUHU: Record<DruhNavrhu, number> = { tema: 0, lekce: 1, material: 2 };
+const PORADI_DRUHU: Record<DruhNavrhu, number> = { nastroj: 0, tema: 0, lekce: 1, material: 2 };
 
 /** Návrhy pro rozepsaný dotaz: nejdřív ty, které dotazem začínají, pak témata, lekce, materiály. */
 export function navrhyProDotaz(navrhy: Navrh[], dotaz: string, kolik = 8): Navrh[] {
