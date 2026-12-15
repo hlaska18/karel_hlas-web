@@ -82,3 +82,19 @@ describe("našeptávač", () => {
     expect(sediNavrh("w", "Vložení obrázku", "Word")).toBe(0);
   });
 });
+
+describe("našeptávač v angličtině", () => {
+  it("vynechá obecné anglické názvy a složky", () => {
+    const navrhy = sestavNavrhy(
+      [
+        { label: { cs: "Zadání", en: "Exercises – the workbook" }, tool: "Word", group: { cs: "Word › Úlohy", en: "Word › Exercises" } },
+        { label: { cs: "Podklad (filmy.csv)", en: "Handout (filmy.csv)" }, tool: "Databáze", group: { cs: "Podklady k aktivitám", en: "Activity materials" } },
+        { label: { cs: "Kybernetická bezpečnost", en: "Cybersecurity" }, tool: "Digitální gramotnost", group: { cs: "Pracovní listy", en: "Worksheets" } },
+      ],
+      [{ tool: "Word", nazev: "Word", pocet: 1 }],
+      (t) => t,
+      "en",
+    );
+    expect(navrhy.filter((n) => n.druh !== "tema").map((n) => n.text)).toEqual(["Cybersecurity"]);
+  });
+});
