@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { skoreShody, slovaDotazu, vyhledej } from "./hledaniBanky";
+import { navrhyProDotaz, sediNavrh, sestavNavrhy, skoreShody, slovaDotazu, vyhledej } from "./hledaniBanky";
 
 const bez = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -48,5 +48,37 @@ describe("hledání v bance", () => {
     const v = vyhledej(polozky, "graf", (p) => p);
     expect(v[0].nazev).toBe("grafy v excelu");
     expect(skoreShody(["graf"], "zadani", "zadani excel grafy")).toBe(1);
+  });
+});
+
+describe("našeptávač", () => {
+  const polozky = [
+    { label: { cs: "Zadání", en: "Assignment" }, tool: "Excel", group: { cs: "Excel › Úlohy › 27 – Kontingenční tabulky", en: "" } },
+    { label: { cs: "Řešení", en: "Solution" }, tool: "Excel", group: { cs: "Excel › Úlohy › 22 – Grafy", en: "" } },
+    { label: { cs: "Síť naostro v příkazovém řádku", en: "" }, tool: "Digitální gramotnost" },
+    { label: { cs: "Šifrování, HTTPS a zálohy", en: "" }, tool: "Internet a bezpečnost" },
+  ];
+  const temata = [{ tool: "Excel", nazev: "Excel", pocet: 2 }];
+  const navrhy = sestavNavrhy(polozky, temata, (t) => t, "cs");
+
+  it("nabízí od prvního písmene, bez obecných názvů a složek", () => {
+    const texty = navrhy.map((n) => n.text);
+    expect(texty).toContain("Kontingenční tabulky");
+    expect(texty).not.toContain("Zadání");
+    expect(texty).not.toContain("Úlohy");
+    expect(navrhyProDotaz(navrhy, "k").map((n) => n.text)).toEqual(["Kontingenční tabulky"]);
+  });
+
+  it("téma jde první a otevírá dlaždici", () => {
+    expect(navrhyProDotaz(navrhy, "e")[0]).toMatchObject({ druh: "tema", tool: "Excel" });
+  });
+
+  it("dopsané slovo může sedět na téma", () => {
+    expect(navrhyProDotaz(navrhy, "excel g").map((n) => n.text)).toEqual(["Grafy"]);
+  });
+
+  it("přednost má shoda s diakritikou", () => {
+    expect(navrhyProDotaz(navrhy, "sí")[0].text).toBe("Síť naostro v příkazovém řádku");
+    expect(sediNavrh("w", "Vložení obrázku", "Word")).toBe(0);
   });
 });

@@ -6,7 +6,6 @@ import { animovatPanel, konecRadku } from "@/lib/otevirani";
 import { RozbalenyRadek } from "@/components/RozbalenyRadek";
 import { useZabalit } from "@/lib/zabalit";
 import {
-  Search,
   Download,
   GraduationCap,
   Users,
@@ -58,7 +57,8 @@ import {
 } from "@/lib/lekceBanky";
 import { PreviewModal } from "@/components/bank/Nahled";
 import { omezitPohyb } from "@/lib/pohyb";
-import { vyhledej } from "@/lib/hledaniBanky";
+import { sestavNavrhy, vyhledej } from "@/lib/hledaniBanky";
+import { PoleHledani } from "@/components/bank/PoleHledani";
 
 /** Rozhraní UI textů banky (CZ/EN). */
 const STR: Record<
@@ -545,6 +545,22 @@ export function BankBrowser({
   // Dlaždice a jejich počty se počítají na serveru (`spocitejDlazdice`).
   const tiles = dlazdice;
 
+  // Návrhy pro našeptávač: témata hned, úlohy, složky a materiály po načtení položek.
+  const navrhyHledani = useMemo(
+    () =>
+      sestavNavrhy(
+        items ?? [],
+        dlazdice.map((d) => ({
+          tool: d.name,
+          nazev: toolLabel(d.name, lang),
+          pocet: (items ?? []).filter((it) => it.tool === d.name).length,
+        })),
+        (t) => toolLabel(t, lang),
+        lang,
+      ),
+    [items, dlazdice, lang],
+  );
+
   // Výsledky podle režimu: hledání > vybraná dlaždice > nic.
   // Pozn.: žádný filtr publika (žák/učitel) – u balíčků lekcí by odfiltroval
   // polovinu páru (list + metodika) a rozbil kartu. Publikum je jen informační
@@ -701,27 +717,18 @@ export function BankBrowser({
 
   return (
     <div>
-      {/* Vyhledávání */}
-      <div className="relative">
-        {/* Průhledné pole: prohlížeč dává polím vlastní plnou barvu (v tmavém
-            motivu tmavě šedou), `bg-transparent` ji vypne a zůstane sklo
-            `glass-soft` (Karel 14. 12. 2026). */}
-        {/* Lupa nad polem: sklo (backdrop-filter) dělá z pole vlastní vrstvu,
-            která by ji jinak překryla. */}
-        <Search className="pointer-events-none absolute left-4 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-zinc-600 dark:text-zinc-400" />
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => {
-            nactiPolozky();
-            setQ(e.target.value);
-          }}
-          onFocus={nactiPolozky}
-          aria-label={s.searchPlaceholder}
-          placeholder={s.searchPlaceholder}
-          className="glass-soft w-full rounded-karta bg-transparent py-3.5 pl-12 pr-4 text-base text-zinc-800 placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-accent-500/50 dark:text-zinc-100 dark:placeholder:text-zinc-400"
-        />
-      </div>
+      {/* Vyhledávání s našeptávačem (src/components/bank/PoleHledani.tsx). */}
+      <PoleHledani
+        q={q}
+        setQ={setQ}
+        nactiPolozky={nactiPolozky}
+        navrhy={navrhyHledani}
+        otevriTema={(name) => {
+          if (tool !== name) otevriTema(name);
+        }}
+        placeholder={s.searchPlaceholder}
+        lang={lang}
+      />
 
       {/* ── Galerie dlaždic (když se nehledá a není vybraná dlaždice) ──
           Tři sloupce až od `lg`. Dřív naskakovaly už od `sm`, kde má dlaždice

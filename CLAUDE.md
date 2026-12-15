@@ -1000,6 +1000,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   začátku slova, od pěti písmen i uvnitř, poslední samohláska se u slov od 4 písmen ignoruje (síť/sítě,
   tabulka/tabulky), jednopísmenná slova se přeskočí, shoda v názvu jde dopředu. Vzhled pole beze změny.
   Pruhy NETLABu a stavebnice mají vlastní hledání (`pruhyProHledani`), to se neměnilo.
+- **Našeptávač** (Karel: „doplň to mnohem víc, už od počátečního písmena“): od prvního písmene pod polem nabídka
+  (`components/bank/PoleHledani.tsx`, `sestavNavrhy` a `navrhyProDotaz` v hledaniBanky.ts) – témata (výběr otevře
+  dlaždici), úlohy a složky bez čísla („Kontingenční tabulky“, „Funkce XLOOKUP“) a materiály s vlastním názvem.
+  Obecné názvy (Zadání, Řešení, Pracovní soubor…) a složky (Úlohy, Podklady k aktivitám…) se nenabízejí
+  (`OBECNE_NAZVY`, `OBECNE_SLOZKY`). Dopsané slovo smí sedět i na téma („excel g“ → Grafy), rozepsané jen na návrh;
+  přednost má shoda s diakritikou („sí“ → Síť…). Šipky, Enter, Esc (první zavře nabídku), klik myší.
 
 ### Telefon a tablet, sklo v Chromu (14. 12. 2026)
 - Prošlo na 375, 768 a 1024 px (Playwright s Chromem, dotyk): nic nepřetéká, bez chyb v konzoli.
