@@ -188,9 +188,22 @@ export function tileSubtitle(c: TileCounts, lang: Lang): string {
  * `countMaterials(results.length)` a téma se dvěma odkazy (Umělá inteligence)
  * hlásilo po otevření „2 materiály“, zatímco jeho dlaždice „2 odkazy“
  * (audit 4. 10. 2026).
+ *
+ * `navic` = nástroje a odkazy z pruhů nad výsledky hledání. Nejsou mezi
+ * položkami, takže „síťová stavebnice“ hlásila „0 materiálů“ i s nalezeným
+ * pruhem (kontrola 18. 12. 2026).
  */
-export function countBreakdown(items: BankItem[], lang: Lang): string {
-  const c = countByKind(items);
+export function countBreakdown(
+  items: BankItem[],
+  lang: Lang,
+  navic: { nastroje: number; odkazy: number } = { nastroje: 0, odkazy: 0 },
+): string {
+  const zaklad = countByKind(items);
+  const c = {
+    ...zaklad,
+    nastroje: zaklad.nastroje + navic.nastroje,
+    odkazy: zaklad.odkazy + navic.odkazy,
+  };
   const casti: string[] = [];
   if (c.soubory > 0) casti.push(countMaterials(c.soubory, lang));
   if (c.nastroje > 0) casti.push(countTools(c.nastroje, lang));

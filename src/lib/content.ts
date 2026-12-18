@@ -204,8 +204,9 @@ export const BADGES: Badge[] = [
   },
   {
     src: "/images/badges/minecraft.png",
+    // Bez odkazu: Microsoft kurz z katalogu stáhl a adresa vede jen na obecné
+    // centrum pro učitele (ověřeno 18. 12. 2026).
     alt: "Microsoft: Minecraft Trainer Academy",
-    href: "https://learn.microsoft.com/cs-cz/training/modules/minecraft-trainer-academy-minecraft-education-classroom/",
   },
   {
     src: "/images/badges/oceneni.png",

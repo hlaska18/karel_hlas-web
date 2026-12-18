@@ -57,7 +57,7 @@ import {
 } from "@/lib/lekceBanky";
 import { PreviewModal } from "@/components/bank/Nahled";
 import { omezitPohyb } from "@/lib/pohyb";
-import { sestavNavrhy, shodaSlova, vyhledej, zacatekSlova, type Navrh } from "@/lib/hledaniBanky";
+import { sestavNavrhy, shodaSlova, slovaDotazu, vyhledej, zacatekSlova, type Navrh } from "@/lib/hledaniBanky";
 import { PoleHledani } from "@/components/bank/PoleHledani";
 
 /** Rozhraní UI textů banky (CZ/EN). */
@@ -263,17 +263,20 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
 function pruhyProHledani(needle: string): Interaktivni[] {
   // Každé slovo hledání musí být začátkem některého slova pruhu („sít“ najde
   // „sitova“, ale „word“ nenajde „password“). Víceslovné hledání musí sedět celé.
-  const slova = needle.split(/[^a-z0-9]+/).filter(Boolean);
+  // Koncovka se toleruje jako u materiálů a hledá se i v názvu: „síťová
+  // stavebnice“ dřív nenašla nic, v popisu je jen „stavebnici“ (kontrola 18. 12. 2026).
+  const slova = slovaDotazu(needle);
   if (slova.length === 0) return [];
-  const nalezene: Interaktivni[] = [];
+  const nalezene: { n: Interaktivni; shoda: number }[] = [];
   for (const n of Object.values(TOOL_INTERACTIVE).flat()) {
-    const text = stripDia([n.popis.cs, n.popis.en, n.cta.cs, n.cta.en, n.hledej ?? ""].join(" "));
+    const text = stripDia([n.nazev.cs, n.nazev.en, n.popis.cs, n.popis.en, n.cta.cs, n.cta.en, n.hledej ?? ""].join(" "));
     const slovaPruhu = text.split(/[^a-z0-9]+/);
     // I přes související pojmy (src/lib/souvisejiciPojmy.ts): „databáze“ najde DBLAB.
-    const sedi = slova.every((w) => shodaSlova(w, slovaPruhu, zacatekSlova) > 0);
-    if (sedi && !nalezene.some((x) => x.cesta === n.cesta)) nalezene.push(n);
+    const shoda = Math.min(...slova.map((w) => shodaSlova(w, slovaPruhu, zacatekSlova)));
+    if (shoda > 0 && !nalezene.some((x) => x.n.cesta === n.cesta)) nalezene.push({ n, shoda });
   }
-  return nalezene;
+  // Přímá shoda před souvisejícím pojmem („netlab“ → nejdřív NETLAB).
+  return nalezene.sort((a, b) => b.shoda - a.shoda).map((x) => x.n);
 }
 
 /** Z anglické verze se přidá `?z=en`: kurz SQL se otevře anglicky a odkaz zpět vede na /en. */
@@ -627,6 +630,16 @@ export function BankBrowser({
       ? ([] as Interaktivni[]).concat(TOOL_INTERACTIVE[tool])
       : [];
 
+  // Nalezené pruhy patří do počtu výsledků. Co už je mezi položkami (stejná
+  // adresa), se nepočítá dvakrát.
+  const pruhyNavic = needle
+    ? pruhy.filter((n) => !results.some((it) => it.href.split("?")[0] === n.cesta))
+    : [];
+  const pocetNavic = {
+    nastroje: pruhyNavic.filter((n) => !n.cizi).length,
+    odkazy: pruhyNavic.filter((n) => n.cizi).length,
+  };
+
   // Složkový pohled má smysl až od pár souborů a od dvou složek výš; u dvou
   // materiálů ve dvou složkách by přidal jen dvě kliknutí navíc. Při hledání
   // se negrupuje – tam chce člověk vidět všechny shody naráz.
@@ -658,7 +671,7 @@ export function BankBrowser({
                     ? s.searchResults
                     : tool
                       ? `${toolLabel(tool, lang)}: `
-                      : "") + countBreakdown(results, lang)}
+                      : "") + countBreakdown(results, lang, pocetNavic)}
             </p>
             {!items && chybaNacteni && (
               <button

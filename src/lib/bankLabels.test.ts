@@ -183,4 +183,8 @@ describe("countBreakdown", () => {
   it("prázdný výsledek je nula materiálů", () => {
     expect(countBreakdown([], "cs")).toBe("0 materiálů");
   });
+
+  it("přičte nástroje a odkazy z pruhů nad výsledky", () => {
+    expect(countBreakdown([], "cs", { nastroje: 1, odkazy: 1 })).toBe("1 nástroj v prohlížeči · 1 odkaz");
+  });
 });

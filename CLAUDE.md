@@ -999,7 +999,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   „sešit“. Teď `src/lib/hledaniBanky.ts` (testy vedle): každé slovo zvlášť (musí sedět všechna), krátké od
   začátku slova, od pěti písmen i uvnitř, poslední samohláska se u slov od 4 písmen ignoruje (síť/sítě,
   tabulka/tabulky), jednopísmenná slova se přeskočí, shoda v názvu jde dopředu. Vzhled pole beze změny.
-  Pruhy NETLABu a stavebnice mají vlastní hledání (`pruhyProHledani`), to se neměnilo.
+  Pruhy NETLABu, DBLABu a stavebnice hledá `pruhyProHledani` stejně (koncovky, i pole `nazev`; od 18. 12. – „Síťová
+  stavebnice“ dřív nenašla nic), přímá shoda je první a pruhy se počítají do „Výsledky hledání: …“.
 - **Našeptávač** (Karel: „doplň to mnohem víc, už od počátečního písmena“): od prvního písmene pod polem nabídka
   (`components/bank/PoleHledani.tsx`, `sestavNavrhy` a `navrhyProDotaz` v hledaniBanky.ts) – témata (výběr otevře
   dlaždici), úlohy a složky bez čísla („Kontingenční tabulky“, „Funkce XLOOKUP“) a materiály s vlastním názvem.
