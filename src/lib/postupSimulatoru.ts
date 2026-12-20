@@ -154,7 +154,7 @@ export function nenacteneKodySimulatoru(text: string): string[] {
   const re = /(?:WSIT1|WIN1|MAC1)-[A-Za-z0-9_-]*/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
-    if (videno[m[0]] || dekodujSimulator(m[0])) continue;
+    if (dekodujSimulator(m[0])) continue;
     const radky = text.slice(0, m.index).split(/\r?\n/);
     let pred = radky[radky.length - 1];
     // Kód na vlastním řádku – jméno je na předchozím neprázdném.
@@ -167,8 +167,14 @@ export function nenacteneKodySimulatoru(text: string): string[] {
     // „Jméno · … ·“ (kontrola 14. 11. 2026).
     const celyRadek = radky[radky.length - 1] + text.slice(m.index).split(/\r?\n/)[0];
     if (/^(?:WSIT1|WIN1|MAC1)-$/.test(m[0]) && casti.length < 2 && celyRadek.trim() !== m[0]) continue;
-    videno[m[0]] = true;
-    jmena.push(casti.length > 1 ? casti[0].trim().slice(0, 80) : "");
+    const jmeno = casti.length > 1 ? casti[0].trim().slice(0, 80) : "";
+    // Podle jména i kódu: dva žáci se stejně useknutým kódem jsou dva
+    // (kontrola 18. 12. 2026), stejná zpráva vložená dvakrát jen jednou.
+    // Bez jména se nedá poznat, jestli jde o stejnou zprávu – hlásí se každý.
+    const klic = `${jmeno}|${m[0]}`;
+    if (jmeno && videno[klic]) continue;
+    videno[klic] = true;
+    jmena.push(jmeno);
   }
   return jmena;
 }

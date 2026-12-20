@@ -798,6 +798,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Přehled třídy hlásí i holou předponu `WIN1-`/`MAC1-`/`WSIT1-` (vzor `*` v `nenacteneKodySimulatoru`), ale jen
   samotnou na řádku nebo ve zprávě „Jméno · … ·“ – uvnitř věty („pošlete kód WIN1-…“, novinky) je to běžný text.
   Stejné pravidlo dostal `nenacteneKody` v DBLABu (měl `*` a falešně by hlásil text učitele).
+- Od 18. 12. 2026 (externí kontrola) se useknuté kódy rozlišují podle jména i kódu: dva žáci se stejně useknutým
+  kódem jsou v hlášení oba, stejná zpráva vložená dvakrát jen jednou, kód bez jména pokaždé (Windows/macOS/NETLAB i DBLAB).
 - Nedělané z kontroly: samostatná zadání písemek DBLABu (režim údržby; nanejvýš věta pro učitele na /sql, že
   písemka A = lekce 21, B = lekce 22), Soubor → Nová složka na Macu, `ls -a` s `.` a `..`, hláška `cd Neexistuje`
   (skutečný cmd jen „Systém nemůže nalézt uvedenou cestu.“), zadání ranní rutiny na tři články (Karel sám).

@@ -170,6 +170,14 @@ describe("Přehled hlásí useknuté kódy (13. 11. 2026)", () => {
     expect(nenacteneKodySimulatoru(`Odpověď: MAC1-eyJqIjoi`)).toEqual([""]);
     // Kód na vlastním řádku pod jménem.
     expect(nenacteneKodySimulatoru(`Jana Nová · NETLAB 2/20 ·\nWSIT1-abc`)).toEqual(["Jana Nová"]);
+    // Dva žáci se stejně useknutým kódem (kontrola 18. 12. 2026), stejná zpráva dvakrát jen jednou.
+    expect(
+      nenacteneKodySimulatoru("Jana Nová · Windows 7/33 · WIN1-\nPetr Malý · Windows 5/33 · WIN1-\nJana Nová · Windows 7/33 · WIN1-"),
+    ).toEqual(["Jana Nová", "Petr Malý"]);
+    expect(nenacteneKodySimulatoru("Jana Nová · Windows 7/33 · WIN1-eyJ\nPetr Malý · Windows 5/33 · WIN1-eyJ")).toEqual([
+      "Jana Nová",
+      "Petr Malý",
+    ]);
   });
 
   it("hlásí i samotnou předponu, ale ne předponu uvnitř věty (14. 11. 2026)", () => {
