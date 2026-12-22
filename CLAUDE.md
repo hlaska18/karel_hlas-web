@@ -933,6 +933,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Karty simulátorů v úvodu mají popisek, k čemu jsou („oprav síť · 20 zakázek“), místo „jménem či kódem“, a méně se
   překrývají, ať je celý popisek vidět.
 
+### Cvičení z Canvy (22. 12. 2026)
+- Složka `public/materialy/1L/6/Cvičení z Canvy/` v Grafice a multimédiích: jen `_zdroj.json` (11 odkazů, šest očíslovaných
+  na sebe navazuje, zbytek k promítání a pro učitele) a `_popis.json`. Karel chtěl **jen vybrat hotové materiály**, vlastní
+  prezentace a listy k nim odmítl. Hotové balíčky lekcí Canvy (canva.com/lessons) v jeho účtu končily chybou, proto tu nejsou.
+  Cvičení 3 a 4 (Design School) nikdo nezkoušel žákovským účtem.
+
 ## Otevřené / nápady (nic naléhavého)
 
 - Karel si může projít PDF náhledy plánů a listů hodin 1, 4, 6 (vyexportované

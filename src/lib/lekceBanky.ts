@@ -86,7 +86,7 @@ export const LESSON_CONFIG: Record<string, LessonConfig> = {
         cs: "Ucelený blok 8 × 45 minut pro střední školu: rastr a vektor, barvy a rozlišení, formáty a komprese, úprava fotky v GIMPu, vektorová značka v Inkscapu, zvuk a video, infografika v Excelu a PowerPointu a závěrečný výstup s obhajobou. Ke každé hodině prezentace s poznámkami a podklady, k tomu metodika, pracovní sešit a hodnocení. Čtyři laboratoře běží v prohlížeči bez instalace.",
         en: "A complete block of 8 × 45 minutes for secondary school: raster and vector, colour and resolution, formats and compression, photo editing in GIMP, a vector logo in Inkscape, sound and video, an infographic in Excel and PowerPoint, and a final project with a short defence. Slides with speaker notes and activity files for every lesson, plus teaching notes, a student workbook and assessment. Four labs run in the browser with nothing to install. The materials are in Czech.",
       },
-      mimo: ["Online nástroje"],
+      mimo: ["Cvičení z Canvy", "Online nástroje"],
       dalsi: [
         {
           slozka: "Canva na 6 hodin",
