@@ -1313,21 +1313,26 @@ type Dict = {
    * Vykresluje se v `AiHub.tsx` pod výstupy, ne jako vlastní sekce: Karel to
    * chtěl mít pohromadě („Vlož to do AI Hubu a AI nástroje smaž“).
    *
-   * Hub si tím ale musí ohlídat vlastní slib. Stojí na tom, že se do něj
-   * dostane jen změřená práce – tenhle blok se proto od výstupů viditelně
-   * odděluje čarou a `disclaimer` hned pod nadpisem říká, že tady měřené nic
-   * není. Nepadne tu ani slovo o ušetřeném čase; to patří jen nahoru.
+   * Hub si tím ale musí ohlídat vlastní slib: měřené jsou jen výstupy. Že
+   * nástroje měřené nejsou, říká `aihub.intro`; pod výstupy se blok oddělí
+   * čarou a nadpisem. O ušetřeném čase tu nepadne ani slovo.
    *
    * `navod` je stručný první krok: čím začít, aby to dalo použitelný výsledek.
    * `note` drží konvenci celého webu – co člověka po kliknutí čeká: účet,
    * jazyk, limit, cookies.
    */
   nastroje: {
+    /** Nadpis nad dlaždicemi – ukáže se jen pod ověřenými výstupy, ať nesplynou. */
     heading: string;
-    disclaimer: string;
+    zavrit: string;
     /** Popisky nad dvěma texty u nástroje – bez nich karta splyne v odstavec. */
     labelNavod: string;
     labelPouziti: string;
+    /**
+     * První dlaždice: nástroje, které učitel otevře a používá hned. Jen jména
+     * z ostatních kategorií; musí být v jazyce stránky a bez účtu.
+     */
+    hned: { kategorie: string; what: string; nazvy: string[] };
     /** Atribuce: výběr kategorií vznikl podle databáze na aidetem.cz. */
     credit: string;
     creditUrl: string;
@@ -1339,6 +1344,8 @@ type Dict = {
         name: string;
         url: string;
         why: string;
+        /** Jazyk rozhraní a účet – to, co rozhoduje dřív než popis. Musí sedět s `note`. */
+        stitky: string;
         /** Čím začít, aby první pokus dal použitelný výsledek. */
         navod: string;
         /** Na co to učitel reálně nasadí – konkrétní situace z jeho týdne. */
@@ -1583,7 +1590,7 @@ export const t: Record<Lang, Dict> = {
       heading: "Jak si s AI ušetřit čas kolem hodiny",
       badge: "Nová sekce",
       intro:
-        "Nástroje na učitelovu vlastní práci kolem hodiny – na přípravu, opravování, vyhodnocování a reflexi – a k nim pár věcí, které jde pustit rovnou žákům. Ověřené postupy sem budou přibývat postupně: dostane se sem jen takový, u kterého dokážu napsat, na čem jsem ho zkusil, kolik času opravdu ušetřil a jestli se vůbec vyplatil. Tipy, které nikdo nezkusil, za ověřené nevydávám.",
+        "Nástroje na přípravu, opravování a vyhodnocování a pár věcí, které jde pustit rovnou žákům. U každého je napsané, čím začít a na co ho nasadit. Ověřené postupy přibydou, až je odučím, i s tím, kolik času opravdu ušetřily.",
       labelCil: "Co bylo potřeba udělat",
       labelNastroj: "AI nástroj a postup",
       labelOvereni: "Na čem jsem to zkusil",
@@ -1982,12 +1989,16 @@ export const t: Record<Lang, Dict> = {
     },
     nastroje: {
       heading: "Čím si pomoct při přípravě, opravování a reflexi",
-      disclaimer:
-        "Každý z nich míří na jednu část učitelovy práce kolem hodiny – na přípravu před ní, na opravování a vyhodnocení po ní, nebo na to, co pustit rovnou žákům. U každého je napsané, čím začít a na co ho nasadit. Vlastní ověřené postupy i s časem, který ušetřily, sem přibydou, jak je odučím.",
+      zavrit: "Zavřít",
       labelNavod: "Jak začít",
       labelPouziti: "K čemu to použiješ",
       credit: "Výběr kategorií vznikl podle databáze AI nástrojů na aidetem.cz.",
       creditUrl: "https://aidetem.cz/databaze-ai-nastroju-a-aplikaci-s-navody/",
+      hned: {
+        kategorie: "Vyzkoušej hned",
+        what: "Česky, zdarma a bez účtu. Otevřeš stránku a za minutu víš, jestli ti to k něčemu je.",
+        nazvy: ["ChatGPT", "Zoner AI", "133 tipů – Jak využít AI"],
+      },
       items: [
         {
           kategorie: "Kde se to naučit",
@@ -1996,6 +2007,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "133 tipů – Jak využít AI",
+              stitky: "česky · bez účtu",
               url: "https://klatovsky.cz/ai/",
               why: "Online příručka Karla Klatovského, autora učebnic Office. Tipy hledáš podle tématu i nástroje, vše v prostředí Microsoftu.",
               navod:
@@ -2007,6 +2019,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Superhuman AI Prompts",
+              stitky: "anglicky · bez účtu",
               url: "https://gpt-prompts-directory.netlify.app",
               why: "Přes tisíc hotových zadání pro AI, z toho 48 ke vzdělávání: plán hodiny, rubrika, test. Doplníš třeba předmět a ročník.",
               navod:
@@ -2025,6 +2038,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "Microsoft Copilot",
+              stitky: "česky · školní účet",
               url: "https://copilot.microsoft.com",
               why: "Nejblíž tomu, co škola nejspíš už má: se školním účtem Microsoft 365 je to Copilot Chat a zůstaneš v prostředí Microsoftu.",
               navod:
@@ -2035,6 +2049,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Google Gemini",
+              stitky: "česky · účet Google",
               url: "https://gemini.google.com",
               why: "Volba pro školy, které jedou na Google Workspace; česky umí a drží se v témže účtu jako Disk a Učebna.",
               navod:
@@ -2045,6 +2060,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "ChatGPT",
+              stitky: "česky · i bez účtu",
               url: "https://chatgpt.com",
               why: "Nejrozšířenější, takže ho žáci nejspíš už znají. Zvládne text i obrázky a česky mluví dobře. Zkusíš ho i bez účtu.",
               navod:
@@ -2055,6 +2071,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Prompts for Education",
+              stitky: "anglicky · bez účtu",
               url: "https://github.com/microsoft/prompts-for-edu",
               why: "Není to chatbot, ale hotová sbírka zadání pro ně – od Microsoftu, rozdělená zvlášť pro učitele, žáky a vedení školy.",
               navod:
@@ -2065,6 +2082,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Databáze AI asistentů",
+              stitky: "česky · bez účtu",
               url: "https://chatveskole.cz/databaze-ai-asistentu/",
               why: "22 hotových českých asistentů od spolku AI dětem: kritéria hodnocení, slovní hodnocení, plán hodiny, kvíz z chemie.",
               navod:
@@ -2083,6 +2101,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "Zoner AI",
+              stitky: "česky · bez účtu",
               url: "https://zonerai.com/cs/image-creator/",
               why: "Generátor obrázků od české firmy. Zadáš popis česky a hned generuješ – nejnižší práh ze všech tady.",
               navod:
@@ -2093,6 +2112,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Napkin AI",
+              stitky: "anglicky · účet",
               url: "https://www.napkin.ai/",
               why: "Vložíš hotový text a on z něj udělá diagram nebo schéma. Nic se nepromptuje, což je při přípravě rychlejší.",
               navod:
@@ -2103,6 +2123,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Ideogram",
+              stitky: "anglicky · účet",
               url: "https://ideogram.ai",
               why: "Generátor obrázků, který umí do obrázku vložit krátký čitelný nápis – hodí se na plakát nebo nadpis.",
               navod:
@@ -2113,6 +2134,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Adobe Firefly",
+              stitky: "anglicky · účet Adobe",
               url: "https://firefly.adobe.com",
               why: "Adobe uvádí, že model trénuje na licencovaném obsahu (Adobe Stock) a na dílech, u kterých autorská práva vypršela.",
               navod:
@@ -2123,6 +2145,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Gamma",
+              stitky: "anglicky · účet",
               url: "https://gamma.app",
               why: "Z osnovy po bodech udělá celou prezentaci i s obsahem, ne jen prázdnou šablonu. Fakta si po ní vždycky projdi.",
               navod:
@@ -2140,6 +2163,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "Macaly",
+              stitky: "anglicky · účet od 18 let",
               url: "https://www.macaly.com",
               why: "Napíšeš, co chceš, a AI ti postaví a zveřejní web nebo jednoduchou aplikaci. Třeba procvičovací kvíz nebo stránku k tématu.",
               navod:
@@ -2158,6 +2182,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "Tiny",
+              stitky: "česky · školní účet",
               url: "https://www.tiny.school/",
               why: "Žák si píše s chatbotem, který se ptá a odpověď neprozradí. Ty vidíš všechny rozhovory živě a po hodině dostaneš shrnutí.",
               navod:
@@ -2169,6 +2194,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Teachable Machine",
+              stitky: "anglicky · bez účtu",
               url: "https://teachablemachine.withgoogle.com",
               why: "Žák natrénuje z webkamery vlastní model za pár minut. Názorně ukáže, co je trénovací sada a co udělá, když je jednostranná.",
               navod:
@@ -2179,6 +2205,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Experiments with Google",
+              stitky: "anglicky · bez účtu",
               url: "https://experiments.withgoogle.com",
               why: "Sbírka hravých pokusů, ze které se dá vybrat pětiminutová ukázka na začátek hodiny. Kvalita se kus od kusu liší.",
               navod:
@@ -2465,7 +2492,7 @@ export const t: Record<Lang, Dict> = {
       heading: "Using AI to save time around the lesson",
       badge: "New section",
       intro:
-        "Tools for a teacher's own work around the lesson – preparing, marking, evaluating and reflecting – plus a few things you can hand straight to students. Tested methods will be added gradually: one only gets in once I can say what I tried it on, how much time it really saved, and whether it was worth it at all. Tips nobody has tried are not presented as tested.",
+        "Tools for preparing, marking and evaluating, plus a few things you can hand straight to students. Each one says how to start and what to use it for. Tested methods will follow as I teach them, with how much time they really saved.",
       labelCil: "What needed doing",
       labelNastroj: "AI tool and method",
       labelOvereni: "What I tried it on",
@@ -2862,12 +2889,16 @@ export const t: Record<Lang, Dict> = {
     },
     nastroje: {
       heading: "What helps with prep, marking and reflection",
-      disclaimer:
-        "Each one aims at a part of a teacher's work around the lesson – preparing before it, marking and evaluating after it, or what to put in front of pupils. Each says how to start and what to use it for. My own verified write-ups, with the time they saved, will appear as I teach them.",
+      zavrit: "Close",
       labelNavod: "How to start",
       labelPouziti: "What you use it for",
       credit: "The categories follow the AI tool database at aidetem.cz.",
       creditUrl: "https://aidetem.cz/databaze-ai-nastroju-a-aplikaci-s-navody/",
+      hned: {
+        kategorie: "Try it right now",
+        what: "In English, free and with no account. Open the page and you know within a minute whether it helps.",
+        nazvy: ["ChatGPT", "Superhuman AI Prompts", "Teachable Machine"],
+      },
       items: [
         {
           kategorie: "Where to learn it",
@@ -2876,6 +2907,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "133 Tips – How to Use AI",
+              stitky: "in Czech · no account",
               url: "https://klatovsky.cz/ai/",
               why: "An online handbook by Karel Klatovský, author of Office textbooks. Find tips by topic or tool, all within Microsoft tools.",
               navod:
@@ -2887,6 +2919,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Superhuman AI Prompts",
+              stitky: "in English · no account",
               url: "https://gpt-prompts-directory.netlify.app",
               why: "Over a thousand ready-made AI prompts, 48 of them for education: lesson plan, rubric, quiz. You fill in subject and year.",
               navod:
@@ -2905,6 +2938,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "Microsoft Copilot",
+              stitky: "many languages · school account",
               url: "https://copilot.microsoft.com",
               why: "Closest to what your school probably has: with a school Microsoft 365 account it is Copilot Chat, inside Microsoft.",
               navod:
@@ -2915,6 +2949,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Google Gemini",
+              stitky: "many languages · Google account",
               url: "https://gemini.google.com",
               why: "For schools on Google Workspace: same account as Drive and Classroom, and it can work with your Drive files.",
               navod:
@@ -2925,6 +2960,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "ChatGPT",
+              stitky: "many languages · account optional",
               url: "https://chatgpt.com",
               why: "The most widely used one, so your pupils likely know it already. Handles both text and images; try it without an account.",
               navod:
@@ -2935,6 +2971,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Prompts for Education",
+              stitky: "in English · no account",
               url: "https://github.com/microsoft/prompts-for-edu",
               why: "Not a chatbot but ready-made prompts for one, from Microsoft, in folders for teachers, pupils and school leadership.",
               navod:
@@ -2945,6 +2982,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "AI assistant database",
+              stitky: "in Czech · no account",
               url: "https://chatveskole.cz/databaze-ai-asistentu/",
               why: "22 ready-made Czech assistants from the nonprofit AI dětem: marking criteria, written feedback, lesson plans, a chemistry quiz.",
               navod:
@@ -2963,6 +3001,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "Zoner AI",
+              stitky: "in Czech · no account",
               url: "https://zonerai.com/cs/image-creator/",
               why: "An image generator from a Czech company. You type the description and generate straight away – the lowest barrier here.",
               navod:
@@ -2973,6 +3012,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Napkin AI",
+              stitky: "in English · account",
               url: "https://www.napkin.ai/",
               why: "You paste finished text and it turns it into a diagram. No prompting, which is faster when preparing.",
               navod:
@@ -2983,6 +3023,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Ideogram",
+              stitky: "in English · account",
               url: "https://ideogram.ai",
               why: "An image generator that can put short, legible lettering inside the picture – handy for a poster or a heading.",
               navod:
@@ -2993,6 +3034,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Adobe Firefly",
+              stitky: "in English · Adobe account",
               url: "https://firefly.adobe.com",
               why: "Adobe states the model is trained on licensed content (Adobe Stock) and on works whose copyright has expired.",
               navod:
@@ -3003,6 +3045,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Gamma",
+              stitky: "in English · account",
               url: "https://gamma.app",
               why: "Turns a bulleted outline into a whole deck including the content, not just a template. Check the facts afterwards.",
               navod:
@@ -3020,6 +3063,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "Macaly",
+              stitky: "in English · account, 18+",
               url: "https://www.macaly.com",
               why: "Describe what you want and the AI builds and publishes a website or a simple app, such as a revision quiz or a topic page.",
               navod:
@@ -3038,6 +3082,7 @@ export const t: Record<Lang, Dict> = {
           tools: [
             {
               name: "Tiny",
+              stitky: "in English too · school account",
               url: "https://www.tiny.school/",
               why: "Each pupil chats with a bot that asks questions instead of giving answers. You watch every chat live and get a summary.",
               navod:
@@ -3049,6 +3094,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Teachable Machine",
+              stitky: "in English · no account",
               url: "https://teachablemachine.withgoogle.com",
               why: "A pupil trains a model from the webcam in minutes. Shows what a training set is and what one-sidedness does to it.",
               navod:
@@ -3059,6 +3105,7 @@ export const t: Record<Lang, Dict> = {
             },
             {
               name: "Experiments with Google",
+              stitky: "in English · no account",
               url: "https://experiments.withgoogle.com",
               why: "A collection of playful experiments to pick a five-minute opener from. Quality varies, so try yours in advance.",
               navod:

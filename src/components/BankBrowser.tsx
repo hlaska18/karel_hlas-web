@@ -58,13 +58,19 @@ import {
 import { PreviewModal } from "@/components/bank/Nahled";
 import { omezitPohyb } from "@/lib/pohyb";
 import { sestavNavrhy, shodaSlova, slovaDotazu, vyhledej, zacatekSlova, type Navrh } from "@/lib/hledaniBanky";
+import { JindeNaWebu } from "@/components/bank/JindeNaWebu";
 import { PoleHledani } from "@/components/bank/PoleHledani";
+import { najdiJinde, sestavJinde } from "@/lib/jindeNaWebu";
+import { useLang } from "@/lib/i18n";
+import { zamerPanel } from "@/lib/useRozbaleni";
 
 /** Rozhraní UI textů banky (CZ/EN). */
 const STR: Record<
   Lang,
   {
     searchPlaceholder: string;
+    /** Nic v bance, ale něco jinde na stránce (předměty, AI Hub…). */
+    jenJinde: (n: number) => string;
     zavrit: string;
     searchResults: string;
     empty: string;
@@ -92,7 +98,8 @@ const STR: Record<
   }
 > = {
   cs: {
-    searchPlaceholder: "Hledat v materiálech do informatiky…",
+    jenJinde: (n) => `${n} jinde na stránce`,
+    searchPlaceholder: "Hledat materiály, předměty i nástroje…",
     zavrit: "Zavřít téma",
     searchResults: "Výsledky hledání: ",
     empty: "Nic neodpovídá. Zkus jiné slovo nebo se vrať na témata.",
@@ -120,7 +127,8 @@ const STR: Record<
     openCanva: "Otevřít jako šablonu v Canvě (vlastní kopie)",
   },
   en: {
-    searchPlaceholder: "Search computer science materials…",
+    jenJinde: (n) => `${n} elsewhere on this page`,
+    searchPlaceholder: "Search materials, subjects and tools…",
     zavrit: "Close topic",
     searchResults: "Search results: ",
     empty: "Nothing matches. Try another word or go back to topics.",
@@ -513,14 +521,17 @@ export function BankBrowser({
   });
   useEffect(() => {
     const cil = fokusPoZmene.current;
-    fokusPoZmene.current = null;
     if (!cil) return;
-    if (cil.kam === "tema") pocetRef.current?.focus();
-    else
-      dlazdiceRef.current
-        ?.querySelector<HTMLElement>(`[data-tool="${CSS.escape(cil.tool)}"]`)
-        ?.focus();
-  }, [tool]);
+    const dlazdiceTematu = (t: string) =>
+      dlazdiceRef.current?.querySelector<HTMLElement>(`[data-tool="${CSS.escape(t)}"]`);
+    // Při prvním otevření se panel vykreslí až po `setKonec`; fokus se zahodí
+    // teprve, když cíl existuje (stejně jako v `useRozbaleni`).
+    const el = cil.kam === "tema" ? pocetRef.current : dlazdiceTematu(cil.tool);
+    if (!el) return;
+    fokusPoZmene.current = null;
+    if (cil.kam === "tema") zamerPanel(el, tool ? dlazdiceTematu(tool) : null);
+    else el.focus();
+  }, [tool, konec]);
 
   // Za kterou dlaždici vložit rozbalený obsah (konec řádku). Znovu při změně
   // šířky okna, protože se mění počet sloupců.
@@ -558,18 +569,33 @@ export function BankBrowser({
   // Simulátory a laby z pruhů (DBLAB, NETLAB, stavebnice) jdou do nabídky
   // nahoru: pruh stojí pod polem a nabídka ho zakryje (Karel 15. 12. 2026,
   // „datab“ na školním PC). Od tří písmen, jinak by „d“ nabídlo hned všechno.
+  // Za ně předměty a nástroje odjinud ze stránky („fyzika“, „geogebra“).
+  const { tr } = useLang();
+  const jinde = useMemo(() => sestavJinde(tr), [tr]);
   const nastrojeHledani = useMemo<Navrh[]>(() => {
     const d = stripDia(q.trim());
     if (d.length < 3) return [];
-    return pruhyProHledani(d).map((n) => ({
-      druh: "nastroj",
-      text: n.nazev[lang],
-      kde: "",
-      pocet: 0,
-      odkaz: n.cizi ? n.cesta : interaktivniOdkaz(n.cesta, lang),
-      cizi: n.cizi,
-    }));
-  }, [q, lang]);
+    return [
+      ...pruhyProHledani(d).map((n) => ({
+        druh: "nastroj" as const,
+        text: n.nazev[lang],
+        kde: "",
+        pocet: 0,
+        odkaz: n.cizi ? n.cesta : interaktivniOdkaz(n.cesta, lang),
+        cizi: n.cizi,
+      })),
+      ...najdiJinde(jinde, d, { jenNazev: true })
+        .slice(0, 4)
+        .map((j) => ({
+          druh: "jinde" as const,
+          text: j.nazev,
+          kde: j.kde,
+          pocet: 0,
+          odkaz: j.odkaz,
+          jinde: j,
+        })),
+    ];
+  }, [q, lang, jinde]);
 
   // Návrhy pro našeptávač: témata hned, úlohy, složky a materiály po načtení položek.
   const navrhyHledani = useMemo(
@@ -630,6 +656,16 @@ export function BankBrowser({
       ? ([] as Interaktivni[]).concat(TOOL_INTERACTIVE[tool])
       : [];
 
+  // Předměty, AI Hub a poradenství: vedou jinam na stránce, proto mají vlastní
+  // blok pod materiály a do počtu materiálů se nepočítají.
+  const nalezenoJinde = useMemo(() => (needle ? najdiJinde(jinde, needle) : []), [jinde, needle]);
+  // Sedí-li dotaz přímo na název („chatgpt“, „fyzika“), je to nejspíš to, co
+  // člověk hledá, a blok jde nad materiály nalezené přes související pojmy.
+  const jindeNahoru = useMemo(
+    () => needle !== "" && najdiJinde(jinde, needle, { jenNazev: true }).length > 0,
+    [jinde, needle],
+  );
+
   // Nalezené pruhy patří do počtu výsledků. Co už je mezi položkami (stejná
   // adresa), se nepočítá dvakrát.
   const pruhyNavic = needle
@@ -671,7 +707,11 @@ export function BankBrowser({
                     ? s.searchResults
                     : tool
                       ? `${toolLabel(tool, lang)}: `
-                      : "") + countBreakdown(results, lang, pocetNavic)}
+                      : "") +
+                  // „0 materiálů“ nad kartami předmětů by tvrdilo, že se nic nenašlo.
+                  (results.length + pruhyNavic.length === 0 && nalezenoJinde.length > 0
+                    ? s.jenJinde(nalezenoJinde.length)
+                    : countBreakdown(results, lang, pocetNavic))}
             </p>
             {!items && chybaNacteni && (
               <button
@@ -720,6 +760,8 @@ export function BankBrowser({
             </a>
           ))}
 
+          {jindeNahoru && <JindeNaWebu nalezeno={nalezenoJinde} lang={lang} />}
+
           {!items ? null : tool && LESSON_CONFIG[tool] && !needle ? (
             <ToolLessons
               tool={tool}
@@ -743,7 +785,9 @@ export function BankBrowser({
             </ul>
           )}
 
-          {items && results.length === 0 && pruhy.length === 0 && (
+          {!jindeNahoru && nalezenoJinde.length > 0 && <JindeNaWebu nalezeno={nalezenoJinde} lang={lang} />}
+
+          {items && results.length === 0 && pruhy.length === 0 && nalezenoJinde.length === 0 && (
             <p className="mt-10 text-center text-zinc-600 dark:text-zinc-400">
               {s.empty}
             </p>

@@ -14,6 +14,7 @@
  * Všechno bez diakritiky a velkých písmen (text i dotaz už takhle chodí).
  */
 
+import type { Jinde } from "./jindeNaWebu";
 import { SOUVISEJICI_POJMY } from "./souvisejiciPojmy";
 
 const SAMOHLASKA = /[aeiouy]$/;
@@ -117,7 +118,7 @@ export function vyhledej<T>(
  * Obecné názvy (Zadání, Řešení, Pracovní soubor…) se nenabízejí – samy nic neřeknou.
  */
 
-export type DruhNavrhu = "tema" | "lekce" | "material" | "nastroj";
+export type DruhNavrhu = "tema" | "lekce" | "material" | "nastroj" | "jinde";
 export type Navrh = {
   druh: DruhNavrhu;
   /** Co se ukáže a co se po výběru napíše do pole. */
@@ -131,6 +132,8 @@ export type Navrh = {
   /** U nástroje (DBLAB, NETLAB…) kam vede; `cizi` = cizí web v nové kartě. */
   odkaz?: string;
   cizi?: boolean;
+  /** Předmět nebo nástroj jinde na stránce – otevře se jeho dlaždice. */
+  jinde?: Jinde;
 };
 
 const OBECNE_NAZVY =
@@ -226,7 +229,7 @@ export function sestavNavrhy(
   return [...navrhy.values()];
 }
 
-const PORADI_DRUHU: Record<DruhNavrhu, number> = { nastroj: 0, tema: 0, lekce: 1, material: 2 };
+const PORADI_DRUHU: Record<DruhNavrhu, number> = { nastroj: 0, tema: 0, jinde: 0, lekce: 1, material: 2 };
 
 /** Návrhy pro rozepsaný dotaz: nejdřív ty, které dotazem začínají, pak témata, lekce, materiály. */
 export function navrhyProDotaz(navrhy: Navrh[], dotaz: string, kolik = 8): Navrh[] {

@@ -12,6 +12,7 @@ import { Search } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import type { Lang } from "@/lib/content";
 import { navrhyProDotaz, type Navrh } from "@/lib/hledaniBanky";
+import { prejdiJinam } from "@/components/bank/JindeNaWebu";
 
 const TEXTY = {
   cs: { tema: "otevřít téma", nastroj: "otevřít", navrhy: "Návrhy hledání" },
@@ -50,7 +51,7 @@ export function PoleHledani({
   );
   // Když je v poli přesně jediný návrh, nabídka by jen opakovala napsané.
   const zbytecna =
-    nabidka.length === 1 && nabidka[0].druh !== "tema" && nabidka[0].druh !== "nastroj" && nabidka[0].text.toLowerCase() === q.trim().toLowerCase();
+    nabidka.length === 1 && nabidka[0].druh !== "tema" && nabidka[0].druh !== "nastroj" && nabidka[0].druh !== "jinde" && nabidka[0].text.toLowerCase() === q.trim().toLowerCase();
   const ukaz = otevreno && nabidka.length > 0 && !zbytecna;
 
   const vyber = (n: Navrh) => {
@@ -59,6 +60,10 @@ export function PoleHledani({
     if (n.druh === "nastroj" && n.odkaz) {
       if (n.cizi) window.open(n.odkaz, "_blank", "noopener,noreferrer");
       else window.location.assign(n.odkaz);
+      return;
+    }
+    if (n.jinde) {
+      prejdiJinam(n.jinde);
       return;
     }
     if (n.druh === "tema" && n.tool) {

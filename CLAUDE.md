@@ -919,6 +919,20 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - **Školní počítače po odhlášení úložiště prohlížeče nemažou** (Karel 9. 12. ověřil na /windows) – postup žáků zůstává.
 - „Jen na počítači“ na Karlových Windows (21. 11.) se už neopakuje, čísla z konzole nebudou. Tlačítko Spustit přesto zůstává.
 
+### Hledání po celé stránce, AI Hub v dlaždicích (22. 12. 2026)
+- Hledání v bance zná i předměty, nástroje AI Hubu a poradenství (`src/lib/jindeNaWebu.ts`, blok „Jinde na stránce“
+  `components/bank/JindeNaWebu.tsx`, návrhy druhu `jinde`). Dřív „fyzika“ nebo „geogebra“ hlásily „Nic neodpovídá“.
+  Jen přímá shoda od začátku slova, od tří písmen, bez souvisejících pojmů. Jiná jména předmětů jsou v `JINAK`;
+  nový předmět tam doplň. Klik dojede k dlaždici, otevře ji a zvýrazní kartu (`otevriDlazdici`).
+- AI Hub má šest dlaždic, které se rozbalují jako témata a předměty (adresa `?ai=chat#ai-hub`), místo 16 karet pod
+  sebou (sekce 2 665 → 1 110 px na šířce 1366). Dlaždice „Vyzkoušej hned“ (`nastroje.hned`) je výběr z ostatních: jen
+  jazyk stránky a bez účtu (hlídá test). Každý nástroj má `stitky` (jazyk · účet), musí sedět s `note`.
+- Rozbalování v mřížce je společné v `src/lib/useRozbaleni.ts` (předměty, AI Hub). Banka témat má vlastní kopii
+  (hledání, lekce), sdílí jen `zamerPanel`: fokus na nadpis hned při prvním otevření, a když by se panel otevřel pod
+  okrajem obrazovky (Excel na telefonu), stránka dojede k dlaždici.
+- Karty simulátorů v úvodu mají popisek, k čemu jsou („oprav síť · 20 zakázek“), místo „jménem či kódem“, a méně se
+  překrývají, ať je celý popisek vidět.
+
 ## Otevřené / nápady (nic naléhavého)
 
 - Karel si může projít PDF náhledy plánů a listů hodin 1, 4, 6 (vyexportované

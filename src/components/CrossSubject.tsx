@@ -1,8 +1,8 @@
 "use client";
 
 import { Mlhovina } from "@/components/Mlhovina";
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { animovatPanel, konecRadku } from "@/lib/otevirani";
+import { Fragment, useState, type RefObject } from "react";
+import { useRozbaleni } from "@/lib/useRozbaleni";
 import { RozbalenyRadek } from "@/components/RozbalenyRadek";
 import { useZabalit } from "@/lib/zabalit";
 import Image from "next/image";
@@ -60,109 +60,11 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
   const c = tr.cross;
   // Klíčem je `icon`: na rozdíl od názvu předmětu je stejný v obou jazycích,
   // takže adresa ?predmet=fyzika přežije i přepnutí jazyka.
-  const [otevreny, setOtevreny] = useState<string | null>(null);
-  const mrizkaRef = useRef<HTMLUListElement | null>(null);
-  const nadpisRef = useRef<HTMLHeadingElement | null>(null);
-  // Kam po přepnutí pohledu s fokusem. Jen z kliknutí, ne ze sdíleného odkazu.
-  const fokusPoZmene = useRef<{ kam: "detail" } | { kam: "dlazdice"; icon: string } | null>(null);
-
-  const zapisDoAdresy = (icon: string | null) => {
-    try {
-      const url = new URL(window.location.href);
-      if (icon) {
-        url.searchParams.set("predmet", icon);
-        // Zkopírovaná adresa pak přistane u předmětu, ne v úvodu stránky.
-        url.hash = "jinam";
-      } else {
-        url.searchParams.delete("predmet");
-      }
-      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
-    } catch {
-      /* bez History API zůstane adresa, jak byla */
-    }
-  };
-  // Mřížka zůstává a obsah předmětu se rozbalí pod řádkem s dlaždicí
-  // (Karel 10. 12. 2026). `konec` = za kterou dlaždicí panel stojí.
-  const [konec, setKonec] = useState<number | null>(null);
-  // Mřížka má `auto-rows-fr` (stejně vysoké dlaždice), což by natáhlo všechny
-  // řádky na výšku panelu. Při otevřeném panelu se proto stejná výška drží
-  // ručně – změřená před otevřením.
-  const [vyskaDlazdice, setVyskaDlazdice] = useState<number | null>(null);
-  // Panel se právě sbaluje; předmět se zavře až po animaci (`zavriHned`).
-  const [zaviraSe, setZaviraSe] = useState(false);
-  const otevri = (icon: string) => {
-    // Druhé kliknutí na otevřenou dlaždici ji zavře.
-    if (otevreny === icon) {
-      if (!zaviraSe) zpet();
-      return;
-    }
-    setZaviraSe(false);
-    if (mrizkaRef.current) {
-      const vysky = [...mrizkaRef.current.querySelectorAll<HTMLElement>("[data-predmet], [data-pozvanka]")].map(
-        (d) => d.getBoundingClientRect().height,
-      );
-      if (vysky.length) setVyskaDlazdice(Math.round(Math.max(...vysky)));
-    }
-    fokusPoZmene.current = { kam: "detail" };
-    setOtevreny(icon);
-    zapisDoAdresy(icon);
-  };
-  const zpet = () => {
-    if (otevreny && animovatPanel()) setZaviraSe(true);
-    else zavriHned();
-  };
-  const zavriHned = () => {
-    setZaviraSe(false);
-    if (otevreny) fokusPoZmene.current = { kam: "dlazdice", icon: otevreny };
-    setOtevreny(null);
-    zapisDoAdresy(null);
-  };
-  // Za kterou dlaždici vložit rozbalený obsah (konec řádku). Znovu při změně
-  // šířky okna, protože se mění počet sloupců.
-  useLayoutEffect(() => {
-    if (!otevreny) return;
-    const spocitej = () =>
-      setKonec(
-        konecRadku(
-          mrizkaRef.current,
-          mrizkaRef.current?.querySelector<HTMLElement>(`[data-predmet="${CSS.escape(otevreny)}"]`),
-        ),
-      );
-    spocitej();
-    window.addEventListener("resize", spocitej);
-    return () => window.removeEventListener("resize", spocitej);
-  }, [otevreny]);
-  useZabalit(() => {
-    setOtevreny(null);
-    zapisDoAdresy(null);
+  const { otevreny, konec, vyska, zaviraSe, prepni, zavri, zavriHned, mrizkaRef, nadpisRef } = useRozbaleni({
+    parametr: "predmet",
+    kotva: "jinam",
+    klice: c.items.map((it) => it.icon),
   });
-
-  useEffect(() => {
-    const cil = fokusPoZmene.current;
-    fokusPoZmene.current = null;
-    if (!cil) return;
-    if (cil.kam === "detail") {
-      // Panel je hned pod dlaždicí; fokus na nadpis posune stránku jen tolik,
-      // kolik je potřeba.
-      nadpisRef.current?.focus();
-    } else {
-      mrizkaRef.current
-        ?.querySelector<HTMLElement>(`[data-predmet="${CSS.escape(cil.icon)}"]`)
-        ?.focus();
-    }
-  }, [otevreny]);
-
-  // Sdílený odkaz: ?predmet=fyzika rovnou otevře předmět.
-  useEffect(() => {
-    try {
-      const p = new URLSearchParams(window.location.search).get("predmet");
-      if (p && tr.cross.items.some((it) => it.icon === p)) setOtevreny(p);
-    } catch {
-      /* ignore */
-    }
-    // Jen po načtení; po přepnutí jazyka přijde nová stránka.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const predmet = c.items.find((it) => it.icon === otevreny);
 
@@ -198,13 +100,13 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
                 <SubjectTile
                   item={it}
                   items={items}
-                  onOpen={() => otevri(it.icon)}
+                  onOpen={() => prepni(it.icon)}
                   otevrena={otevreny === it.icon}
-                  minVyska={predmet ? vyskaDlazdice : null}
+                  minVyska={vyska}
                 />
               </Reveal>
               {predmet && i === konec && (
-                <RozbalenyRadek key={predmet.icon} onZavrit={zpet} zavira={zaviraSe} onZavreno={zavriHned} zavritPopis={c.back}>
+                <RozbalenyRadek key={predmet.icon} onZavrit={zavri} zavira={zaviraSe} onZavreno={zavriHned} zavritPopis={c.back}>
                   <DetailPredmetu item={predmet} items={items} nadpisRef={nadpisRef} />
                 </RozbalenyRadek>
               )}
@@ -216,8 +118,7 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
           <Reveal as="li" delay={0.05 * c.items.length} className="flex">
             <a
               href={`mailto:${SITE.email}`}
-              data-pozvanka
-              style={predmet && vyskaDlazdice ? { minHeight: vyskaDlazdice } : undefined}
+              style={vyska ? { minHeight: vyska } : undefined}
               className="povrch dlazdice group flex w-full flex-col justify-center rounded-karta border border-dashed border-black/10 p-5 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-600/15 dark:border-white/15"
             >
               <span className="flex items-center gap-3">
@@ -238,7 +139,7 @@ export function CrossSubject({ items = [] }: { items?: BankItem[] }) {
             </a>
           </Reveal>
           {predmet && konec === c.items.length && (
-            <RozbalenyRadek key={predmet.icon} onZavrit={zpet} zavira={zaviraSe} onZavreno={zavriHned} zavritPopis={c.back}>
+            <RozbalenyRadek key={predmet.icon} onZavrit={zavri} zavira={zaviraSe} onZavreno={zavriHned} zavritPopis={c.back}>
               <DetailPredmetu item={predmet} items={items} nadpisRef={nadpisRef} />
             </RozbalenyRadek>
           )}
@@ -267,7 +168,7 @@ function SubjectTile({
   item: Subject;
   items: BankItem[];
   onOpen: () => void;
-  /** Při otevřeném panelu: stejná výška všech dlaždic (viz `vyskaDlazdice`). */
+  /** Při otevřeném panelu: stejná výška všech dlaždic (viz `useRozbaleni`). */
   minVyska?: number | null;
   /** Je pod touhle dlaždicí rozbalený obsah? */
   otevrena?: boolean;
@@ -386,6 +287,7 @@ function DetailPredmetu({
               // čtečku zůstává krátký – jen jméno nástroje.
               <li
                 key={t.name}
+                data-nastroj={t.name}
                 className="povrch relative rounded-karta p-4 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent-600/15"
               >
                 <a
