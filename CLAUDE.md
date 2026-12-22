@@ -935,8 +935,12 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 
 ### Leták a prezentace v Canvě (22. 12. 2026)
 - Zadání od Karla: žáci se mají naučit dělat **prezentace a leták, klidně ze šablony, z materiálů Canvy**. Složka
-  `public/materialy/1L/6/Leták a prezentace v Canvě/` má jen `_zdroj.json` (7 odkazů: tři krátká videa Design School a čtyři
-  české šablony) a `_popis.json`. Vlastní prezentace a listy k tomu Karel odmítl, nevyrábět.
+  `public/materialy/1L/6/Leták a prezentace v Canvě/` má jen `_zdroj.json` (10 odkazů: tři krátká videa Design School a sedm
+  českých šablon) a `_popis.json`. Vlastní prezentace a listy k tomu Karel odmítl, nevyrábět.
+- **Obory a zaměření SPŠ Tábor** (sps-tabor.cz, 22. 12. 2026; Karel: „zapomněl jsi na lyceum a u všech na zaměření“), zaměření
+  od 2. ročníku: Technické lyceum – Elektrotechnika, Stavebnictví, Architektura a umění, Programování a výpočetní technika, STEM;
+  Strojírenství – Všeobecné strojírenství, Technická zařízení budov; Stavebnictví – pozemní stavitelství (bez zaměření).
+  Kdykoli je v zadání „podle oboru“, počítat se všemi. Složka 1L je lyceum, 1S strojírenství, 1P pozemní stavitelství.
 - České šablony v běžném hledání Canvy zapadnou; veřejně je najde canva.com/templates/?query=<česky>, mají českou adresu
   bez diakritiky a autora Canva Creative Studio. Videa jdou i bez přihlášení.
 - Předtím zamítnuté: kurz obálky časopisu a složka 11 anglických cvičení (rada 22. 12.: další hromádka, úroveň 5. až 8. třídy).

@@ -45,21 +45,48 @@
     }
   },
   {
-    "cs": "Prezentace 3: šablona Strojírenství",
-    "en": "Presentation 3: Engineering template",
+    "cs": "Prezentace 3: šablona pro strojírenství",
+    "en": "Presentation 3: template for mechanical engineering",
     "url": "https://www.canva.com/templates/EAD3Y7-og0I-modr-stroj-renstv-profesion-ln-prezentace/",
     "note": {
-      "cs": "Prezentace smyšlené strojírny s hotovými typy snímků. Žák si z ní vezme pět nebo šest a udělá prezentaci o svém oboru, stroji nebo výrobku. V Canvě pro vzdělávání je zdarma, v běžném účtu je placená. Česká šablona. Tlačítko Přizpůsobit tuto šablonu z ní udělá žákovi vlastní kopii, k tomu je potřeba účet v Canvě. Ověřeno 12/2026.",
-      "en": "A fictional engineering company's slides with ready-made layouts. Students take five or six and present their field, a machine or a product. Free in Canva for Education, paid in an ordinary account. The template is in Czech. The Customize button makes your own copy; you need a Canva account. Checked 12/2026."
+      "cs": "Snímky smyšlené strojírny. Všeobecné strojírenství: stroj, výrobek nebo práce konstruktéra. Technická zařízení budov: třeba tepelné čerpadlo nebo větrání domu. V Canvě pro vzdělávání je zdarma, v běžném účtu placená. Ověřeno 12/2026.",
+      "en": "A fictional engineering company's slides. General engineering: a machine, a product or a designer's job. Building services: for example a heat pump or home ventilation. Free in Canva for Education, paid in an ordinary account. Checked 12/2026."
     }
   },
   {
-    "cs": "Prezentace 3: šablona Architektura",
-    "en": "Presentation 3: Architecture template",
-    "url": "https://www.canva.com/templates/EAD20LbR6WQ-sv-tl-modr-geometrick-vzor-architektonick-prezentace/",
+    "cs": "Prezentace 3: šablona pro stavebnictví",
+    "en": "Presentation 3: template for construction",
+    "url": "https://www.canva.com/templates/EAD3ZI-vq4g-lut-konstrukce-profesion-ln-prezentace/",
     "note": {
-      "cs": "Prezentace smyšleného architektonického studia, pro stavební obory. Žák představí stavbu, kterou má rád nebo kterou zná z okolí. V Canvě pro vzdělávání je zdarma, v běžném účtu je placená. Česká šablona. Tlačítko Přizpůsobit tuto šablonu z ní udělá žákovi vlastní kopii, k tomu je potřeba účet v Canvě. Ověřeno 12/2026.",
-      "en": "A fictional architecture studio's slides, for construction students. They present a building they like or know from their area. Free in Canva for Education, paid in an ordinary account. The template is in Czech. The Customize button makes your own copy; you need a Canva account. Checked 12/2026."
+      "cs": "Snímky smyšlené stavební firmy o opravě radnice. Pro pozemní stavitelství i pro zaměření Stavebnictví na technickém lyceu: stavba z okolí, její konstrukce, materiály a postup prací. V Canvě pro vzdělávání je zdarma, v běžném účtu placená. Ověřeno 12/2026.",
+      "en": "A fictional building company's slides about restoring a town hall. For building construction and the Construction specialisation of the technical lyceum: a local building, its structure, materials and the work involved. Free in Canva for Education, paid in an ordinary account. Checked 12/2026."
+    }
+  },
+  {
+    "cs": "Prezentace 3: šablona pro lyceum, Architektura a umění",
+    "en": "Presentation 3: template for the lyceum, Architecture and Art",
+    "url": "https://www.canva.com/templates/EAD2cR0bUZQ-hn-d-ilustrovan-prezentace-o-historii-starov-k-architektury/",
+    "note": {
+      "cs": "Šablona Historie architektury. Žák představí jeden stavební sloh a ukáže ho na budově, kterou zná. V Canvě pro vzdělávání je zdarma, v běžném účtu placená. Ověřeno 12/2026.",
+      "en": "The History of Architecture template. Students present one architectural style and show it on a building they know. Free in Canva for Education, paid in an ordinary account. Checked 12/2026."
+    }
+  },
+  {
+    "cs": "Prezentace 3: šablona pro lyceum, Programování a Elektrotechnika",
+    "en": "Presentation 3: template for the lyceum, Programming and Electrical Engineering",
+    "url": "https://www.canva.com/templates/EAD3ke5bwcg-fialov-a-purpurov-vizu-ln-chaos-prezentace-technologi/",
+    "note": {
+      "cs": "Šablona Budoucnost s technologiemi. Programování a výpočetní technika: vlastní program, hra nebo jak funguje aplikace. Elektrotechnika: třeba senzor, robot nebo chytrá domácnost. V Canvě pro vzdělávání je zdarma, v běžném účtu placená. Ověřeno 12/2026.",
+      "en": "The Future with Technology template. Programming and Computing: your own program, a game or how an app works. Electrical Engineering: for example a sensor, a robot or a smart home. Free in Canva for Education, paid in an ordinary account. Checked 12/2026."
+    }
+  },
+  {
+    "cs": "Prezentace 3: šablona pro lyceum, STEM",
+    "en": "Presentation 3: template for the lyceum, STEM",
+    "url": "https://www.canva.com/templates/EAD3YPQ6U6g-purpurov-v-da-prezentace-vzd-l-v-n/",
+    "note": {
+      "cs": "Vědecká prezentace smyšlené univerzity. Žák ukáže měření nebo pokus: na co se ptal, jak měřil a co vyšlo. Původní téma o mozku přepíše svým. V Canvě pro vzdělávání je zdarma, v běžném účtu placená. Ověřeno 12/2026.",
+      "en": "A fictional university's science slides. Students present a measurement or an experiment: the question, the method and the result. They replace the original brain topic with their own. Free in Canva for Education, paid in an ordinary account. Checked 12/2026."
     }
   }
 ]
