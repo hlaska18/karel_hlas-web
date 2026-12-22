@@ -32,7 +32,7 @@ describe("HeroSimulatory", () => {
 
   it("ALGOLAB ukáže předaný počet hodin a i z angličtiny vede na českou /algolab", () => {
     vykresli("cs", 33, 14, 20, 22, 8);
-    expect(screen.getAllByRole("link")[4].textContent).toContain("ALGOLAB8 hodin · jménem či kódem");
+    expect(screen.getAllByRole("link")[4].textContent).toContain("ALGOLABalgoritmy · 8 hodin");
     cleanup();
     vykresli("cs", 33, 14, 20, 22, 3);
     expect(screen.getAllByRole("link")[4].textContent).toContain("3 hodiny");
@@ -57,7 +57,7 @@ describe("HeroSimulatory", () => {
 
   it("DBLAB ukáže předaný počet lekcí, anglicky je anglicky a vede na ?z=en", () => {
     vykresli("cs", 33, 14, 20, 22);
-    expect(screen.getAllByRole("link")[3].textContent).toContain("DBLAB22 lekcí · jménem či kódem");
+    expect(screen.getAllByRole("link")[3].textContent).toContain("DBLABkurz SQL · 22 lekcí");
     cleanup();
     vykresli("cs", 33, 14, 20, 3);
     expect(screen.getAllByRole("link")[3].textContent).toContain("3 lekce");
@@ -83,7 +83,7 @@ describe("HeroSimulatory", () => {
 
   it("dílna ukáže předaný počet zakázek a z angličtiny vede zpět na /en", () => {
     vykresli("cs", 33, 14, 3);
-    expect(screen.getAllByRole("link")[2].textContent).toContain("3 zakázky · jménem či kódem");
+    expect(screen.getAllByRole("link")[2].textContent).toContain("oprav síť · 3 zakázky");
     cleanup();
     vykresli("en", 33, 14, 20);
     const dilna = screen.getAllByRole("link")[2];
@@ -104,11 +104,11 @@ describe("HeroSimulatory", () => {
     expect(text).not.toMatch(/Úkoly|Moje výsledky/);
   });
 
-  it("ukáže předaný počet úloh, správně vyskloňovaný, a že se vstupuje jménem nebo kódem postupu", () => {
+  it("ukáže předaný počet úloh, správně vyskloňovaný, a k čemu simulátor je", () => {
     vykresli("cs", 7, 3);
     const [win, mac] = screen.getAllByRole("link");
-    expect(win.textContent).toContain("7 úloh · jménem či kódem");
-    expect(mac.textContent).toContain("3 úlohy · jménem či kódem");
+    expect(win.textContent).toContain("ovládání systému · 7 úloh");
+    expect(mac.textContent).toContain("srovnání s Windows · 3 úlohy");
     // Vstupní kódy od učitele jsou od 25. 9. 2026 zrušené. Kód postupu (od 7. 11. 2026)
     // je žákův vlastní, ten tu být smí.
     expect(win.textContent).not.toMatch(/vstupní|od učitele|od vyučující/i);

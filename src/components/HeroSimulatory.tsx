@@ -71,7 +71,7 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
       href: "/windows",
       nazev: tr.hero.simWindows,
       pocet: pocetUloh(ulohy.windows, lang),
-      poznamka: tr.hero.simNoteKod,
+      poznamka: tr.hero.simNoteWindows,
       zadani: tr.hero.zadatText,
       znak: <ZnakWindows className="h-6 w-6" />,
     },
@@ -79,7 +79,7 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
       href: "/macos",
       nazev: tr.hero.simMacos,
       pocet: pocetUloh(ulohy.macos, lang),
-      poznamka: tr.hero.simNoteKod,
+      poznamka: tr.hero.simNoteMacos,
       zadani: tr.hero.zadatText,
       znak: <ZnakJablko className="h-7 w-7" />,
     },
@@ -88,7 +88,7 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
       href: lang === "en" ? "/sitova-dilna?z=en" : "/sitova-dilna",
       nazev: tr.hero.simDilna,
       pocet: pocetZakazek(ulohy.dilna, lang),
-      poznamka: tr.hero.simNoteKod,
+      poznamka: tr.hero.simNoteDilna,
       /* Dílna má vlastní zadání: tlačítko Úkoly ani Moje výsledky v ní nejsou. */
       zadani: tr.hero.zadatTextDilna,
       znak: <ZnakDilna className="h-6 w-6" />,
@@ -121,10 +121,11 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
         {tr.hero.simulators}
       </p>
 
-      {/* V klidu se karty překrývají jako balíček; po najetí do sekce (i fokusu
+      {/* V klidu se karty překrývají jako balíček, ale jen tolik, aby byl celý
+          popisek pod názvem vidět (21. 12. 2026); po najetí do sekce (i fokusu
           klávesnicí) se rozestoupí s mezerami (Karel 14. 12. 2026). Na dotykovém
           tabletu myš není, tam jsou rovnou s mezerami (`hover:none`). */}
-      <ul className="-space-y-4 group-focus-within:space-y-4 group-hover:space-y-4 [@media(hover:none)]:space-y-3">
+      <ul className="-space-y-1.5 group-focus-within:space-y-4 group-hover:space-y-4 [@media(hover:none)]:space-y-3">
         {karty.map((s, i) => {
           const poznamka = s.poznamka.replace("{tasks}", s.pocet);
           return (

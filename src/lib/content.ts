@@ -1138,8 +1138,11 @@ type Dict = {
     simDblab: string;
     /** ALGOLAB v úvodu od 9. 12. 2026 (Karel: „Ukaž“). Do té doby skrytý. */
     simAlgolab: string;
-    /** Řádek pod názvem simulátoru nebo labu. `{tasks}` je počet úloh i se slovem. Přihlášení kódem postupu: Windows a macOS od 7. 11. 2026, NETLAB od 11. 11. 2026. */
-    simNoteKod: string;
+    /** Řádek pod názvem: k čemu to je a kolik je v tom úloh (`{tasks}` = počet i se slovem). NETLAB, DBLAB ani
+     *  ALGOLAB cizímu učiteli název nic neřekne (21. 12. 2026, dřív „jménem či kódem“ – to je v návodu Jak zadat). */
+    simNoteWindows: string;
+    simNoteMacos: string;
+    simNoteDilna: string;
     /** DBLAB je v angličtině anglicky (`?z=en`), proto vlastní řádek místo „in Czech“. */
     simNoteDblab: string;
     /** ALGOLAB je jen česky; počet hodin místo úloh. */
@@ -1468,9 +1471,11 @@ export const t: Record<Lang, Dict> = {
       simDilna: "NETLAB",
       simDblab: "DBLAB",
       simAlgolab: "ALGOLAB",
-      simNoteKod: "{tasks} · jménem či kódem",
-      simNoteDblab: "{tasks} · jménem či kódem",
-      simNoteAlgolab: "{tasks} · jménem či kódem",
+      simNoteWindows: "ovládání systému · {tasks}",
+      simNoteMacos: "srovnání s Windows · {tasks}",
+      simNoteDilna: "oprav síť · {tasks}",
+      simNoteDblab: "kurz SQL · {tasks}",
+      simNoteAlgolab: "algoritmy · {tasks}",
       simOpen: "Spustit",
       zadatTitle: "Jak zadat simulátor nebo lab žákům",
       zadatKroky: [
@@ -2348,9 +2353,11 @@ export const t: Record<Lang, Dict> = {
       simDilna: "NETLAB",
       simDblab: "DBLAB",
       simAlgolab: "ALGOLAB",
-      simNoteKod: "{tasks} in Czech",
-      simNoteDblab: "{tasks} in English",
-      simNoteAlgolab: "{tasks} in Czech",
+      simNoteWindows: "OS basics · {tasks} in Czech",
+      simNoteMacos: "vs. Windows · {tasks} in Czech",
+      simNoteDilna: "fix a network · {tasks} in Czech",
+      simNoteDblab: "SQL course · {tasks} in English",
+      simNoteAlgolab: "algorithms · {tasks} in Czech",
       simOpen: "Open",
       zadatTitle: "How to assign a simulator or lab",
       zadatKroky: [
