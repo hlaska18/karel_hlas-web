@@ -83,7 +83,7 @@ describe("getBankItems", () => {
 
   it("deduplicates identical materials shared across course fields", () => {
     const keyOf = (it: BankItem) =>
-      [it.tool, it.audience, it.group?.cs ?? "", it.label.cs, it.ext].join("|").toLowerCase();
+      [it.tool, it.audience, it.group?.cs ?? "", it.lessonNo ?? "", it.label.cs, it.ext].join("|").toLowerCase();
     const keys = items.map(keyOf);
     expect(new Set(keys).size).toBe(keys.length);
   });

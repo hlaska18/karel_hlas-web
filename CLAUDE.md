@@ -833,28 +833,18 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   rámečku (Karel). V tmavém motivu má světlou záři `ZARE_TMAVY`, jinak by černý podpis zmizel. Představení fondu je
   podle jeho webu, ne z hlavy. Panel prohlížeče v aplikaci ukazuje tyrkysovou vybledle (i čistý čtverec rgb(8,199,255)).
 
-### Grafika a multimédia: stávající lekce v jedné nabídce (30. 11. 2026)
-- Karel chce téma předělat. Všech osm stávajících hodin (Začni zde, karty lekcí, Bonus, Pro žáky, Pro učitele)
-  je v bance schovaných v rozbalovací nabídce „Kurz na 8 hodin“, venku zůstaly jen Online nástroje.
-  Dělá to `obal` v `LESSON_CONFIG` (BankBrowser.tsx, komponenta `ObalLekci`), soubory na disku se nepřesouvaly
-  (odkazy mají učitelé v zadáních a jsou v Googlu). Odkaz `?lekce=N` nabídku otevře.
-  Nabídka je větší než běžná složka a má v hlavičce popis kurzu (`obal.popis`, podle Začni zde.txt) –
-  při změně hodin upravit i ten.
-
-### Canva na 6 hodin (30. 11. 2026)
-- Karel: „plán Canvy“ → hodiny pro žáky, 6 hodin. Složka `public/materialy/1L/6/Canva na 6 hodin/` je druhá
-  rozbalovací nabídka pod „Kurz na 8 hodin“ (`obal.dalsi` v `LESSON_CONFIG`; `bezSlozkyKurzu` odstraní název
-  složky ze skupiny, takže lekce se skládají stejně jako v hlavním kurzu). Lekce dalších kurzů nemají tlačítko
-  sdílení a neotevírají se z `?lekce=N` (čísla by se tloukla s hlavním kurzem).
-- Hodiny: 1 první návrh (pozvánka), 2 písmo a hierarchie (rozbitý plakát), 3 barvy a obrázky (příspěvek,
-  Coblis, původ obrázku), 4 prezentace s daty (CSV 86 odpovědí → PPTX do PowerPointu), 5 krátké video
-  (scénář, titulky, bez zvuku), 6 závěrečný projekt ve dvojici s kartou stylu a obhajobou (rubrika 5 × 0–4).
-  Smyčka jako u hodin 7–8 hlavního kurzu: pro koho → udělej → test pěti sekund → oprav.
-- **Všechno generuje `scripts/canva-kurz/`**: `obsah.py` (texty, data, rubrika, test, odkazy pro učitele),
-  `vyrob.py` (pptx, docx, txt, CSV, `_zdroj.json`, na konci pevné mezery jen v souborech kurzu),
-  `obrazky.py` (PNG podklady, jen písma s češtinou). Python s python-docx/pptx/Pillow (venv mimo repo).
-  Upravuj obsah.py a přegeneruj, ne soubory ručně. `_popis.json` (popis Začni zde) píšu ručně.
-  `pevne-mezery.py --zapis` na celé materiály NEpouštět – sáhl by i do pracovních souborů úloh.
+### Grafika a multimédia: kurz na 6 hodin a Navíc (22. 12. 2026)
+- Karel: osm hodin i „Canva na 6 hodin“ byly zbytečně dlouhé. V bance je jedna řada **Kurz na 6 hodin**: rastr a vektor,
+  formáty a komprese, GIMP, zvuk a video (původní hodiny 1, 3, 4, 6), Leták v Canvě, Prezentace v Canvě. Pod ní nabídka
+  **Navíc** (původní hodiny 2, 5, 7, 8, Začni zde, Bonus) a Online nástroje.
+- Skládá to `obal` v `LESSON_CONFIG` (`src/lib/lekceBanky.ts`): `poradi` = čísla lekcí a názvy složek, ze složky je celá hodina.
+  Karta ukazuje nové pořadí, odkaz `?lekce=N` dál nese **původní číslo** z názvu souboru (odkazy v cizích zadáních platí).
+  Soubory osmi hodin se nepřesouvaly ani neměnily, uvnitř dál píšou „hodina N / 8“; metodika, sešit a hodnocení jsou pro osm hodin.
+- **Kurz „Canva na 6 hodin“ je z banky smazaný** (nikdo ho neodučil). Vrátit: `git checkout 3166afa -- "public/materialy/1L/6/Canva na 6 hodin"`
+  a tehdejší `lekceBanky.ts`, `BankBrowser.tsx` a názvy v `materials.ts`. Návrhy v Karlově Canvě zůstaly. `scripts/canva-kurz/` nechat:
+  `dolad_pptx.py` je potřeba pro všechny prezentace z Canvy; `vyrob.py` nespouštět, složku by vytvořil znovu.
+- Banka slučovala „1. Obrázky.zip“ až „4. Obrázky.zip“ do jednoho řádku (stejný název po očištění), hodina s GIMPem neměla fotku.
+  Číslo hodiny je teď v klíči slučování (`getBankItems`), hlídá to `lekceBanky.test.ts`.
 - Ověřená fakta (listopad 2026): Canva pro vzdělávání zdarma pro ZŠ/SŠ, žáci jen na pozvánku učitele (odkaz
   nebo kód pozvánky, mění se po 4 h), žáci mají z AI ve výchozím stavu jen Magic Media, Dream Lab a Magic
   Insights, PPTX export jen u prezentací a bez animací a videí, hudba zdarma jen k osobnímu užití, sadu pro
@@ -865,7 +855,6 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   Změnit velikost tohoto návrhu). Opraveno v obsah.py, dokumentech, zadáních a v prezentaci h1 (soubor i návrh
   v Canvě; řádek na snímku 4 je v obrázku pozadí – v .pptx přepsaný v obrázku, v Canvě překrytý záplatou). Odkazy pro učitele: canva.com/education, Teacher essentials (7 lekcí, ~1 h, anglicky,
   certifikát neakreditovaný), nápověda Canva + Canvas LMS.
-- Neodučené. Ve 4. hodině je PowerPoint z Office 365 (ne jiný program).
 
 ### Odolnost simulátorů proti „rozbíjení“ (1. 12. 2026)
 - Žáci Karlovy třídy (úkol „zkuste simulátor rozbít“): `move desktop desktop` v cmd vyprázdnil plochu. Karel:
@@ -934,9 +923,10 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   překrývají, ať je celý popisek vidět.
 
 ### Leták a prezentace v Canvě (22. 12. 2026)
-- Zadání od Karla: žáci se mají naučit dělat **prezentace a leták, klidně ze šablony, z materiálů Canvy**. Složka
-  `public/materialy/1L/6/Leták a prezentace v Canvě/` má jen `_zdroj.json` (10 odkazů: tři krátká videa Design School a sedm
-  českých šablon) a `_popis.json`. Vlastní prezentace a listy k tomu Karel odmítl, nevyrábět.
+- Zadání od Karla: žáci se mají naučit dělat **prezentace a leták, klidně ze šablony, z materiálů Canvy**. Složky
+  `public/materialy/1L/6/Leták v Canvě/` (video, šablona) a `Prezentace v Canvě/` (video, pět šablon podle oborů) mají jen
+  `_zdroj.json` a `_popis.json`. Vlastní prezentace a listy k tomu Karel odmítl, nevyrábět. Texty držet krátké,
+  společné věci (účet, cena, titulky) patří do popisu složky, ne ke každému odkazu.
 - **Obory a zaměření SPŠ Tábor** (sps-tabor.cz, 22. 12. 2026; Karel: „zapomněl jsi na lyceum a u všech na zaměření“), zaměření
   od 2. ročníku: Technické lyceum – Elektrotechnika, Stavebnictví, Architektura a umění, Programování a výpočetní technika, STEM;
   Strojírenství – Všeobecné strojírenství, Technická zařízení budov; Stavebnictví – pozemní stavitelství (bez zaměření).

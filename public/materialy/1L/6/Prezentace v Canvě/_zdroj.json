@@ -1,0 +1,56 @@
+[
+  {
+    "cs": "Video: jeden snímek, jedna myšlenka (4 min)",
+    "en": "Video: one slide, one idea (4 min)",
+    "url": "https://www.canva.com/design-school/resources/simplifying-your-presentation/",
+    "note": {
+      "cs": "Proč na snímek nepatří odstavce textu a jak složitou věc rozdělit na několik snímků. Pusť ho, než žáci začnou psát do šablony.",
+      "en": "Why paragraphs don't belong on slides and how to split a complex point across several. Show it before students start typing into the template."
+    }
+  },
+  {
+    "cs": "Šablona: strojírenství",
+    "en": "Template: mechanical engineering",
+    "url": "https://www.canva.com/templates/EAD3Y7-og0I-modr-stroj-renstv-profesion-ln-prezentace/",
+    "note": {
+      "cs": "Všeobecné strojírenství: stroj, výrobek nebo práce konstruktéra. Technická zařízení budov: třeba tepelné čerpadlo nebo větrání domu.",
+      "en": "General engineering: a machine, a product or a designer's job. Building services: for example a heat pump or home ventilation."
+    }
+  },
+  {
+    "cs": "Šablona: stavebnictví",
+    "en": "Template: construction",
+    "url": "https://www.canva.com/templates/EAD3ZI-vq4g-lut-konstrukce-profesion-ln-prezentace/",
+    "note": {
+      "cs": "Pro pozemní stavitelství i pro lyceum se zaměřením Stavebnictví: stavba z okolí, její konstrukce, materiály a postup prací.",
+      "en": "For building construction and for the lyceum with the Construction specialisation: a local building, its structure, materials and the work involved."
+    }
+  },
+  {
+    "cs": "Šablona: lyceum, Architektura a umění",
+    "en": "Template: lyceum, Architecture and Art",
+    "url": "https://www.canva.com/templates/EAD2cR0bUZQ-hn-d-ilustrovan-prezentace-o-historii-starov-k-architektury/",
+    "note": {
+      "cs": "Jeden stavební sloh a budova, na které ho žák ukáže.",
+      "en": "One architectural style and a building that shows it."
+    }
+  },
+  {
+    "cs": "Šablona: lyceum, Programování a Elektrotechnika",
+    "en": "Template: lyceum, Programming and Electrical Engineering",
+    "url": "https://www.canva.com/templates/EAD3ke5bwcg-fialov-a-purpurov-vizu-ln-chaos-prezentace-technologi/",
+    "note": {
+      "cs": "Programování a výpočetní technika: vlastní program, hra nebo jak funguje aplikace. Elektrotechnika: třeba senzor, robot nebo chytrá domácnost.",
+      "en": "Programming and Computing: your own program, a game or how an app works. Electrical Engineering: for example a sensor, a robot or a smart home."
+    }
+  },
+  {
+    "cs": "Šablona: lyceum, STEM",
+    "en": "Template: lyceum, STEM",
+    "url": "https://www.canva.com/templates/EAD3YPQ6U6g-purpurov-v-da-prezentace-vzd-l-v-n/",
+    "note": {
+      "cs": "Měření nebo pokus: na co se žák ptal, jak měřil a co vyšlo.",
+      "en": "A measurement or an experiment: the question, the method and the result."
+    }
+  }
+]

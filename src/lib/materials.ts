@@ -218,30 +218,9 @@ const NAME_EN: Record<string, string> = {
   // Umělá inteligence: hostované materiály nahrazene odkazem na kurz Elements of AI
   "Kurz Elements of AI": "The Elements of AI course",
   "Online nástroje": "Online tools",
-  "Leták a prezentace v Canvě": "A flyer and a presentation in Canva",
-  // Grafika a multimédia: kurz Canva na 6 hodin (30. 11. 2026)
-  "Canva na 6 hodin": "Canva in 6 lessons",
-  "První návrh v Canvě": "First design in Canva",
-  "Písmo a hierarchie": "Type and hierarchy",
-  "Barvy a obrázky": "Colour and images",
-  "Prezentace s daty": "Presenting data",
-  "Krátké video": "A short video",
-  "Závěrečný projekt a obhajoba": "Final project and defence",
-  "Zadání – pozvánka": "Assignment – invitation",
-  "Zadání – oprav plakát": "Assignment – fix the poster",
-  "Zadání – příspěvek": "Assignment – social media post",
-  "Zadání – prezentace s daty": "Assignment – presenting data",
-  "Zadání – upoutávka": "Assignment – teaser video",
-  "Zadání – závěrečný projekt": "Assignment – final project",
-  "Pozvánka A": "Invitation A",
-  "Pozvánka B": "Invitation B",
-  "Pozvánka C": "Invitation C",
-  "Rozbitý plakát": "Broken poster",
-  "Příspěvek A": "Post A",
-  "Příspěvek B": "Post B",
-  "Data – průzkum na dni otevřených dveří": "Data – open day survey",
-  "Scénář – tabulka": "Storyboard – table",
-  "Hodnocení, test a řešení": "Assessment, test and solutions",
+  // Grafika a multimédia: kurz na 6 hodin (22. 12. 2026)
+  "Leták v Canvě": "A flyer in Canva",
+  "Prezentace v Canvě": "A presentation in Canva",
   "HTML a CSS základy": "HTML and CSS basics",
   "Vibecoding": "Vibe coding",
   // Excel: sbírka úloh z Katedry informatiky PF JU (vedle cvičebnice)
@@ -889,7 +868,11 @@ export function getBankItems(): BankItem[] {
             const pracovni = pracovniSoubor(file, segs);
             const label = pracovni?.cs ?? cleanLabel(file);
             const tool = toolOf(`${group?.cs ?? ""} ${topicLabel.cs} ${label}`, ext, group?.cs);
-            const key = [tool, audience, group?.cs ?? "", label, ext]
+            // Číslo hodiny patří do klíče: „1. Obrázky.zip“ až „4. Obrázky.zip“
+            // mají po očištění stejný název a v bance zbyl jen první z nich,
+            // takže hodina s GIMPem neměla co upravovat (22. 12. 2026).
+            const cislo = file.match(/^(\d+)\. /)?.[1] ?? "";
+            const key = [tool, audience, group?.cs ?? "", cislo, label, ext]
               .join("|")
               .normalize("NFC")
               .toLowerCase();

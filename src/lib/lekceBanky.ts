@@ -25,27 +25,33 @@ export type LessonConfig = {
   studentLabel: { cs: string; en: string };
   teacherLabel: { cs: string; en: string };
   /**
-   * Celý stávající kurz (rozcestník, lekce, složky) schovaný do jedné
-   * rozbalovací nabídky. Venku zůstanou jen složky z `mimo`, které se
-   * k lekcím nevážou (Online nástroje).
+   * Krátká řada hodin místo celého kurzu. Vybrané lekce a složky dostanou
+   * vlastní pořadí 1, 2, 3…, zbylé lekce jdou do druhé nabídky „Navíc“.
+   * Soubory na disku ani jejich adresy se tím nemění a odkaz `?lekce=N`
+   * dál míří na původní číslo lekce.
    */
   obal?: {
     nazev: { cs: string; en: string };
     /** Krátce, o co v kurzu jde – vidět i u zavřené nabídky. */
     popis: { cs: string; en: string };
-    mimo: string[];
-    /**
-     * Další kurzy tématu, každý ve vlastní složce na disku (např. „Canva na
-     * 6 hodin/“ se stejnými podsložkami jako hlavní kurz). Dostanou vlastní
-     * nabídku a vlastní karty lekcí.
-     */
-    dalsi?: {
-      slozka: string;
+    /** Číslo = lekce kurzu, text = složka s odkazy, která je celou hodinou. */
+    poradi: (number | string)[];
+    /** Štítek u hodiny ze složky (místo „Podklad“ a „Prezentace“). */
+    stitekSlozky: { cs: string; en: string };
+    navic: {
       nazev: { cs: string; en: string };
       popis: { cs: string; en: string };
-    }[];
+      /** Složky, které patří do Navíc spolu s nevybranými lekcemi. */
+      slozky: string[];
+    };
+    /** Složky, které se k hodinám nevážou a stojí venku (Online nástroje). */
+    mimo: string[];
   };
 };
+
+/** Složka v kořeni tématu, ve které materiál leží (nebo prázdný text). */
+export const korenSlozky = (it: BankItem) =>
+  norm((it.groupSort ?? it.group?.cs ?? "").split("/")[0]);
 
 export const LESSON_CONFIG: Record<string, LessonConfig> = {
   "Digitální gramotnost": {
@@ -76,28 +82,26 @@ export const LESSON_CONFIG: Record<string, LessonConfig> = {
     teacherTone: "neutral",
     studentLabel: { cs: "Podklad", en: "Activity file" },
     teacherLabel: { cs: "Prezentace", en: "Slides" },
-    // Karel 30. 11. 2026: téma se bude předělávat, stávajících osm hodin
-    // jde celé do jedné nabídky. Soubory na disku zůstaly, kde byly – odkazy
-    // na ně mají učitelé v zadáních a jsou i v Googlu.
+    // Karel 22. 12. 2026: osm hodin i „Canva na 6 hodin“ byly zbytečně
+    // dlouhé. Řada odpovídá pěti bodům tematického plánu; zbylé hodiny jsou
+    // v Navíc, soubory na disku zůstaly kvůli odkazům v cizích zadáních.
     obal: {
-      nazev: { cs: "Kurz na 8 hodin", en: "8-lesson course" },
-      // Podle „Začni zde.txt“ (mapa hodin, software). Při změně kurzu upravit.
+      nazev: { cs: "Kurz na 6 hodin", en: "6-lesson course" },
       popis: {
-        cs: "Ucelený blok 8 × 45 minut pro střední školu: rastr a vektor, barvy a rozlišení, formáty a komprese, úprava fotky v GIMPu, vektorová značka v Inkscapu, zvuk a video, infografika v Excelu a PowerPointu a závěrečný výstup s obhajobou. Ke každé hodině prezentace s poznámkami a podklady, k tomu metodika, pracovní sešit a hodnocení. Čtyři laboratoře běží v prohlížeči bez instalace.",
-        en: "A complete block of 8 × 45 minutes for secondary school: raster and vector, colour and resolution, formats and compression, photo editing in GIMP, a vector logo in Inkscape, sound and video, an infographic in Excel and PowerPoint, and a final project with a short defence. Slides with speaker notes and activity files for every lesson, plus teaching notes, a student workbook and assessment. Four labs run in the browser with nothing to install. The materials are in Czech.",
+        cs: "Rastr a vektor, formáty a komprese, úprava fotky v GIMPu, zvuk a video, leták a prezentace o vlastním oboru. První čtyři hodiny mají prezentaci s poznámkami a podklady, leták a prezentace vznikají ze šablon v Canvě. Plány hodin, pracovní sešit a hodnocení jsou z původních osmi hodin, platí z nich hodiny 1, 3, 4 a 6.",
+        en: "Raster and vector, formats and compression, photo editing in GIMP, sound and video, a flyer and a presentation about the student's own field. The first four lessons come with slides, speaker notes and activity files; the flyer and the presentation are made from Canva templates. The lesson plans, workbook and assessment come from the original eight lessons: use lessons 1, 3, 4 and 6. The materials are in Czech.",
       },
-      mimo: ["Leták a prezentace v Canvě", "Online nástroje"],
-      dalsi: [
-        {
-          slozka: "Canva na 6 hodin",
-          nazev: { cs: "Canva na 6 hodin", en: "Canva in 6 lessons" },
-          // Podle „Canva na 6 hodin/Začni zde.txt“ (scripts/canva-kurz/obsah.py).
-          popis: {
-            cs: "Blok 6 × 45 minut v Canvě pro vzdělávání: pozvánka, oprava přeplácaného plakátu, příspěvek s ověřenou čitelností a licencí obrázků, prezentace s grafem a exportem do PowerPointu, krátké video s titulky a závěrečný projekt ve dvojicích s obhajobou. Každá hodina končí testem pěti sekund u spolužáka. Prezentace s poznámkami, podklady, metodika, pracovní sešit a hodnocení.",
-            en: "A block of 6 × 45 minutes in Canva for Education: an invitation, fixing a cluttered poster, a social media post checked for readability and image licences, a presentation with a chart exported to PowerPoint, a short video with captions and a final project in pairs with a short defence. Every lesson ends with a five-second test with a classmate. Slides with speaker notes, activity files, teaching notes, a student workbook and assessment. The materials are in Czech.",
-          },
+      poradi: [1, 3, 4, 6, "Leták v Canvě", "Prezentace v Canvě"],
+      stitekSlozky: { cs: "Video a šablony", en: "Video and templates" },
+      navic: {
+        nazev: { cs: "Navíc", en: "Extras" },
+        popis: {
+          cs: "Hodiny z původního kurzu na 8 hodin, které se do řady nevešly: barevná hloubka, vektorová značka v Inkscapu, infografika v Excelu a PowerPointu a závěrečný výstup s obhajobou. K tomu mapa všech osmi hodin a bonus.",
+          en: "Lessons from the original eight-lesson course that did not make the short one: colour depth, a vector logo in Inkscape, an infographic in Excel and PowerPoint, and a final project with a defence. Plus a map of all eight lessons and a bonus.",
         },
-      ],
+        slozky: ["Bonus – co se do osmi hodin nevešlo"],
+      },
+      mimo: ["Online nástroje"],
     },
   },
   // Power BI tu mělo skupiny „Úlohy" a „Řešení", které na disku neexistovaly,
@@ -156,6 +160,13 @@ export function spocitejDlazdice(items: BankItem[]): Dlazdice[] {
         nos.add(it.lessonNo);
       }
     }
+    // Krátká řada: počítají se jen její hodiny, ne lekce z Navíc.
+    if (cfg.obal)
+      return cfg.obal.poradi.filter((h) =>
+        typeof h === "number"
+          ? nos.has(h)
+          : its.some((it) => korenSlozky(it) === norm(h)),
+      ).length;
     return nos.size;
   };
   // Řazení podle OSNOVY, ne podle objemu. Dřív šlo první to, čeho je

@@ -51,6 +51,7 @@ import {
   LESSON_CONFIG,
   isStudentSlot,
   isTeacherSlot,
+  korenSlozky,
   norm,
   type Dlazdice,
   type LessonConfig,
@@ -1234,27 +1235,11 @@ function rozdelLekce(items: BankItem[], cfg: LessonConfig) {
 }
 
 /**
- * Materiál z podsložky dalšího kurzu („Canva na 6 hodin › Podklady k
- * aktivitám") se tváří, jako by ležel v kořeni tématu. Pak ho rozdělí na
- * lekce stejná pravidla jako hlavní kurz – skupiny se jmenují stejně.
+ * Jedna hodina na kartě. `no` je číslo lekce v souborech (a v odkazu
+ * `?lekce=N`), `poradi` číslo, které vidí učitel. Hodina ze složky s odkazy
+ * nemá `no`, lekce v Navíc nemá `poradi`.
  */
-function bezSlozkyKurzu(it: BankItem, slozka: string): BankItem {
-  const zkrat = (t?: string) => {
-    if (!t) return undefined;
-    const casti = t.split(" › ");
-    return casti.length > 1 ? casti.slice(1).join(" › ") : undefined;
-  };
-  const cs = zkrat(it.group?.cs);
-  const en = zkrat(it.group?.en);
-  const gs = it.groupSort?.startsWith(`${slozka}/`)
-    ? it.groupSort.slice(slozka.length + 1)
-    : undefined;
-  return {
-    ...it,
-    group: cs ? { cs, en: en ?? cs } : undefined,
-    groupSort: gs,
-  };
-}
+type Hodina = { no?: number; poradi?: number; items: BankItem[] };
 
 /** „Balíčky lekcí": materiály oboru seskupené do karet (žákovský list + učitelská část). */
 function ToolLessons({
@@ -1271,37 +1256,51 @@ function ToolLessons({
   onPreview: (it: BankItem) => void;
 }) {
   const cfg = LESSON_CONFIG[tool];
-  const { hlavni, dalsi, venku } = useMemo(() => {
-    // Složky mimo obal (např. Online nástroje) jdou bokem celé, i s podsložkami.
-    const venku: BankItem[] = [];
-    const hlavniPolozky: BankItem[] = [];
-    const mimo = (cfg.obal?.mimo ?? []).map(norm);
-    const kurzy = cfg.obal?.dalsi ?? [];
-    const podleKurzu = kurzy.map(() => [] as BankItem[]);
-    for (const it of items) {
-      const koren = norm((it.groupSort ?? it.group?.cs ?? "").split("/")[0]);
-      if (koren && mimo.includes(koren)) {
-        venku.push(it);
-        continue;
-      }
-      const k = kurzy.findIndex((d) => koren === norm(d.slozka));
-      if (k >= 0) {
-        podleKurzu[k].push(bezSlozkyKurzu(it, kurzy[k].slozka));
-        continue;
-      }
-      hlavniPolozky.push(it);
+  const { hlavni, navic, venku } = useMemo(() => {
+    const obal = cfg.obal;
+    if (!obal) {
+      const r = rozdelLekce(items, cfg);
+      const hodiny = r.lessons.map((l): Hodina => ({ ...l, poradi: l.no }));
+      return { hlavni: { ...r, hodiny }, navic: null, venku: [] };
     }
+    const mimo = obal.mimo.map(norm);
+    const doNavic = obal.navic.slozky.map(norm);
+    const slozkyHodin = obal.poradi.filter((h) => typeof h === "string").map(norm);
+    const venku: BankItem[] = [];
+    const navicPolozky: BankItem[] = [];
+    const zbytek: BankItem[] = [];
+    const zeSlozek = new Map<string, BankItem[]>();
+    for (const it of items) {
+      const koren = korenSlozky(it);
+      if (koren && mimo.includes(koren)) venku.push(it);
+      else if (koren && slozkyHodin.includes(koren))
+        zeSlozek.set(koren, [...(zeSlozek.get(koren) ?? []), it]);
+      // Rozcestník „Začni zde“ je mapa původních osmi hodin, patří k nim.
+      else if (it.rozcestnik || (koren && doNavic.includes(koren)))
+        navicPolozky.push(it);
+      else zbytek.push(it);
+    }
+    const r = rozdelLekce(zbytek, cfg);
+    const hodiny = obal.poradi.flatMap((h, i): Hodina[] => {
+      if (typeof h === "number") {
+        const l = r.lessons.find((x) => x.no === h);
+        return l ? [{ ...l, poradi: i + 1 }] : [];
+      }
+      const its = zeSlozek.get(norm(h));
+      return its ? [{ items: its, poradi: i + 1 }] : [];
+    });
+    const n = rozdelLekce(navicPolozky, cfg);
     return {
       venku,
-      hlavni: rozdelLekce(hlavniPolozky, cfg),
-      dalsi: kurzy.map((d, i) => ({ kurz: d, ...rozdelLekce(podleKurzu[i], cfg) })),
+      hlavni: { ...r, hodiny },
+      navic: {
+        ...n,
+        hodiny: r.lessons.filter((l) => !obal.poradi.includes(l.no)) as Hodina[],
+      },
     };
   }, [items, cfg]);
 
-  const obsah = (
-    r: ReturnType<typeof rozdelLekce>,
-    hlavniKurz: boolean,
-  ) => (
+  const obsah = (r: NonNullable<typeof navic>) => (
     <>
       {r.intro.length > 0 && (
         <ul className="space-y-2.5">
@@ -1315,18 +1314,16 @@ function ToolLessons({
           ))}
         </ul>
       )}
-      {r.lessons.map((l) => (
+      {r.hodiny.map((h) => (
         <LessonCard
-          key={l.no}
-          no={l.no}
-          items={l.items}
+          key={h.no ?? `slozka-${h.poradi}`}
+          no={h.no}
+          poradi={h.poradi}
+          items={h.items}
           cfg={cfg}
           tool={tool}
           lang={lang}
-          // Odkaz ?lekce=N patří jen hlavnímu kurzu; u dalších by otevřel
-          // stejně číslovanou lekci jiného kurzu, proto ho nenabízejí.
-          autoOpen={hlavniKurz && l.no === openLesson}
-          sdilet={hlavniKurz}
+          autoOpen={h.no != null && h.no === openLesson}
           onPreview={onPreview}
         />
       ))}
@@ -1348,38 +1345,36 @@ function ToolLessons({
     </>
   );
 
-  if (!cfg.obal) return <div className="mt-4 space-y-2.5">{obsah(hlavni, true)}</div>;
+  if (!cfg.obal || !navic)
+    return <div className="mt-4 space-y-2.5">{obsah(hlavni)}</div>;
 
-  const pocet = (r: ReturnType<typeof rozdelLekce>) =>
+  const pocet = (r: NonNullable<typeof navic>) =>
     r.intro.length +
     r.extras.length +
-    r.lessons.reduce((n, l) => n + l.items.length, 0);
+    r.hodiny.reduce((n, h) => n + h.items.length, 0);
+  // Odkaz na konkrétní lekci (?tema=…&lekce=N) otevře nabídku, ve které je.
+  const maLekci = (r: NonNullable<typeof navic>) =>
+    openLesson != null && r.hodiny.some((h) => h.no === openLesson);
   return (
     <div className="mt-4 space-y-2.5">
       <ObalLekci
         nazev={cfg.obal.nazev[lang]}
         popis={cfg.obal.popis[lang]}
         pocet={pocet(hlavni)}
-        // Odkaz na konkrétní lekci (?tema=…&lekce=N) ji musí ukázat.
-        autoOpen={openLesson != null}
+        autoOpen={maLekci(hlavni)}
         lang={lang}
       >
-        {obsah(hlavni, true)}
+        {obsah(hlavni)}
       </ObalLekci>
-      {dalsi.map((d) =>
-        pocet(d) > 0 ? (
-          <ObalLekci
-            key={d.kurz.slozka}
-            nazev={d.kurz.nazev[lang]}
-            popis={d.kurz.popis[lang]}
-            pocet={pocet(d)}
-            autoOpen={false}
-            lang={lang}
-          >
-            {obsah(d, false)}
-          </ObalLekci>
-        ) : null,
-      )}
+      <ObalLekci
+        nazev={cfg.obal.navic.nazev[lang]}
+        popis={cfg.obal.navic.popis[lang]}
+        pocet={pocet(navic)}
+        autoOpen={maLekci(navic)}
+        lang={lang}
+      >
+        {obsah(navic)}
+      </ObalLekci>
       {venku.length > 0 && (
         <ToolFolders items={venku} lang={lang} onPreview={onPreview} zaviratelne />
       )}
@@ -1388,7 +1383,7 @@ function ToolLessons({
 }
 
 /**
- * Rozbalovací nabídka přes celý stávající kurz tématu (`LessonConfig.obal`).
+ * Rozbalovací nabídka přes řadu hodin nebo Navíc (`LessonConfig.obal`).
  * Vypadá jako složka v bance, jen místo souborů nese karty lekcí.
  */
 function ObalLekci({
@@ -1970,19 +1965,15 @@ function lessonTitle(items: BankItem[], lang: Lang, cfg: LessonConfig): string {
 
 function LessonCard({
   no,
+  poradi,
   items,
   cfg,
   tool,
   lang,
   autoOpen,
-  sdilet = true,
   onPreview,
-}: {
-  no: number;
-  items: BankItem[];
+}: Hodina & {
   cfg: LessonConfig;
-  /** Tlačítko „zkopírovat odkaz na lekci“ – jen u hlavního kurzu tématu. */
-  sdilet?: boolean;
   tool: string;
   lang: Lang;
   autoOpen: boolean;
@@ -1996,8 +1987,11 @@ function LessonCard({
   const ref = useRef<HTMLDivElement>(null);
   const hasStudent = items.some((it) => isStudentSlot(it, cfg));
   const hasTeacher = items.some((it) => isTeacherSlot(it, cfg));
-  const title = lessonTitle(items, lang, cfg);
-  const num = String(no).padStart(2, "0");
+  // Hodina ze složky se jmenuje po složce a nese její popis (`_popis.json`).
+  const slozka = no == null ? items[0]?.group : undefined;
+  const title = slozka ? L(slozka, lang) : lessonTitle(items, lang, cfg);
+  const popis = slozka ? items[0]?.groupPopis?.[lang] : undefined;
+  const num = poradi == null ? null : String(poradi).padStart(2, "0");
 
   // Otevření ze sdíleného odkazu (?tema=...&lekce=N) – odscroluj k ní jednou po načtení.
   useEffect(() => {
@@ -2037,14 +2031,16 @@ function LessonCard({
           className="flex min-w-0 flex-1 items-center gap-3 rounded-ovladac px-1.5 py-1.5 text-left"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-ovladac bg-accent-500/15 font-display text-sm font-bold text-accent-700 dark:text-accent-300">
-            {num}
+            {num ?? "+"}
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate font-medium text-zinc-900 dark:text-white">
-              {s.lesson} {num}
-              {title ? ` · ${title}` : ""}
+              {num ? `${s.lesson} ${num}${title ? ` · ${title}` : ""}` : title}
             </span>
             <span className="mt-1 flex flex-wrap gap-1.5">
+              {slozka && cfg.obal && (
+                <SlotTag kind="neutral">{L(cfg.obal.stitekSlozky, lang)}</SlotTag>
+              )}
               {hasStudent && (
                 <SlotTag kind="student">{L(cfg.studentLabel, lang)}</SlotTag>
               )}
@@ -2058,12 +2054,12 @@ function LessonCard({
             </span>
           </span>
         </button>
-        {sdilet && (
+        {no != null && (
         <button
           type="button"
           onClick={handleShare}
           title={s.shareLesson}
-          aria-label={`${s.shareLesson} ${num}`}
+          aria-label={`${s.shareLesson}: ${title || num}`}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9 text-zinc-600 transition hover:bg-accent-500/10 hover:text-accent-700 dark:text-accent-400 dark:hover:text-accent-400"
         >
           {copied ? (
@@ -2094,6 +2090,11 @@ function LessonCard({
         {/* Sbalený obsah je `inert`: jinak by do schovaných odkazů dál
             skákal Tab a četla je čtečka (Codex 27. 9. 2026). */}
         <div id={panelId} inert={!open} className="sbalitelny overflow-hidden">
+          {popis && (
+            <p className="px-4 pb-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {popis}
+            </p>
+          )}
           <ul className="space-y-2 px-3 pb-3">
             {items.map((it) => (
               <MaterialRow
