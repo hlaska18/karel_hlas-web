@@ -933,11 +933,13 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Karty simulátorů v úvodu mají popisek, k čemu jsou („oprav síť · 20 zakázek“), místo „jménem či kódem“, a méně se
   překrývají, ať je celý popisek vidět.
 
-### Cvičení z Canvy (22. 12. 2026)
-- Složka `public/materialy/1L/6/Cvičení z Canvy/` v Grafice a multimédiích: jen `_zdroj.json` (11 odkazů, šest očíslovaných
-  na sebe navazuje, zbytek k promítání a pro učitele) a `_popis.json`. Karel chtěl **jen vybrat hotové materiály**, vlastní
-  prezentace a listy k nim odmítl. Hotové balíčky lekcí Canvy (canva.com/lessons) v jeho účtu končily chybou, proto tu nejsou.
-  Cvičení 3 a 4 (Design School) nikdo nezkoušel žákovským účtem.
+### Leták a prezentace v Canvě (22. 12. 2026)
+- Zadání od Karla: žáci se mají naučit dělat **prezentace a leták, klidně ze šablony, z materiálů Canvy**. Složka
+  `public/materialy/1L/6/Leták a prezentace v Canvě/` má jen `_zdroj.json` (7 odkazů: tři krátká videa Design School a čtyři
+  české šablony) a `_popis.json`. Vlastní prezentace a listy k tomu Karel odmítl, nevyrábět.
+- České šablony v běžném hledání Canvy zapadnou; veřejně je najde canva.com/templates/?query=<česky>, mají českou adresu
+  bez diakritiky a autora Canva Creative Studio. Videa jdou i bez přihlášení.
+- Předtím zamítnuté: kurz obálky časopisu a složka 11 anglických cvičení (rada 22. 12.: další hromádka, úroveň 5. až 8. třídy).
 
 ## Otevřené / nápady (nic naléhavého)
 

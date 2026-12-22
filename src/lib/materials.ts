@@ -218,7 +218,7 @@ const NAME_EN: Record<string, string> = {
   // Umělá inteligence: hostované materiály nahrazene odkazem na kurz Elements of AI
   "Kurz Elements of AI": "The Elements of AI course",
   "Online nástroje": "Online tools",
-  "Cvičení z Canvy": "Canva activities",
+  "Leták a prezentace v Canvě": "A flyer and a presentation in Canva",
   // Grafika a multimédia: kurz Canva na 6 hodin (30. 11. 2026)
   "Canva na 6 hodin": "Canva in 6 lessons",
   "První návrh v Canvě": "First design in Canva",
