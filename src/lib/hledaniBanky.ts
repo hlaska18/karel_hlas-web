@@ -71,7 +71,9 @@ export const zacatekSlova = (w: string, slova: string[]) => slova.some((t) => t.
 /** Sedí slovo přímo (2), přes související pojem (1), nebo vůbec (0)? */
 export function shodaSlova(w: string, slovaTextu: string[], porovnej = sedi): 0 | 1 | 2 {
   if (porovnej(w, slovaTextu)) return 2;
-  return souvisejici(w).some((pojem) => pojem.every((x) => porovnej(x, slovaTextu))) ? 1 : 0;
+  // Kousky do dvou písmen musí sedět celé: „Wi-Fi“ se jinak trefí do „with“ a „first“.
+  const kousek = (x: string) => (x.length <= 2 ? slovaTextu.includes(x) : porovnej(x, slovaTextu));
+  return souvisejici(w).some((pojem) => pojem.every(kousek)) ? 1 : 0;
 }
 
 /**

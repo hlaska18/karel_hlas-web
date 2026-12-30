@@ -943,6 +943,17 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 - Odkazy na DBLAB v úvodu a patičce jsou schválně `<a>`, ne `Link`: jazyk programu se čte z adresy jen jednou při
   načtení, přes `Link` se z /en otevřel česky. Nový odkaz na `/sql` dělej taky jako `<a>`.
 
+### Plány hodin k ALGOLABu a NETLABu, Apkovna (30. 12. 2026)
+- Téma Programování má pruh **ALGOLAB** (`TOOL_INTERACTIVE`, klíč `Python`), najde ho i hledání („algoritmy“, „řazení“…).
+  `pruhyProHledani` je exportované kvůli testu. V hledání musí kousky do dvou písmen u souvisejících pojmů sedět celé
+  („Wi-Fi“ se dřív trefilo do „with“ a „first“).
+- Plány pro učitele: `1L/5/_ucitel/ALGOLAB/Plán hodin - ALGOLAB.docx` (úvod + osm hodin, každá na jedné straně)
+  a `1L/2/_ucitel/NETLAB/Plán hodin - NETLAB.docx` (dvě hodiny; samostatná jednotka, bez vazby na lekce tématu).
+  Generuje je `python3 scripts/lab-plany/vyrob.py`; výsledky počítá `cisla.ts` kódem hodin, ručně je nepřepisuj.
+  Podle plánů nikdo neučil, časy jsou odhad (je to v nich napsané). Stránkování ověřené v náhledu banky s Calibri, ne ve Wordu.
+- **Apkovna** (apkovna.cz, Alice Ree): od prosince 2026 21 karet s autorem Karel Hlas, u každé tlačítko „Web autora“.
+  Odkazy vedou na `?tema=…`, `?predmet=…` a simulátory – **tyto adresy neměnit**. Karty labů se tam jmenují „… laboratoř“.
+
 ## Otevřené / nápady (nic naléhavého)
 
 - Karel si může projít PDF náhledy plánů a listů hodin 1, 4, 6 (vyexportované

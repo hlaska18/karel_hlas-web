@@ -259,6 +259,22 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
     cta: { cs: "Otevřít dílnu", en: "Open the workshop" },
     hledej: `${HLEDEJ_SIT} heslo WPS zabezpečení`,
   },
+  // Klíč „Python“ je dlaždice Programování. Do 30. 12. 2026 byl ALGOLAB jen
+  // v úvodu: v tématu chyběl a hledání „algoritmy“ ho nenašlo.
+  Python: {
+    cesta: "/algolab",
+    nazev: { cs: "ALGOLAB – algoritmická dílna", en: "ALGOLAB – algorithm workshop" },
+    popis: {
+      cs: "Porovnej algoritmy: v ALGOLABu žák vyhledává, řadí, plánuje výrobu a hledá trasy, nejdřív sám a pak krok za krokem s algoritmem. Osm hodin, na známku je až poslední. Přímo v prohlížeči, nic se neinstaluje.",
+      en: "Compare algorithms: in ALGOLAB pupils search, sort, plan production and find the best path, first on their own and then step by step with an algorithm. Eight lessons, only the last one is graded. Right in your browser, nothing to install. The workshop is in Czech.",
+    },
+    cta: { cs: "Otevřít ALGOLAB", en: "Open ALGOLAB" },
+    hledej:
+      "algoritmus algoritmy algoritmů algoritmizace programování vyhledávání lineární binární řazení třídění " +
+      "Bubble Sort Merge Sort rekurze rozděl a panuj dynamické heuristika heuristiky graf grafy Dijkstra " +
+      "batoh obchodní cestující složitost efektivita simulace " +
+      "algorithm algorithms searching binary sorting recursion dynamic programming heuristics graphs knapsack complexity",
+  },
   // Operační systémy tu schválně NEJSOU. Pruhů může být víc (pole), ale
   // Windows i macOS stojí hned pod nimi ve výpisu, každý s vlastním popisem,
   // co v něm žák najde – pruh by je jen zopakoval.
@@ -269,7 +285,7 @@ const TOOL_INTERACTIVE: Record<string, Interaktivni | Interaktivni[]> = {
  * hledání jinak nenašlo (externí kontrola 8. 12. 2026: „Síťová stavebnice“).
  * Stejný cíl jen jednou – NETLAB má pruh ve dvou tématech.
  */
-function pruhyProHledani(needle: string): Interaktivni[] {
+export function pruhyProHledani(needle: string): Interaktivni[] {
   // Každé slovo hledání musí být začátkem některého slova pruhu („sít“ najde
   // „sitova“, ale „word“ nenajde „password“). Víceslovné hledání musí sedět celé.
   // Koncovka se toleruje jako u materiálů a hledá se i v názvu: „síťová

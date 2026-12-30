@@ -128,6 +128,8 @@ const NAME_EN: Record<string, string> = {
   "Kurz SQL v prohlížeči": "SQL course in the browser",
   "Jak toto téma učit": "How to teach this topic",
   "Plán hodin – Kurz SQL": "Lesson plans – SQL course",
+  "Plán hodin – ALGOLAB": "Lesson plans – ALGOLAB",
+  "Plán hodin – NETLAB": "Lesson plans – NETLAB",
   "Pracovní list – SQL": "SQL worksheet",
   "Řešení – pracovní list": "Worksheet solutions",
   "Řešení a postup – DB Browser": "Solutions and walkthrough – DB Browser",
