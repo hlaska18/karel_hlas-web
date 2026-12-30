@@ -935,6 +935,14 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   bez diakritiky a autora Canva Creative Studio. Videa jdou i bez přihlášení.
 - Předtím zamítnuté: kurz obálky časopisu a složka 11 anglických cvičení (rada 22. 12.: další hromádka, úroveň 5. až 8. třídy).
 
+### /sql je statická stránka (30. 12. 2026)
+- Vercel poslal upozornění na 75 % limitu Fluid Active CPU (4 h za 30 dní, společné pro všechny projekty účtu; po
+  překročení Vercel pozastaví i tenhle web). 97,6 % dělala liga (mbliga.cz), náš web 4 min, jen `/sql`.
+- `/sql` proto nečte `searchParams` na serveru: `?z=en`, `?pisemka=` i `?ukol=` čte jen prohlížeč (`OdkazDomu`
+  v PodleSirky.tsx, `adresaDomu` v lib/dbb/jazyk.ts). Nevracet, stránka by se zase počítala při každé návštěvě.
+- Odkazy na DBLAB v úvodu a patičce jsou schválně `<a>`, ne `Link`: jazyk programu se čte z adresy jen jednou při
+  načtení, přes `Link` se z /en otevřel česky. Nový odkaz na `/sql` dělej taky jako `<a>`.
+
 ## Otevřené / nápady (nic naléhavého)
 
 - Karel si může projít PDF náhledy plánů a listů hodin 1, 4, 6 (vyexportované

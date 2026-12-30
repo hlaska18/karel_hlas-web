@@ -21,6 +21,8 @@ import {
   TlacitkoDoProgramu,
   UlohaVeWebu,
   HlavniWebu,
+  OdkazDomu,
+  TextZpet,
 } from "@/components/dbb/PodleSirky";
 
 export const metadata: Metadata = {
@@ -51,38 +53,33 @@ export const metadata: Metadata = {
  * jsou anglicky (`lib/dbb/jazyk`), odkaz zpět i značka míří na /en. Data
  * zůstávají česká se slovníčkem. Webová podoba je jen česky.
  *
- * Od Next.js 15 přicházejí parametry adresy jako Promise – proto `await`.
+ * Parametry adresy čte až prohlížeč (`OdkazDomu`, `lib/dbb/jazyk`), stejně
+ * jako u simulátorů. `searchParams` tady by stránce vzaly statické vykreslení
+ * a server by ji počítal při každé návštěvě (30. 12. 2026, limit Vercelu).
  */
-export default async function SqlPage({
-  searchParams,
-}: {
-  searchParams?: Promise<{ z?: string }>;
-}) {
-  const parametry = searchParams ? await searchParams : {};
-  const zEn = parametry.z === "en";
-  const domu = zEn ? "/en" : "/";
+export default function SqlPage() {
   return (
     <LanguageProvider lang="cs" tr={t.cs}>
       <PodobaKurzu>
       <ObalProgramu>
-        <VirtualniDbBrowser domu={domu} />
+        <VirtualniDbBrowser />
       </ObalProgramu>
       <ObalWebu>
       <header className="glass-bar sticky top-0 z-40">
         <nav className="container-page flex h-16 items-center justify-between gap-4">
-          <Link href={domu} className="group flex items-center gap-2.5" aria-label={SITE.name}>
+          <OdkazDomu className="group flex items-center gap-2.5" aria-label={SITE.name}>
             <Mark />
             <span className="hidden font-display text-sm font-semibold tracking-podnadpis sm:block">
               {SITE.name}
             </span>
-          </Link>
+          </OdkazDomu>
           <div className="flex items-center gap-2">
-            <Link
-              href={`${domu}#banka`}
+            <OdkazDomu
+              kotva="#banka"
               className="inline-flex items-center gap-1.5 rounded-full glass-soft px-3.5 py-2 text-sm font-medium text-zinc-700 transition hover:text-accent-700 dark:text-accent-400 dark:text-zinc-200"
             >
-              <ArrowLeft className="h-4 w-4" /> {zEn ? "Back to the site" : "Zpět na web"}
-            </Link>
+              <ArrowLeft className="h-4 w-4" /> <TextZpet />
+            </OdkazDomu>
             <ThemeToggle />
           </div>
         </nav>

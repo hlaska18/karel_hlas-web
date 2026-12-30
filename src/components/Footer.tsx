@@ -32,13 +32,14 @@ export function Footer() {
         {/* Samostatné nástroje webu. Bez těchhle odkazů k nim vede jen cesta
             přes banku materiálů – z úvodní stránky by o nich nikdo nevěděl. */}
         <div className="flex flex-col items-center gap-2 sm:items-start">
-          <Link
+          {/* Schválně <a>: DBLAB čte jazyk z adresy při načtení stránky (viz HeroSimulatory). */}
+          <a
             href={lang === "en" ? "/sql?z=en" : "/sql"}
             className={ODKAZ_NASTROJE}
           >
             <Database className="h-4 w-4 text-accent-700 dark:text-accent-400" />
             {tr.footer.sqlCourse}
-          </Link>
+          </a>
           <Link href="/windows" className={ODKAZ_NASTROJE}>
             <ZnakWindows className="h-4 w-4 text-accent-700 dark:text-accent-400" />
             {tr.footer.windows}

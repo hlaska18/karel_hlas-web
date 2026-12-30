@@ -17,8 +17,9 @@
  */
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { jePocitac, SpustitPresto } from "@/components/JenNaPocitaci";
-import { jeAnglicky } from "@/lib/dbb/jazyk";
+import { adresaDomu, jeAnglicky } from "@/lib/dbb/jazyk";
 
 export type Podoba = "program" | "web";
 
@@ -122,6 +123,38 @@ export function ObalProgramu({ children }: { children: ReactNode }) {
       {podoba === "program" ? children : null}
     </div>
   );
+}
+
+/**
+ * Kam vede cesta zpět. Čte se až po připojení (jako u simulátorů a NETLABu),
+ * aby stránka /sql zůstala statická.
+ */
+function useDomu(): "/" | "/en" {
+  const [domu, nastavDomu] = useState<"/" | "/en">("/");
+  useEffect(() => nastavDomu(adresaDomu()), []);
+  return domu;
+}
+
+/** Odkaz zpět na web: z `?z=en` na /en, jinak na úvod. */
+export function OdkazDomu({
+  kotva = "",
+  children,
+  ...zbytek
+}: {
+  kotva?: string;
+  children: ReactNode;
+  className?: string;
+  "aria-label"?: string;
+}) {
+  return (
+    <Link href={`${useDomu()}${kotva}`} {...zbytek}>
+      {children}
+    </Link>
+  );
+}
+
+export function TextZpet() {
+  return <>{useDomu() === "/en" ? "Back to the site" : "Zpět na web"}</>;
 }
 
 /** Hlavní obsah webové podoby – `id="main"` jen když je webová podoba vidět. */

@@ -65,7 +65,7 @@ import { splnenoZKodu, KLIC_NAZVY_ULOH } from "@/lib/dbb/obnovaPostupu";
 import type { Postup } from "@/lib/dbb/kodPostupu";
 import { vstupPrihlaseni } from "@/lib/dbb/prihlaseni";
 import { stejneJmeno } from "@/lib/postupSimulatoru";
-import { t, jeAnglicky, adresaVJazyce } from "@/lib/dbb/jazyk";
+import { t, jeAnglicky, adresaDomu, adresaVJazyce } from "@/lib/dbb/jazyk";
 import { pisemka, lekcePisemky } from "@/lib/dbb/pisemka";
 import { dekodujText, radkuCesky, sqlVytvoreni, sqlVlozeni, type PripravenaTabulka } from "@/lib/dbb/csv";
 import { sqlSkript } from "@/lib/dbb/export";
@@ -159,7 +159,7 @@ function cesky(raw: string, seznam: string[], kontext: KontextChyby): string | u
   return text === holy ? undefined : text;
 }
 
-export function VirtualniDbBrowser({ domu = "/" }: { domu?: string }) {
+export function VirtualniDbBrowser() {
   const { prepni: prepniPodobu } = usePodoba();
   // Režim předvádění se zapíná jen s novým načtením stránky – za běhu se nemění.
   const [predvadeni] = useState(jePredvadeni);
@@ -1679,7 +1679,7 @@ export function VirtualniDbBrowser({ domu = "/" }: { domu?: string }) {
     );
   }
 
-  const zpetNaWeb = () => zavriDatabazi(() => window.location.assign(`${domu}#banka`));
+  const zpetNaWeb = () => zavriDatabazi(() => window.location.assign(`${adresaDomu()}#banka`));
 
   return (
     <DbbKontext.Provider value={api}>

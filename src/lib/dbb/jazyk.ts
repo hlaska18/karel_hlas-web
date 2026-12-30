@@ -32,6 +32,11 @@ export const jeAnglicky = () => jazyk === "en";
 /** Text v aktuálním jazyce: t("Zapsat změny", "Write Changes"). */
 export const t = (cs: string, en: string): string => (jazyk === "en" ? en : cs);
 
+/** Kam vede „Zpět na web“: kdo přišel z anglické verze (`?z=en`), vrací se na /en. Volat jen v prohlížeči. */
+export function adresaDomu(): "/" | "/en" {
+  return new URLSearchParams(window.location.search).get("z") === "en" ? "/en" : "/";
+}
+
 /** Adresa téže stránky v druhém jazyce (zachová ostatní parametry, třeba úlohu). */
 export function adresaVJazyce(novy: Jazyk): string {
   const p = new URLSearchParams(window.location.search);

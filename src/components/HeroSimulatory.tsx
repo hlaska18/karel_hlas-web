@@ -128,13 +128,16 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
       <ul className="-space-y-1.5 group-focus-within:space-y-4 group-hover:space-y-4 [@media(hover:none)]:space-y-3">
         {karty.map((s, i) => {
           const poznamka = s.poznamka.replace("{tasks}", s.pocet);
+          /* DBLAB plným načtením stránky: jazyk programu se čte z adresy jen
+             jednou (lib/dbb/jazyk). Přes Link se z /en otevřel česky. */
+          const Odkaz = s.href.startsWith("/sql") ? "a" : Link;
           return (
             <li key={s.href} className="relative transition-[margin] duration-300 ease-out hover:z-10 focus-within:z-10">
               {/* Stejná dvě gesta jako u stohu článků: najetí kamkoli do
                   sekce srovná obě karty, karta pod kurzorem se navíc rozsvítí
                   smaragdovým okrajem a září. `dark:hover:` je nutné, jinak
                   `dark:border-*` hover přebije. */}
-              <Link
+              <Odkaz
                 href={s.href}
                 className={`glass dlazdice group/karta flex items-center gap-3 rounded-karta p-4 transition duration-300 hover:-translate-y-0.5 hover:border-accent-500/40 hover:shadow-lg hover:shadow-accent-600/30 group-hover:rotate-0 group-hover:translate-x-0 dark:hover:border-accent-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${NATOCENI[i % NATOCENI.length]}`}
               >
@@ -154,7 +157,7 @@ export function HeroSimulatory({ ulohy }: { ulohy: PoctyUloh }) {
                 <span className="shrink-0 rounded-stitek bg-black/[0.05] px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-zinc-600 transition duration-300 group-hover/karta:bg-accent-500/15 group-hover/karta:text-accent-700 dark:bg-white/10 dark:text-zinc-400 dark:group-hover/karta:text-accent-300">
                   {tr.hero.simOpen}
                 </span>
-              </Link>
+              </Odkaz>
             </li>
           );
         })}
