@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Compass, Layers, Library, Mail, Menu, Sparkles, User, X } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { ICON_BUTTON } from "@/lib/styles";
+import { PohybToggle } from "@/components/PohybToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LangToggle } from "@/components/LangToggle";
 import { Mark } from "@/components/Mark";
@@ -122,6 +123,7 @@ export function Header() {
           </div>
           <LangToggle />
           <ThemeToggle />
+          <PohybToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}

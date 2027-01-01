@@ -1435,7 +1435,7 @@ type Dict = {
     windows: string;
     macos: string;
   };
-  ui: { theme: string };
+  ui: { theme: string; animaceVypnout: string; animaceZapnout: string };
 };
 
 /**
@@ -2222,7 +2222,7 @@ export const t: Record<Lang, Dict> = {
       title: "Co web ukládá",
       intro:
         "Krátce a bez právničiny: nic, podle čeho by šlo poznat, kdo jsi. Níž je napsané, co to znamená u každé části webu, kdo ho provozuje a kde technicky běží.",
-      updated: "Naposledy upraveno 25. 9. 2026.",
+      updated: "Naposledy upraveno 1. 1. 2027.",
       zpet: "Zpátky na web",
       sekce: [
         {
@@ -2254,8 +2254,8 @@ export const t: Record<Lang, Dict> = {
           nadpis: "Cookies a co zůstane v prohlížeči",
           odstavce: [
             "Web nenastavuje žádnou cookie. Ani vlastní, ani cizí – proto tu nenajdeš lištu, kterou by bylo potřeba odklikávat. Změřeno na všech stránkách včetně virtuálního Windows a SQL hřiště.",
-            "Do prohlížeče se ukládají dvě věci, a obě až ve chvíli, kdy si o ně sám řekneš: zvolený světlý nebo tmavý režim a stav simulátorů a labů (Windows, macOS, DBLAB, NETLAB), tedy tvoje rozdělaná práce i jméno, pod kterým ses přihlásil(a). Nic z toho se neodesílá na server. Kdo ale po tobě usedne ke stejnému počítači a prohlížeči, uvidí to taky – i tabulky, které sis nahrál(a) do kurzu SQL. Na sdíleném počítači proto nenahrávej skutečné známky ani jména a po práci v kurzu SQL použij Nápověda → Nový žák, nebo smaž data webu v prohlížeči.",
-            "Souhlas se na tohle nevyžaduje, protože bez toho uložení by ta funkce nefungovala – motiv by se zapomněl při každém načtení a práce v prostředí by zmizela. Smažeš to v nastavení prohlížeče (historie → data webů).",
+            "Do prohlížeče se ukládají tři věci, a všechny až ve chvíli, kdy si o ně sám řekneš: zvolený světlý nebo tmavý režim, vypnuté animace a stav simulátorů a labů (Windows, macOS, DBLAB, NETLAB), tedy tvoje rozdělaná práce i jméno, pod kterým ses přihlásil(a). Nic z toho se neodesílá na server. Kdo ale po tobě usedne ke stejnému počítači a prohlížeči, uvidí to taky – i tabulky, které sis nahrál(a) do kurzu SQL. Na sdíleném počítači proto nenahrávej skutečné známky ani jména a po práci v kurzu SQL použij Nápověda → Nový žák, nebo smaž data webu v prohlížeči.",
+            "Souhlas se na tohle nevyžaduje, protože bez toho uložení by ta funkce nefungovala – motiv i vypnuté animace by se zapomněly při každém načtení a práce v prostředí by zmizela. Smažeš to v nastavení prohlížeče (historie → data webů).",
           ],
         },
         {
@@ -2353,7 +2353,7 @@ export const t: Record<Lang, Dict> = {
       windows: "Virtuální Windows 11",
       macos: "Virtuální macOS",
     },
-    ui: { theme: "Přepnout světlý/tmavý režim" },
+    ui: { theme: "Přepnout světlý/tmavý režim", animaceVypnout: "Vypnout animace", animaceZapnout: "Zapnout animace" },
   },
 
   en: {
@@ -3122,7 +3122,7 @@ export const t: Record<Lang, Dict> = {
       title: "What this site stores",
       intro:
         "Briefly and without legalese: nothing that could identify you. Below is what that means for each part of the site, who runs it and where it technically runs.",
-      updated: "Last updated 25 September 2026.",
+      updated: "Last updated 1 January 2027.",
       zpet: "Back to the site",
       sekce: [
         {
@@ -3154,8 +3154,8 @@ export const t: Record<Lang, Dict> = {
           nadpis: "Cookies and what stays in your browser",
           odstavce: [
             "This site sets no cookies at all – neither its own nor anyone else's. That is why there is no consent bar to click away. Measured across every page, including the virtual Windows and the SQL playground.",
-            "Two things are stored in your browser, and both only once you ask for them: the light or dark theme you picked, and the state of the simulators and labs (Windows, macOS, DBLAB, NETLAB) – your unfinished work, including the name you signed in with. None of it is sent to a server. But whoever sits down at the same computer and browser after you will see it too – including tables you uploaded to the SQL course. On a shared computer, don't upload real grades or names, and when you finish in the SQL course use Help → New Pupil, or clear the site's data in the browser.",
-            "No consent is required for this, because without that storage the feature would not work – the theme would be forgotten on every load and your work in the environment would vanish. You can clear it in your browser settings (history → site data).",
+            "Three things are stored in your browser, and all of them only once you ask for them: the light or dark theme you picked, animations turned off, and the state of the simulators and labs (Windows, macOS, DBLAB, NETLAB) – your unfinished work, including the name you signed in with. None of it is sent to a server. But whoever sits down at the same computer and browser after you will see it too – including tables you uploaded to the SQL course. On a shared computer, don't upload real grades or names, and when you finish in the SQL course use Help → New Pupil, or clear the site's data in the browser.",
+            "No consent is required for this, because without that storage the feature would not work – the theme and turned-off animations would be forgotten on every load and your work in the environment would vanish. You can clear it in your browser settings (history → site data).",
           ],
         },
         {
@@ -3244,6 +3244,6 @@ export const t: Record<Lang, Dict> = {
       windows: "Virtual Windows 11 (in Czech)",
       macos: "Virtual macOS (in Czech)",
     },
-    ui: { theme: "Toggle light/dark mode" },
+    ui: { theme: "Toggle light/dark mode", animaceVypnout: "Turn animations off", animaceZapnout: "Turn animations on" },
   },
 };

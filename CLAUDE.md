@@ -805,6 +805,13 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   (skutečný cmd jen „Systém nemůže nalézt uvedenou cestu.“), zadání ranní rutiny na tři články (Karel sám).
   Podnabídka „Nový“ u pravého okraje plochy vyjede mimo obrazovku (starší, Windows bez pokynu nesahat).
 
+### Windows: nepovedené `md` a `cd` úlohu nesplní (1. 1. 2027)
+- Externí kontrola, Karel: „oprav hned“ (výjimka z režimu údržby). `md Documents` („již existuje“) a `cd` do neexistující
+  složky v shell.ts už nedávají stopu `prikaz:md` / `prikaz:cd`. Texty, id, kódy ani dřív splněné úlohy se nezměnily.
+- Čeká na Karla (nejdřív po 28. 2.): věta „Přípona říká, co soubor JE“ (ukoly.ts úloha `pripony`, virus.ts) → přípona typ
+  napovídá, obsah ani bezpečnost nezaručuje. GB/GiB neměnit: zadání říká 1 kB = 1024 B a Windows to tak ukazuje.
+- Odkazy na šablony Canvy vracejí robotům 403, v prohlížeči fungují (ověřeno 1. 1. 2027) – v kontrolách to není chyba.
+
 ### „Jen na počítači“ na Karlově Windows (21. 11. 2026)
 - Karlovi se na počítači s Windows (bez dotykové obrazovky, běžné nastavení) ukázalo „běží jen na počítači
   s myší“. Příčina neověřená – čísla z konzole (userAgent, screen, devicePixelRatio, pointer, any-pointer,
@@ -1079,4 +1086,7 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
   pravidla „bez pohybu“ visí na třídě `html.bez-pohybu`, kterou nic nenastavuje. Tailwind `motion-reduce:`
   a `motion-safe:` nepoužívat (řídí se systémem a Tailwind 3 je přes plugin nepřepíše).
 - Vlastní přepínač „Omezit pohyb a průhlednost“ uvnitř simulace Macu (`data-efekty`) platí dál.
-  Tlačítko „Zastavit animace“ Karel nechtěl.
+- **Vypínač animací** (Karel 1. 1. 2027, dřív ho nechtěl): `PohybToggle.tsx` vedle přepínače motivu v hlavičce
+  úvodu, /en a /sql. Výchozí stav = animace běží. Volba je v localStorage `web-bez-pohybu`, třídu `html.bez-pohybu`
+  dává před vykreslením skript v layout.tsx. Zastaví pozadí, mlhovinu, psací stroj, naskakování i rozbalování; simulátorů
+  Windows, macOS, DBLABu a obálky v NETLABu se netýká. Text na /soukromi ho zmiňuje.

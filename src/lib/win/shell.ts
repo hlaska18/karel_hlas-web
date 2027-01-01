@@ -173,7 +173,7 @@ function cmdCd(ctx: Kontext, argumenty: string[]): Vysledek {
   const kam = argumenty.find((a) => !jePrepinac(a));
   if (!kam) return { vystup: [sloz(ctx.cesta)] };
   const cil = najdiCil(ctx, kam);
-  if (!cil || !cil.uzel) return { vystup: [chybiCesta(kam)], stopy: ["prikaz:cd"] };
+  if (!cil || !cil.uzel) return { vystup: [chybiCesta(kam)] };
   if (!jeSlozka(cil.uzel)) return { vystup: ["Název adresáře je neplatný."] };
   return { vystup: [], cesta: cil.cesta, stopy: ["prikaz:cd"] };
 }
@@ -184,7 +184,7 @@ function cmdMd(ctx: Kontext, argumenty: string[]): Vysledek {
   const cil = najdiCil(ctx, jmeno);
   if (!cil) return { vystup: [chybiCesta(jmeno)] };
   if (cil.uzel) {
-    return { vystup: [`Podadresář nebo soubor ${jmeno} již existuje.`], stopy: ["prikaz:md"] };
+    return { vystup: [`Podadresář nebo soubor ${jmeno} již existuje.`] };
   }
   const rodic = najdiSlozku(ctx.disk, nadrazena(cil.cesta));
   if (!rodic) return { vystup: [chybiCesta(jmeno)] };

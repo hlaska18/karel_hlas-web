@@ -12,7 +12,7 @@ import { omezitPohyb } from "@/lib/pohyb";
  *    mřížkové buňce, takže drží výšku (jinak by nadpis při zalomení skákal).
  *  - Přístupnost + SEO: plný text je v DOM a nadpis nese `aria-label`,
  *    animovaná vrstva je `aria-hidden` (čtečka přečte celou větu naráz).
- *  - Omezený pohyb: při `prefers-reduced-motion` se text ukáže rovnou celý.
+ *  - S vypnutými animacemi (src/lib/pohyb.ts) se text ukáže rovnou celý.
  */
 export function Typewriter({
   text,
@@ -45,6 +45,12 @@ export function Typewriter({
     let i = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const tick = () => {
+      // Vypnuté animace uprostřed psaní (tlačítko v hlavičce): dopsat hned.
+      if (omezitPohyb()) {
+        setShown(text);
+        setDone(true);
+        return;
+      }
       i += 1;
       setShown(text.slice(0, i));
       if (i < text.length) {

@@ -58,6 +58,8 @@ describe("příkazový řádek", () => {
     const v = spust("cd Neexistuje", ctx(), "cmd");
     expect(v.cesta).toBeUndefined();
     expect(vypis(v.vystup)).toContain("nemůže nalézt");
+    // Nepovedený příkaz úlohu nesplní (externí kontrola 1. 1. 2027).
+    expect(v.stopy ?? []).not.toContain("prikaz:cd");
   });
 
   it("md vytvoří složku, podruhé už ne", () => {
@@ -66,6 +68,9 @@ describe("příkazový řádek", () => {
     expect(existuje(prvni.disk!, ["C:", "Users", "Zak", "Test"])).toBe(true);
     const druhy = spust("md Test", { ...k, disk: prvni.disk! }, "cmd");
     expect(vypis(druhy.vystup)).toContain("již existuje");
+    expect(prvni.stopy).toContain("prikaz:md");
+    expect(druhy.stopy ?? []).not.toContain("prikaz:md");
+    expect(spust("md Documents", k, "powershell").stopy ?? []).not.toContain("prikaz:md");
   });
 
   it("rd smaže jen prázdnou složku, /s i s obsahem", () => {

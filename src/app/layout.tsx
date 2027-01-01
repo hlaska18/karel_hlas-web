@@ -133,11 +133,12 @@ export default function RootLayout({
             Pojistka: když se do 2,5 s nepřihlásí `Reveal` (třída reveal-ok) –
             JS se na školní síti nenačetl nebo spadl –, skrývání se zruší
             a obsah je vidět bez animace (Codex 27. 9. 2026).
-            Animace běží natvrdo i se systémovým „omezit pohyb“ (src/lib/pohyb.ts). */}
+            Animace běží natvrdo i se systémovým „omezit pohyb“; vypne je jen
+            volba z hlavičky, kterou tu čteme (src/lib/pohyb.ts). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var p=location.pathname;document.documentElement.lang=(p==='/en'||p.indexOf('/en/')===0)?'en':'cs';var h=document.documentElement;if('IntersectionObserver' in window){h.classList.add('js-reveal');setTimeout(function(){if(!h.classList.contains('reveal-ok'))h.classList.remove('js-reveal')},2500)}}catch(e){}",
+              "try{var p=location.pathname;document.documentElement.lang=(p==='/en'||p.indexOf('/en/')===0)?'en':'cs';var h=document.documentElement;try{if(localStorage.getItem('web-bez-pohybu'))h.classList.add('bez-pohybu')}catch(e){}if('IntersectionObserver' in window){h.classList.add('js-reveal');setTimeout(function(){if(!h.classList.contains('reveal-ok'))h.classList.remove('js-reveal')},2500)}}catch(e){}",
           }}
         />
         <SkipLink />

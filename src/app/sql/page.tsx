@@ -8,6 +8,7 @@ import {
 import { SITE, t } from "@/lib/content";
 import { sdileni } from "@/lib/sdileni";
 import { LanguageProvider } from "@/lib/i18n";
+import { PohybToggle } from "@/components/PohybToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Mark } from "@/components/Mark";
 import { SqlPlayground } from "@/components/SqlPlayground";
@@ -81,6 +82,7 @@ export default function SqlPage() {
               <ArrowLeft className="h-4 w-4" /> <TextZpet />
             </OdkazDomu>
             <ThemeToggle />
+            <PohybToggle />
           </div>
         </nav>
       </header>

@@ -12,7 +12,7 @@ import { usePohybVypnuty } from "@/lib/pohyb";
  *    tmavém motivu ztlumené (globals.css, `.pozadi-stuhy`),
  *  - když se myš 1,5 s nehýbe, rychlost plynule klesne z 50 na 15
  *    (`RYCHLOST`), při pohybu se zase rozjede,
- *  - když je pohyb vypnutý (mimo úvod podle systému, src/lib/pohyb.ts), stojí
+ *  - když návštěvník vypne animace (src/lib/pohyb.ts), stojí
  *    a nereaguje na myš (nakreslí se jen jednou).
  */
 const BARVY = {
@@ -57,8 +57,7 @@ export function PozadiStuhy() {
   const { resolvedTheme } = useTheme();
   const obal = useRef<HTMLDivElement>(null);
   const [videt, setVidet] = useState(false);
-  // Pohyb řídí src/lib/pohyb.ts (na úvodu běží vždy, i se systémovým
-  // „omezit pohyb“).
+  // Běží i se systémovým „omezit pohyb“; vypíná se tlačítkem v hlavičce.
   const omezit = usePohybVypnuty();
 
   useEffect(() => {

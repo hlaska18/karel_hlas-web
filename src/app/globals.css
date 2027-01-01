@@ -439,12 +439,18 @@
   }
 }
 
-/* ───────────── Omezený pohyb (nastavení v OS) ─────────────
-   Posun a poskakování pryč, prolnutí zůstává – obsah se pořád „objeví",
-   jen se nikam neposouvá. Důležité: nikdy nesmí zůstat opacity: 0. */
+/* ───────────── Vypnuté animace (tlačítko v hlavičce) ─────────────
+   Posun, poskakování i přechody pryč, obsah je vidět hned. Důležité: nikdy nesmí zůstat opacity: 0. */
 /* „Bez pohybu“ řídí třída html.bez-pohybu (src/lib/pohyb.ts), ne
    prefers-reduced-motion: animace běží natvrdo všude (Karel 14. 12. 2026),
-   třídu teď nic nenastavuje. Pravidla zůstávají pro případ návratu. */
+   třídu nastavuje jen tlačítko v hlavičce (PohybToggle, Karel 1. 1. 2027). */
+/* Přechody webu (rozbalování složek, karty pod myší) proběhnou okamžitě.
+   Simulátorů Windows, macOS a DBLAB se to netýká. */
+html.bez-pohybu *:not(:where(.win, .win *, .mac, .mac *, .dbb, .dbb *)) {
+  /* `none`, ne krátká délka: i 0,01 ms čeká na další snímek a bez pohybu
+     na stránce se rozbalení opozdilo. */
+  transition: none !important;
+}
 html.bez-pohybu.js-reveal .reveal-anim {
   transform: none;
   transition: opacity 0.2s ease;
