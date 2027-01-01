@@ -808,8 +808,8 @@ blokuje. Bonus pro rychlíky, uvedeno v plánu hodiny 6.
 ### Windows: nepovedené `md` a `cd` úlohu nesplní (1. 1. 2027)
 - Externí kontrola, Karel: „oprav hned“ (výjimka z režimu údržby). `md Documents` („již existuje“) a `cd` do neexistující
   složky v shell.ts už nedávají stopu `prikaz:md` / `prikaz:cd`. Texty, id, kódy ani dřív splněné úlohy se nezměnily.
-- Čeká na Karla (nejdřív po 28. 2.): věta „Přípona říká, co soubor JE“ (ukoly.ts úloha `pripony`, virus.ts) → přípona typ
-  napovídá, obsah ani bezpečnost nezaručuje. GB/GiB neměnit: zadání říká 1 kB = 1024 B a Windows to tak ukazuje.
+- Věta „Přípona říká, co soubor JE“ (úloha `pripony`, virus.ts) opravená na „napovídá, o jaký typ souboru jde…
+  Obsah ani bezpečnost nezaručuje“ (Karel 1. 1. 2027). GB/GiB neměnit: zadání říká 1 kB = 1024 B a Windows to tak ukazuje.
 - Odkazy na šablony Canvy vracejí robotům 403, v prohlížeči fungují (ověřeno 1. 1. 2027) – v kontrolách to není chyba.
 
 ### „Jen na počítači“ na Karlově Windows (21. 11. 2026)

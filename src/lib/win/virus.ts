@@ -85,7 +85,8 @@ Spustil jsi soubor, který vypadal jako fotka. Ve skutečnosti měl příponu
 soubory. Nepotřeboval k tomu žádné zvláštní oprávnění.
 
 CO SI Z TOHO ODNÉST
-1. Přípona říká, co soubor JE. Když je schovaná, nevidíš to.
+1. Přípona napovídá, o jaký typ souboru jde. Obsah ani bezpečnost
+   nezaručuje, ale když je schovaná, nevidíš ani to .exe.
    Zapni si zobrazení přípon a podívej se na název ještě jednou.
 2. Program umí všechno, co umíš ty. Antivirus není záruka.
 3. Přejmenování souborů pomůže pouze v této simulaci. Při skutečném útoku

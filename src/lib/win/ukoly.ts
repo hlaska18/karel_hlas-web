@@ -222,7 +222,7 @@ export const UKOLY: Ukol[] = [
       "V rozbalené nabídce najdi oddíl Zobrazit.",
       "Klikni na Přípony názvů souborů.",
       "Podívej se, jak se názvy změnily – u každého souboru přibyla tečka a pár písmen navíc.",
-      "Přípona říká, co soubor JE. Bez ní se dá snadno splést .txt s .exe, a právě toho zneužívají podvodníci.",
+      "Přípona napovídá, o jaký typ souboru jde, a Windows podle ní vybere program. Obsah ani bezpečnost ale nezaručuje. Bez ní se dá snadno splést .txt s .exe, a právě toho zneužívají podvodníci.",
     ],
     hotovo: (s) => s.nastaveni.pripony,
   },
